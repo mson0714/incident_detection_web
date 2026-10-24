@@ -8,7 +8,7 @@
 
 **Quan sát đô thị. Theo dõi dự báo. Hiểu từng cảnh báo.**
 
-Laravel 12 API · Vue 3 dashboard · MySQL-compatible data layer · Flood-detection extension
+Laravel 12 API · Vue 3 dashboard · WebGL home page · MySQL-compatible data layer · Flood-detection extension
 
 [![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-42B883?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
@@ -82,19 +82,30 @@ npm run build
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Mở `http://127.0.0.1:8000`. Nhấn Ctrl+C để dừng web. Dừng DB riêng bằng `powershell -NoProfile -File scripts/local-db.ps1 stop`.
+Mở `http://127.0.0.1:8000` (trang chủ) rồi vào dashboard tại `http://127.0.0.1:8000/dashboard`. Nhấn Ctrl+C để dừng web. Dừng DB riêng bằng `powershell -NoProfile -File scripts/local-db.ps1 stop`.
 
 Ứng dụng có tổng quan, bản đồ trạm, dự báo 1/6/24 giờ, chi tiết dữ liệu và giải thích, lịch sử cảnh báo có bộ lọc/phân trang, chỉ số mô hình và nhật ký pipeline. Các trang đều đọc API Laravel; mất kết nối có thông báo rõ ràng, không tự thay bằng số liệu giả trong frontend.
 
+### Trang chủ
+
+`/` là trang chủ WebGL của Airscope: một cảnh đô thị về đêm dựng ngay trong trình duyệt (không ảnh, không video) giới thiệu CCTV, bốn mô hình AI, dự báo PM2.5 và luồng xử lý dữ liệu, rồi dẫn vào dashboard ở `/dashboard`. Trang là file tĩnh `public/landing/index.html`, được **sinh ra** từ `resources/landing/` — đừng sửa tay file đầu ra:
+
+```powershell
+npm run landing:build     # dựng lại public/landing/index.html
+npm run landing:assets    # vẽ lại 10 SVG tiền cảnh trong public/landing/assets
+```
+
+Trang cần Internet để tải font Be Vietnam Pro từ Google Fonts; three.js đi kèm trong `public/landing/vendor`. Nếu chưa dựng trang chủ, `/` tự chuyển sang `/dashboard`. Các con số trên trang (1.283 camera, 04 mô hình AI, mốc dự báo 1/6/24 giờ) lấy từ chính danh mục và cấu hình của dashboard, và dữ liệu minh họa luôn được ghi nhãn **DEMO**. Chi tiết: [`resources/landing/README.md`](resources/landing/README.md).
+
 ### Urban Monitoring Dashboard
 
-Trang mặc định `/#overview` hiện là **Urban Operations Control Room**: CCTV là lớp quan sát đầu vào, còn Accident AI / Helmet AI / Red Light AI / Flood AI là bốn năng lực xử lý chính. Bố cục gồm AI Capability Map, Camera / Map Overview, luồng cảnh báo gần đây và trạng thái hệ thống. Số đếm 03/18/07/02 và các sự kiện là **UI SAMPLE** theo mockup, không phải kết quả inference. Chọn thẻ hoặc model card để mở workspace chi tiết tương ứng.
+Trang mặc định của dashboard, `/dashboard#overview`, hiện là **Urban Operations Control Room**: CCTV là lớp quan sát đầu vào, còn Accident AI / Helmet AI / Red Light AI / Flood AI là bốn năng lực xử lý chính. Bố cục gồm AI Capability Map, Camera / Map Overview, luồng cảnh báo gần đây và trạng thái hệ thống. Số đếm 03/18/07/02 và các sự kiện là **UI SAMPLE** theo mockup, không phải kết quả inference. Chọn thẻ hoặc model card để mở workspace chi tiết tương ứng.
 
-Khung camera dùng lại trình xem ảnh công khai; tab Map chỉ đánh dấu camera có tọa độ đã xác minh, không suy đoán vị trí còn thiếu. Các AI ghi rõ **Chưa kết nối**. Dashboard PM2.5 cũ được giữ tại menu **Chất lượng không khí** (`/#air-quality`).
+Khung camera dùng lại trình xem ảnh công khai; tab Map chỉ đánh dấu camera có tọa độ đã xác minh, không suy đoán vị trí còn thiếu. Các AI ghi rõ **Chưa kết nối**. Dashboard PM2.5 cũ được giữ tại menu **Chất lượng không khí** (`/dashboard#air-quality`).
 
 ### CCTV trên web local
 
-Mở [http://127.0.0.1:8000/cctv](http://127.0.0.1:8000/cctv) hoặc chọn **CCTV giao thông** trong menu. Trang này đọc danh mục **1.283 URL camera duy nhất**, hỗ trợ tìm tên đường có/không dấu, mã camera, lọc khu vực và phân trang. Con số này không phải số camera đang online.
+Mở [http://127.0.0.1:8000/dashboard/cctv](http://127.0.0.1:8000/dashboard/cctv) (địa chỉ cũ `/cctv` tự chuyển hướng) hoặc chọn **CCTV giao thông** trong menu. Trang này đọc danh mục **1.283 URL camera duy nhất**, hỗ trợ tìm tên đường có/không dấu, mã camera, lọc khu vực và phân trang. Con số này không phải số camera đang online.
 
 **Xem ảnh CCTV trong Airscope:** chọn camera để tìm liên kết ảnh gốc công khai của Cổng giao thông TP.HCM. Trình duyệt tải trực tiếp ảnh và cập nhật mỗi 20 giây; có tạm dừng, làm mới và báo mất kết nối. Chỉ camera đang chọn được tải; rời tab hoặc chuyển sang video cục bộ sẽ dừng cập nhật. Đây là ảnh chụp định kỳ, không phải video liên tục; thời gian nhận ảnh không bảo đảm thời gian chụp. Camera chưa có nguồn phù hợp vẫn có liên kết mở trang nguồn. Không proxy feed OpenCCTV, dùng token hoặc vượt xác thực.
 
@@ -203,7 +214,7 @@ The alert engine uses the report's h=6 policy: two consecutive valid forecasts a
 
 ## Checks
 
-Kiểm tra local gần nhất **04/10/2026**: **36 PHP tests / 190 assertions**, **12 frontend tests**, production build thành công. Đây là kết quả chạy local, không phải badge CI tự cập nhật.
+Kiểm tra local gần nhất **24/10/2026**: **48 PHP tests / 242 assertions**, **23 frontend tests**, production build thành công. Đây là kết quả chạy local, không phải badge CI tự cập nhật.
 
 ```powershell
 php artisan test --compact
@@ -226,12 +237,15 @@ PHP tests use an isolated in-memory SQLite database, never the developer's MySQL
 | [Flood baseline](docs/flood-detection-baseline-report.md) | Dataset, feature extraction, training và giới hạn |
 | [CCTV sources](docs/cctv-sources.md) | Catalog 1.283 URL camera duy nhất, trang local và giới hạn live |
 | [ML setup](ml/README.md) | Chuẩn bị môi trường Python và chạy module |
+| [Landing page](resources/landing/README.md) | Cách dựng trang chủ WebGL, nơi sửa nội dung và liên kết vào dashboard |
 
 ```text
 app/                 Laravel controllers, models and services
 database/            Migrations and synthetic demo seeder
 resources/js/        Vue dashboard, station map and forecast chart
 resources/css/       Dashboard design system
+resources/landing/   Trang chủ WebGL: mẫu gốc, mảnh nội dung và công cụ dựng
+public/landing/      Trang chủ đã dựng (index.html, SVG tiền cảnh, three.js)
 ml/flood_detection/  Dataset preparation, baseline and inference
 tests/               PHP and frontend tests
 docs/                API contract, reports and README artwork

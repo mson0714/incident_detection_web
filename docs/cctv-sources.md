@@ -17,7 +17,7 @@ Script có delay mặc định `500 ms/request`; giảm tốc độ hoặc dừn
 
 ### Xem trong Airscope
 
-Mở **[http://127.0.0.1:8000/cctv](http://127.0.0.1:8000/cctv)** hoặc menu **CCTV giao thông**. Danh mục có tìm kiếm không dấu, lọc khu vực và phân trang; API `GET /api/cctv` chỉ đọc CSV local, không tải frame hoặc kiểm tra hàng loạt camera.
+Mở **[http://127.0.0.1:8000/dashboard/cctv](http://127.0.0.1:8000/dashboard/cctv)** (địa chỉ cũ `/cctv` tự chuyển hướng) hoặc menu **CCTV giao thông**. Danh mục có tìm kiếm không dấu, lọc khu vực và phân trang; API `GET /api/cctv` chỉ đọc CSV local, không tải frame hoặc kiểm tra hàng loạt camera.
 
 Kiểm tra lại ngày `2026-10-05`: trang OpenCCTV vẫn trả `X-Frame-Options: SAMEORIGIN`, nhưng trang camera mẫu **11B Nguyễn Bỉnh Khiêm** có liên kết **Open feed URL** tới ảnh gốc công khai của Cổng giao thông TP.HCM. Ảnh gốc trả `200 image/jpeg` và hiển thị trực tiếp trong Airscope. Ứng dụng chỉ đọc trang của camera đang chọn để tìm đúng liên kết HTTPS `giaothong.hochiminhcity.gov.vn/render/ImageHandler.ashx?id=...`, cache metadata 6 giờ; không tải hàng loạt catalog, không proxy ảnh, không sử dụng signed feed/token OpenCCTV.
 

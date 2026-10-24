@@ -450,12 +450,17 @@ body {
 }
 .brand-mark { background: #ffffff; border: 1px solid #282834; box-shadow: none; }
 .brand-mark:before, .brand-mark:after { border-color: #282834; }
+a.brand { color: inherit; text-decoration: none; }
 .brand-name { color: #171717; }
 .brand-name span { color: #0081c0; }
 .eyebrow, .nav-label { color: #646464; }
 .nav button { color: #646464; border-radius: 50px; font-weight: var(--font-weight-label); }
 .nav button:hover { color: #2c2c2c; background: #f9faf7; }
 .nav button.active { color: #282834; background: #ffffff; border: 1px solid #41a1cf; font-weight: var(--font-weight-heading); }
+/* the way back to the home page: a plain link dressed like the view buttons */
+.nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 50px; font-size: 14px; font-weight: var(--font-weight-label); color: #646464; text-decoration: none; transition: .2s; }
+.nav a:hover { color: #2c2c2c; background: #f9faf7; }
+.nav a span { display: inline-flex; }
 .nav-count { background: #f9faf7; color: #0081c0; }
 .sidebar-foot { border-top-color: var(--line); }
 .status-line { color: #646464; }

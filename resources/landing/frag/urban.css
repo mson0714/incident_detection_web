@@ -1,0 +1,88 @@
+
+/* the last link in the bar leaves the page for the dashboard, so it takes the accent */
+.nav-links .nav-app{ color:var(--accent); }
+
+/* ================================================== AIRSCOPE · placement
+   The foreground is the nearest plane on the page and it stands in front of
+   the reading, so it has to be kept off the places where the page keeps its
+   words. Two of those are settled here: the cards carry their captions along
+   the top edge (the facades and planting own the foot of the frame), and the
+   first chapter's figures sit in the clear court between the facade on the
+   left and the signal mast on the right. */
+.card-lab{ top:14px; bottom:auto; flex-wrap:wrap; align-items:baseline; row-gap:5px; }
+.card-lab .meta{ flex:0 0 100%; display:flex; justify-content:space-between; gap:10px;
+  font-style:normal; font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(230,237,246,.58); }
+.card-ar{ top:auto; bottom:14px; }
+.card-fr::after{ background:linear-gradient(rgba(4,8,16,.58), rgba(4,8,16,0) 40%); }
+
+/* the figure captions are short phrases in a narrow cell: balance the two
+   lines so a single word never sits alone on the second one */
+.gate-stats div span{ text-wrap:balance; }
+
+/* without WebGL the wordmark is plain text, set by the template for four
+   letters at 21.4vw; eight letters need 16.2vw to stay inside the frame */
+.no-webgl .word-fb{ font-size:16.2vw; }
+
+/* the atlas keeps its plate labels clear: the lower pieces show only their tops
+   (a translate by the piece's own height, so it holds at every width) */
+[data-fg="lessons"] .fg-stones, [data-fg="lessons"] .fg-grass{ bottom:0; }
+[data-fg="lessons"] .fg-stones > img, [data-fg="lessons"] .fg-grass > img{ transform:translateY(max(0px, calc(100% - 84px))); }
+
+/* the colophon's labels run along the very bottom edge: the planting shows its
+   tips only and the footer sits above them */
+.foot{ padding-bottom:clamp(74px,10vh,108px); }
+[data-fg="foot"] .fg-bush, [data-fg="foot"] .fg-grass, [data-fg="foot"] .fg-stones{ bottom:0; }
+[data-fg="foot"] .fg-el > img{ transform:translateY(max(0px, calc(100% - 54px))); }
+
+@media (max-width:820px){
+  /* the phone's chip grid is tall, so the plain-text wordmark of the no-WebGL
+     page stands in the flow just above it instead of over its captions */
+  .no-webgl .word-fb{ position:relative; left:auto; right:auto; bottom:auto; order:1;
+    margin:0 0 clamp(16px,3vh,28px); }
+  .no-webgl .hero-foot{ order:2; }
+  /* a phone has no margin to spare: every piece shows its top 64px and no more,
+     the street lamp (tall and a few pixels wide) apart */
+  [data-fg] .fg-el{ bottom:0; }
+  [data-fg] .fg-el > img{ transform:translateY(max(0px, calc(100% - 64px))); }
+  [data-fg] .fg-el--flip > img{ transform:translateY(max(0px, calc(100% - 64px))) scaleX(-1); }
+  [data-fg] .fg-lantern{ bottom:-58px; }
+  [data-fg] .fg-lantern > img{ transform:none; }
+  /* the cards stack and the first one rests right under the bar, so their
+     captions go back to the foot of each card, where the strips are shallow */
+  .card-lab{ top:auto; bottom:14px; }
+  .card-ar{ top:14px; bottom:auto; }
+  .card-fr::after{ background:linear-gradient(rgba(4,8,16,0) 46%, rgba(4,8,16,.80)); }
+  /* the vertical title hangs from the bar on the right edge; at this width that
+     is where the headline runs, and the B layout's rule outranks the plain
+     `display:none` the base sheet gives it */
+  body[data-layout-hero="b"] .hero-side{ display:none; }
+}
+
+@media (min-width:821px){
+  /* The closing chapter: the template spreads its three left-hand items over
+     the rows the tall vertical title spans, which drops the call to action into
+     the lower-left corner where the foreground planting stands. They gather in
+     the middle instead, level with the title's centre, and the title is held
+     inside short frames so it never rises into the bar. */
+  body[data-layout-closing="b"] .fin{ grid-template-rows:1fr auto auto auto 1fr; }
+  body[data-layout-closing="b"] .fin .eyebrow{ grid-row:2; }
+  body[data-layout-closing="b"] .fin p{ grid-row:3; }
+  body[data-layout-closing="b"] .fin .cta{ grid-row:4; margin-top:14px; }
+  body[data-layout-closing="b"] .fin h2{ grid-row:1 / 6; font-size:clamp(46px,min(6vw,9vh),82px); }
+
+  /* eight letters run the whole width of the frame, so the lower right corner
+     the template leaves open is where the word's last two letters stand. The
+     live window hangs in the upper right instead, beside the vertical title. */
+  body[data-layout-hero="b"] .peek{
+    right:calc(var(--pad) + clamp(78px,7vw,120px));
+    top:calc(var(--nav-h) + clamp(14px,3vh,42px)); bottom:auto;
+  }
+  [data-fg="gate"] .fg-wall  { left:-2%;  bottom:-28px;  width:clamp(300px,31vw,500px); }
+  [data-fg="gate"] .fg-pine  { right:-6%; bottom:-46px;  width:clamp(160px,18vw,320px); }
+  [data-fg="gate"] .fg-grass { left:30%;  bottom:-210px; width:clamp(380px,48vw,820px); }
+  .gate-stats{ margin-left:auto; width:min(100%,56vw); }
+  /* the atlas plates run the whole width, so the third chapter's facade is a
+     corner piece rather than a wall */
+  [data-fg="lessons"] .fg-wall { right:-5%; bottom:-64px; width:clamp(200px,20vw,360px); }
+}

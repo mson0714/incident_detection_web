@@ -79,6 +79,6 @@ class CctvCatalogTest extends TestCase
 
     public function test_direct_local_cctv_route_serves_the_app(): void
     {
-        $this->get('/cctv')->assertOk()->assertViewIs('app');
+        $this->get('/dashboard/cctv')->assertOk()->assertViewIs('app');
     }
 }

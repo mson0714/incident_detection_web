@@ -40,7 +40,7 @@ The `rule` object describes the configured h=6 event engine (`threshold`, `open_
 
 ### `GET /api/cctv`
 
-Read-only catalog for the `/cctv` screen. Reads `docs/data/opencctv-vietnam-traffic.csv` locally; does not use the database, fetch remote images, verify camera uptime, or proxy streams.
+Read-only catalog for the `/dashboard/cctv` screen. Reads `docs/data/opencctv-vietnam-traffic.csv` locally; does not use the database, fetch remote images, verify camera uptime, or proxy streams.
 
 | Query | Contract |
 | --- | --- |

@@ -7,6 +7,7 @@ import UrbanMonitoringDashboard from './components/UrbanMonitoringDashboard.vue'
 import IncidentDetail from './components/IncidentDetail.vue';
 import { incidentTypeFromView } from './lib/incidentDetails';
 import { eventTypes } from './lib/monitoring';
+import { HOME_HREF, viewFromLocation as resolveView, viewHref } from './lib/routes';
 import { useUrbanResource } from './composables/useUrbanResource';
 import { forecastAvailable, forecastFor, formatDate, formatNumber, hasNumber, horizonMetrics, stationMetrics, pipelineFailures } from './lib/urban';
 
@@ -46,6 +47,7 @@ const icon = (name) => ({
     chart: '<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 3-4 3 2 5-7"/></svg>',
     pulse: '<svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>',
     camera: '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.5"/></svg>',
+    home: '<svg viewBox="0 0 24 24"><path d="m3 11.5 9-7.5 9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     refresh: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v5h5M4 13a8 8 0 0 0 14.9 3M20 19v-5h-5"/></svg>',
     arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
 }[name] || '');
@@ -92,15 +94,12 @@ const signedContribution = (value) => hasNumber(value) ? `${Number(value) > 0 ? 
 function navigate(view) {
     activeView.value = view;
     showMobileNav.value = false;
-    window.history.pushState(null, '', view === 'cctv' ? '/cctv' : `/#${view}`);
+    window.history.pushState(null, '', viewHref(view));
     window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function viewFromLocation() {
-    if (window.location.pathname === '/cctv') return 'cctv';
-    const hash = window.location.hash.slice(1);
-    if (incidentTypeFromView(hash)) return hash;
-    return ['overview', 'air-quality', 'map', 'alerts', 'model', 'pipeline', 'cctv'].includes(hash) ? hash : 'overview';
+    return resolveView(window.location);
 }
 
 function syncLocation() {
@@ -158,9 +157,10 @@ onBeforeUnmount(() => {
     <div class="app-shell" @keydown.esc="showMobileNav = false">
         <button v-if="showMobileNav" class="nav-backdrop" aria-label="Đóng menu" @click="showMobileNav = false"></button>
         <aside id="sidebar" class="sidebar" :class="{ open: showMobileNav }">
-            <div class="brand"><div class="brand-mark" aria-hidden="true"></div><div class="brand-name">air<span>scope</span></div></div>
+            <a class="brand" :href="HOME_HREF" aria-label="Airscope — về trang chủ"><div class="brand-mark" aria-hidden="true"></div><div class="brand-name">air<span>scope</span></div></a>
             <div class="eyebrow nav-label">Không gian làm việc</div>
             <nav class="nav" aria-label="Điều hướng chính">
+                <a :href="HOME_HREF"><span aria-hidden="true" v-html="icon('home')"></span>Trang chủ</a>
                 <button v-for="view in navigation" :key="view.id" :class="{ active: activeView === view.id || (view.id === 'overview' && incidentType) }" :aria-current="activeView === view.id ? 'page' : undefined" @click="navigate(view.id)">
                     <span aria-hidden="true" v-html="icon(view.icon)"></span>{{ view.label }}
                     <b v-if="view.id === 'alerts' && summary.open_alerts" class="nav-count">{{ summary.open_alerts }}</b>

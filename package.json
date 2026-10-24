@@ -4,7 +4,9 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "test:frontend": "node --test tests/frontend/*.test.js"
+        "test:frontend": "node --test tests/frontend/*.test.js",
+        "landing:build": "node resources/landing/build.mjs",
+        "landing:assets": "node resources/landing/gen-assets.mjs"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

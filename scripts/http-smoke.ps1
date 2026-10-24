@@ -21,7 +21,12 @@ try {
     if (-not $healthy) { throw "Laravel API did not become healthy; inspect $err" }
     $dashboard = Invoke-RestMethod "http://127.0.0.1:$Port/api/dashboard"
     $forecast = Invoke-RestMethod "http://127.0.0.1:$Port/api/forecast?station_id=ST002&horizon=6"
+    $landing = Invoke-WebRequest "http://127.0.0.1:$Port/" -UseBasicParsing
+    $spa = Invoke-WebRequest "http://127.0.0.1:$Port/dashboard" -UseBasicParsing
     [pscustomobject]@{
+        home_status = $landing.StatusCode
+        home_is_landing = $landing.Content -like '*/landing/vendor/three.min.js*'
+        dashboard_status = $spa.StatusCode
         health = $health.status
         station_count = $dashboard.summary.station_count
         open_alerts = $dashboard.summary.open_alerts

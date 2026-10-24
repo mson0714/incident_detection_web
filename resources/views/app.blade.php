@@ -6,6 +6,7 @@
     <meta name="description" content="Dashboard theo dõi PM2.5, dự báo theo trạm và lịch sử cảnh báo đô thị.">
     <meta name="theme-color" content="#0b1118">
     <title>Airscope - Giám sát chất lượng không khí</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body>

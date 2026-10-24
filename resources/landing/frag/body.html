@@ -1,0 +1,320 @@
+<body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
+      data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="vignette"></div>
+<div id="grain"></div>
+<div class="cur-dot" id="cursor"></div>
+
+<!-- Two placeholders in this file are filled in by build.mjs: one stands for the
+     folder of the foreground art, the other for the base address of the dashboard. -->
+
+<!-- ============================================================ preloader -->
+<div id="pre">
+  <div class="pre-in">
+    <div class="pre-mark">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="26" cy="15" r="7.5" stroke="#ff8a1f" stroke-width="1.2"/>
+        <path d="M7 37V23h7v14M16 37V13h8v24M26 37V21h8v16M4 37h36" stroke="#e6edf6" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="pre-en en">AIRSCOPE</div>
+    <div class="pre-bar"><i id="pre-fill"></i></div>
+    <div class="pre-meta">
+      <span>Đang dựng bản đồ đô thị</span><b><span id="pre-pct">0</span>%</b>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ nav -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-cursor>
+    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <circle cx="29" cy="14" r="6.6" fill="#ff8a1f" fill-opacity=".92"/>
+      <path d="M6 37V23h7v14M15 37V12h9v25M26 37V21h8v16" stroke="#e6edf6" stroke-width="1.5"/>
+      <path d="M4 37.5h36" stroke="#e6edf6" stroke-width="1.2" stroke-opacity=".6"/>
+    </svg>
+    <span class="brand-tx"><b>AIRSCOPE</b><i>AI TRONG QUẢN LÝ ĐÔ THỊ</i></span>
+  </a>
+  <nav class="nav-links" id="navlinks">
+    <a class="nav-link" href="#gate" data-cursor><span>Tổng quan</span><span class="alt">Overview</span></a>
+    <a class="nav-link" href="#pathways" data-cursor><span>Năng lực</span><span class="alt">Capabilities</span></a>
+    <a class="nav-link" href="#lessons" data-cursor><span>Quy trình</span><span class="alt">Pipeline</span></a>
+    <a class="nav-link nav-app" href="%APP%" data-cursor><span>Dashboard</span><span class="alt">Vào hệ thống</span></a>
+  </nav>
+  <button class="nav-burger" aria-label="Menu" data-cursor><i></i><i></i></button>
+</header>
+
+<div class="page" id="top">
+
+<!-- ============================================================ hero -->
+<section class="hero" id="hero" data-cam="0">
+  <div class="hero-top">
+    <div class="eyebrow" data-rv="fade"><span class="dot"></span> Phần 00 — AI trong quản lý đô thị</div>
+    <h1 class="display h-hero">
+      <span class="mask-line"><span>Quan sát đô thị.</span></span>
+      <span class="mask-line"><span>Theo dõi dự báo.</span></span>
+      <span class="mask-line"><span>Hiểu từng cảnh báo.</span></span>
+    </h1>
+    <p class="hero-sub body" data-rv="up">CCTV giao thông, dự báo PM2.5 và bốn mô hình AI trên một bảng điều khiển —
+      dữ liệu minh họa luôn được ghi rõ.</p>
+  </div>
+
+  <div class="hero-spacer"></div>
+
+  <div class="hero-foot">
+    <div class="hero-cue" data-rv="fade"><span>Cuộn để khám phá</span><span class="track"><i></i></span></div>
+    <div class="chapters" id="chips">
+      <div class="chip" data-chip="0" data-rv="up" data-cursor><span class="num">01</span>
+        <span class="tx"><b>Tai nạn</b><p>Va chạm hoặc dừng bất thường trên CCTV giao thông.</p></span></div>
+      <div class="chip" data-chip="1" data-rv="up" data-cursor><span class="num">02</span>
+        <span class="tx"><b>Mũ bảo hiểm</b><p>Đối tượng cần xác minh ở làn xe máy.</p></span></div>
+      <div class="chip" data-chip="2" data-rv="up" data-cursor><span class="num">03</span>
+        <span class="tx"><b>Vượt đèn đỏ</b><p>Quỹ đạo xe qua vạch dừng tại nút giao.</p></span></div>
+      <div class="chip" data-chip="3" data-rv="up" data-cursor><span class="num">04</span>
+        <span class="tx"><b>Ngập nước</b><p>Vùng nước và mức độ lưu thông trên mặt đường.</p></span></div>
+    </div>
+  </div>
+
+  <a class="peek" href="#pathways" data-view="3" data-rv="fade" data-cursor aria-label="Xem trước: bốn mô hình AI">
+    <!-- data-frame, or the live view is blitted over the whole anchor and
+         runs on down behind the caption instead of stopping at the frame -->
+    <span class="peek-fr" data-frame></span>
+    <span class="peek-play"><svg viewBox="0 0 22 22" fill="none"><path d="M8 5.6 16.4 11 8 16.4z" fill="#e6edf6"/></svg></span>
+    <span class="peek-cap"><b class="en">04</b><i>Mô hình AI</i></span>
+  </a>
+
+  <div class="word-fb" aria-hidden="true">AIRSCOPE</div>
+
+  <div class="hero-side" data-rv="up">
+    <span class="v en">ĐÔ THỊ SỐ</span>
+  </div>
+</section>
+
+<!-- ============================================================ chapter I -->
+<section class="sec" id="gate" data-cam="1">
+  <!-- foreground: a facade arrives first, the signal mast at the edge, the planting last -->
+  <div class="fg" data-fg="gate" aria-hidden="true">
+    <span class="fg-el fg-wall" data-fg-in="left">
+      <img src="%ASSETS%facade.svg" alt="" width="1536" height="884" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-pine" data-fg-in="right">
+      <img src="%ASSETS%signal-pole.svg" alt="" width="1024" height="1438" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="%ASSETS%grass.svg" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>01</b> — Tổng quan</span><span class="rule"></span><span class="k en">Overview</span>
+  </div>
+  <div class="gate-grid">
+    <h2 class="display h-sec" data-rv="up">Mọi nguồn quan sát, một bảng điều khiển.</h2>
+    <div class="gate-copy">
+      <p class="lead" data-rv="up">Airscope gom những gì đô thị đã có — hơn 1.200 camera giao thông công khai, trạm
+        quan trắc PM2.5 và bốn mô hình AI chuyên trách — về một dashboard duy nhất. Thay vì mỗi nguồn một màn
+        hình riêng, người vận hành nhìn cùng một bức tranh: đâu là điểm nóng, đâu là cảnh báo, và vì sao hệ
+        thống đưa ra cảnh báo đó.</p>
+      <p class="body" data-rv="up">Camera là ảnh công khai thật. Kết quả AI, sự kiện và số liệu PM2.5 trong bản demo
+        hiện là dữ liệu minh họa, luôn gắn nhãn DEMO để không bị nhầm với số đo thực tế — và mọi cảnh báo đều
+        có lịch sử mở / đóng để truy vết.</p>
+      <a class="arrowlink" href="#pathways" data-rv="fade" data-cursor>
+        <span>Xem năng lực</span>
+        <span class="ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e6edf6" stroke-width="1.3"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="gate-stats" data-rv="up">
+    <div><b>1.283</b><span>Camera trong danh mục</span></div>
+    <div><b>04</b><span>Mô hình AI</span></div>
+    <div><b>03</b><span>Mốc dự báo 1&nbsp;·&nbsp;6&nbsp;·&nbsp;24&nbsp;giờ</span></div>
+    <div><b>DEMO</b><span>Dữ liệu luôn có nhãn</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ chapter II -->
+<section class="sec" id="pathways" data-cam="2">
+  <!-- foreground: street trees frame the cards from the sides, a lamp and a hedge hold the corners -->
+  <div class="fg" data-fg="pathways" aria-hidden="true">
+    <span class="fg-el fg-sakura fg-el--sway" data-fg-in="left">
+      <img src="%ASSETS%bough-left.svg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-leaves fg-el--sway" data-fg-in="right">
+      <img src="%ASSETS%bough-right.svg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-lantern" data-fg-in="up">
+      <img src="%ASSETS%street-lamp.svg" alt="" width="1024" height="1499" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-bush" data-fg-in="up">
+      <img src="%ASSETS%hedge.svg" alt="" width="1717" height="876" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>02</b> — Năng lực</span><span class="rule"></span><span class="k en">Capabilities</span>
+  </div>
+  <div class="cards" id="cards">
+    <a class="card" href="%APP%/cctv" data-rv="up" data-view="0" data-cursor aria-label="CCTV giao thông — mở danh mục camera">
+      <div class="card-fr" data-frame>
+                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e6edf6" stroke-width="1.3"/></svg></span>
+        <i class="glow" style="--gx:50%; --gy:30%; --gr:20%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,190,120,.45); --gc2:rgba(255,120,30,.20)"></i>
+        <div class="card-lab"><b>CCTV giao thông</b><span class="en">Camera</span><em class="meta"><span>Danh mục 1.283 camera</span><span>01 / 03</span></em></div>
+      </div>
+    </a>
+    <a class="card" href="%APP%#overview" data-rv="up" data-view="1" data-cursor aria-label="Cảnh báo AI — mở bảng điều khiển tổng quan">
+      <div class="card-fr" data-frame>
+                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e6edf6" stroke-width="1.3"/></svg></span>
+        <i class="glow glow--flame" style="--gx:70%; --gy:40%; --gr:14%; --gt:3.7s; --gt2:5.3s; --gc1:rgba(255,206,140,.55); --gc2:rgba(255,130,40,.26)"></i>
+        <div class="card-lab"><b>Cảnh báo AI</b><span class="en">Incidents</span><em class="meta"><span>Bốn mô hình chuyên trách</span><span>02 / 03</span></em></div>
+      </div>
+    </a>
+    <a class="card" href="%APP%#air-quality" data-rv="up" data-view="2" data-cursor aria-label="Không khí PM2.5 — mở dashboard chất lượng không khí">
+      <div class="card-fr" data-frame>
+                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e6edf6" stroke-width="1.3"/></svg></span>
+        <i class="glow" style="--gx:48%; --gy:22%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(150,210,255,.40); --gc2:rgba(60,140,255,.18)"></i>
+        <div class="card-lab"><b>Không khí PM2.5</b><span class="en">Air quality</span><em class="meta"><span>Dự báo 1 · 6 · 24 giờ</span><span>03 / 03</span></em></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ chapter III -->
+<section class="sec" id="lessons" data-cam="3">
+  <!-- foreground: a low periphery for the atlas — facade fragment, barriers, one planting strip -->
+  <div class="fg" data-fg="lessons" aria-hidden="true">
+    <span class="fg-el fg-wall fg-el--flip" data-fg-in="right">
+      <img src="%ASSETS%facade.svg" alt="" width="1536" height="884" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-stones" data-fg-in="up">
+      <img src="%ASSETS%barriers.svg" alt="" width="1536" height="996" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="%ASSETS%grass.svg" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>03</b> — Quy trình</span><span class="rule"></span><span class="k en">Pipeline</span>
+  </div>
+  <div class="cur-head">
+    <h2 class="display h-sec" data-rv="up">Năm tầng. Một lối đi. Mọi cảnh báo truy vết được.</h2>
+    <p class="body-lg" data-rv="up">Dữ liệu đi qua cùng một lối — thô, sạch, đặc trưng, dự báo, cảnh báo — và mỗi
+      quyết định giữ lại bằng chứng, phiên bản mô hình và quy tắc đã dùng. Bản demo chạy trên dữ liệu tổng hợp.</p>
+  </div>
+  <div class="cur" id="cur">
+    <div class="les" data-les="0" data-cursor>
+      <span class="k">01</span>
+      <h3>Thu thập<em class="en">Bronze</em></h3>
+      <p>Số liệu quan trắc PM2.5 và khí tượng được lưu nguyên trạng, kèm cờ chất lượng của nguồn.</p>
+      <span class="t">Dữ liệu thô</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="1" data-cursor>
+      <span class="k">02</span>
+      <h3>Làm sạch<em class="en">Silver</em></h3>
+      <p>Giá trị thiếu hoặc bất thường bị loại khỏi bằng chứng; chỉ dữ liệu hợp lệ mới được dùng.</p>
+      <span class="t">Kiểm định</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="2" data-cursor>
+      <span class="k">03</span>
+      <h3>Đặc trưng<em class="en">Gold</em></h3>
+      <p>Tạo đặc trưng theo trạm và theo giờ làm đầu vào cho mô hình dự báo.</p>
+      <span class="t">Đầu vào mô hình</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="3" data-cursor>
+      <span class="k">04</span>
+      <h3>Dự báo<em class="en">Forecast</em></h3>
+      <p>Dự báo PM2.5 tại các mốc 1, 6 và 24 giờ cho từng trạm, kèm phiên bản mô hình đã dùng.</p>
+      <span class="t">1 · 6 · 24 giờ</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="4" data-cursor>
+      <span class="k">05</span>
+      <h3>Cảnh báo<em class="en">Alert</em></h3>
+      <p>Hai chu kỳ liên tiếp cùng vượt ngưỡng thì mở sự kiện; hai chu kỳ dưới ngưỡng thì đóng.</p>
+      <span class="t">h = 6</span><i class="bar"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ chapter IV -->
+<section class="sec fin" id="eternity" data-cam="4">
+  <!-- foreground: the closing horizon: skyline and viaduct, a crane, planting, and the last bough -->
+  <div class="fg" data-fg="eternity" aria-hidden="true">
+    <span class="fg-el fg-hill" data-fg-in="up">
+      <img src="%ASSETS%skyline.svg" alt="" width="1774" height="887" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-ruins" data-fg-in="left">
+      <img src="%ASSETS%crane.svg" alt="" width="1536" height="1001" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="%ASSETS%grass.svg" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-sakura" data-fg-in="left">
+      <img src="%ASSETS%bough-left.svg" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="eyebrow" data-rv="fade">Phần 04 — Bắt đầu</div>
+  <h2 class="display" data-rv="up">Vào hệ thống</h2>
+  <p class="body-lg" data-rv="up">Mở dashboard để xem camera giao thông, dự báo PM2.5 và bốn mô hình AI. Chưa cần
+    đăng nhập; số liệu minh họa đều có nhãn DEMO.</p>
+  <a class="cta" href="%APP%" data-rv="fade" data-cursor>
+    <i></i><span>Mở dashboard</span>
+    <svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="#e6edf6" stroke-width="1.3"/></svg>
+  </a>
+</section>
+
+<!-- ============================================================ footer -->
+<footer class="foot" data-cam="5">
+  <!-- foreground: one planting along the lower edge of the footer -->
+  <div class="fg" data-fg="foot" aria-hidden="true">
+    <span class="fg-el fg-bush" data-fg-in="up">
+      <img src="%ASSETS%hedge.svg" alt="" width="1717" height="876" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="%ASSETS%grass.svg" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-stones" data-fg-in="up">
+      <img src="%ASSETS%barriers.svg" alt="" width="1536" height="996" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <svg viewBox="0 0 44 44" fill="none" width="34" height="34" aria-hidden="true">
+        <circle cx="29" cy="14" r="6.6" fill="#ff8a1f" fill-opacity=".92"/>
+        <path d="M6 37V23h7v14M15 37V12h9v25M26 37V21h8v16" stroke="#e6edf6" stroke-width="1.5"/>
+      </svg>
+      <p>Airscope — đồ án tốt nghiệp “Tích hợp AI trong quản lý đô thị”: CCTV, dự báo PM2.5 và cảnh báo
+        sự cố trên một dashboard, trang chủ dựng bằng WebGL.</p>
+    </div>
+    <div><h4>Dashboard</h4><ul>
+      <li><a href="%APP%#overview" data-cursor>Tổng quan</a></li>
+      <li><a href="%APP%/cctv" data-cursor>CCTV giao thông</a></li>
+      <li><a href="%APP%#air-quality" data-cursor>Chất lượng không khí</a></li>
+      <li><a href="%APP%#map" data-cursor>Bản đồ trạm</a></li>
+    </ul></div>
+    <div><h4>Quy trình</h4><ul>
+      <li><a href="#lessons" data-cursor>Thu thập</a></li>
+      <li><a href="#lessons" data-cursor>Làm sạch</a></li>
+      <li><a href="#lessons" data-cursor>Đặc trưng</a></li>
+      <li><a href="#lessons" data-cursor>Dự báo</a></li>
+      <li><a href="#lessons" data-cursor>Cảnh báo</a></li>
+    </ul></div>
+    <div><h4>Truy vết</h4><ul>
+      <li><a href="%APP%#alerts" data-cursor>Lịch sử cảnh báo</a></li>
+      <li><a href="%APP%#model" data-cursor>Mô hình &amp; chỉ số</a></li>
+      <li><a href="%APP%#pipeline" data-cursor>Trạng thái pipeline</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Airscope</span>
+    <span class="en">Urban intelligence, in focus.</span>
+    <span>WebGL · Three.js</span>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<!-- The near plane of the active chapter is parked here rather than inside its
+     section: .page is a stacking context at z-index 10, so nothing living in it
+     can rise past the nav. #fg-sky sits above the whole layout instead. -->
+<div id="fg-sky" aria-hidden="true"></div>
+
+<div class="rail" id="rail"></div>
+
