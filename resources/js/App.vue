@@ -32,14 +32,16 @@ const alertDate = ref('');
 let refreshTimer = null;
 
 const navigation = [
-    { id: 'overview', label: 'Tổng quan', icon: 'grid' },
-    { id: 'air-quality', label: 'Chất lượng không khí', icon: 'pulse' },
-    { id: 'map', label: 'Bản đồ trạm', icon: 'map' },
-    { id: 'alerts', label: 'Cảnh báo', icon: 'bell' },
-    { id: 'model', label: 'Mô hình & chỉ số', icon: 'chart' },
-    { id: 'pipeline', label: 'Trạng thái pipeline', icon: 'pulse' },
-    { id: 'cctv', label: 'CCTV giao thông', icon: 'camera' },
+    { id: 'overview', label: 'Tổng quan', icon: 'grid', group: 'Giám sát' },
+    { id: 'cctv', label: 'CCTV giao thông', icon: 'camera', group: 'Giám sát' },
+    { id: 'air-quality', label: 'Chất lượng không khí', icon: 'pulse', group: 'Không khí' },
+    { id: 'map', label: 'Bản đồ trạm', icon: 'map', group: 'Không khí' },
+    { id: 'alerts', label: 'Cảnh báo', icon: 'bell', group: 'Không khí' },
+    { id: 'model', label: 'Mô hình & chỉ số', icon: 'chart', group: 'Hệ thống' },
+    { id: 'pipeline', label: 'Trạng thái pipeline', icon: 'layers', group: 'Hệ thống' },
 ];
+defineProps({ canOperate: Boolean });
+const navGroups = ['Giám sát', 'Không khí', 'Hệ thống'].map((name) => ({ name, items: navigation.filter((view) => view.group === name) }));
 const icon = (name) => ({
     grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
     map: '<svg viewBox="0 0 24 24"><path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg>',
@@ -50,6 +52,7 @@ const icon = (name) => ({
     home: '<svg viewBox="0 0 24 24"><path d="m3 11.5 9-7.5 9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     refresh: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v5h5M4 13a8 8 0 0 0 14.9 3M20 19v-5h-5"/></svg>',
     arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+    layers: '<svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
 }[name] || '');
 
 const dashboard = computed(() => overview.state.data);
@@ -81,7 +84,8 @@ const selectedModel = computed(() => {
 const horizonMetricRows = computed(() => horizonMetrics(selectedModel.value));
 const sourceState = computed(() => ({ alerts: alertHistory.state, model: models.state, pipeline: pipeline.state, station: detail.state }[activeView.value] ?? overview.state));
 const busy = computed(() => !isMonitoringView.value && (overview.state.loading || sourceState.value.loading || hotspots.state.loading || (activeView.value === 'air-quality' && currentAlerts.state.loading)));
-const title = computed(() => incidentType.value ? `${eventTypes.find((type) => type.id === incidentType.value).label} / Chi tiết cảnh báo` : activeView.value === 'overview' ? 'Urban Monitoring Dashboard' : activeView.value === 'station' ? 'Chi tiết trạm' : navigation.find((view) => view.id === activeView.value)?.label);
+const title = computed(() => incidentType.value ? `${eventTypes.find((type) => type.id === incidentType.value).label} / Chi tiết cảnh báo` : activeView.value === 'overview' ? 'Tổng quan điều hành' : activeView.value === 'station' ? 'Chi tiết trạm' : navigation.find((view) => view.id === activeView.value)?.label);
+const subtitle = computed(() => activeView.value === 'overview' ? 'Điều hành đô thị bằng dữ liệu CCTV và 4 mô hình AI chuyên trách.' : '');
 const riskLabel = (risk) => ({ elevated: 'Vượt ngưỡng', normal: 'Dưới ngưỡng', unknown: 'Không rõ' }[risk] ?? 'Không rõ');
 const statusLabel = (status) => ({ open: 'Đang mở', closed: 'Đã đóng', unknown: 'Không rõ', success: 'Thành công', failed: 'Lỗi', error: 'Lỗi', running: 'Đang chạy', pending: 'Chờ xử lý', ok: 'Hợp lệ', illustrative: 'Minh họa', active: 'Đang dùng', baseline: 'Baseline' }[status] ?? status ?? 'Chưa có dữ liệu');
 const dateLabel = (value) => formatDate(value, timezone.value);
@@ -157,25 +161,33 @@ onBeforeUnmount(() => {
     <div class="app-shell" @keydown.esc="showMobileNav = false">
         <button v-if="showMobileNav" class="nav-backdrop" aria-label="Đóng menu" @click="showMobileNav = false"></button>
         <aside id="sidebar" class="sidebar" :class="{ open: showMobileNav }">
-            <a class="brand" :href="HOME_HREF" aria-label="Airscope — về trang chủ"><div class="brand-mark" aria-hidden="true"></div><div class="brand-name">air<span>scope</span></div></a>
-            <div class="eyebrow nav-label">Không gian làm việc</div>
+            <a class="brand" :href="HOME_HREF" aria-label="Airscope — về trang chủ">
+                <svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="29" cy="14" r="6.6" fill="#ff8a1f" fill-opacity=".92"/><path d="M6 37V23h7v14M15 37V12h9v25M26 37V21h8v16" stroke="#e6edf6" stroke-width="1.5"/><path d="M4 37.5h36" stroke="#e6edf6" stroke-width="1.2" stroke-opacity=".6"/></svg>
+                <span class="brand-name"><b>AIRSCOPE</b><i>BẢNG ĐIỀU HÀNH</i></span>
+            </a>
             <nav class="nav" aria-label="Điều hướng chính">
-                <a :href="HOME_HREF"><span aria-hidden="true" v-html="icon('home')"></span>Trang chủ</a>
-                <button v-for="view in navigation" :key="view.id" :class="{ active: activeView === view.id || (view.id === 'overview' && incidentType) }" :aria-current="activeView === view.id ? 'page' : undefined" @click="navigate(view.id)">
-                    <span aria-hidden="true" v-html="icon(view.icon)"></span>{{ view.label }}
-                    <b v-if="view.id === 'alerts' && summary.open_alerts" class="nav-count">{{ summary.open_alerts }}</b>
-                </button>
+                <div v-for="group in navGroups" :key="group.name" class="nav-group">
+                    <div class="eyebrow nav-label">{{ group.name }}</div>
+                    <button v-for="view in group.items" :key="view.id" :class="{ active: activeView === view.id || (view.id === 'overview' && incidentType) }" :aria-current="activeView === view.id ? 'page' : undefined" @click="navigate(view.id)">
+                        <span aria-hidden="true" v-html="icon(view.icon)"></span>{{ view.label }}
+                        <b v-if="view.id === 'alerts' && summary.open_alerts" class="nav-count">{{ summary.open_alerts }}</b>
+                    </button>
+                </div>
             </nav>
-            <div v-if="isMonitoringView" class="sidebar-foot">
-                <div class="eyebrow">Nguồn camera</div>
-                <div class="status-line">Danh mục OpenCCTV</div>
-                <div class="status-line"><i class="dot warn"></i>Ảnh định kỳ · Không phải video</div>
-                <div v-if="activeView === 'overview' || incidentType" class="status-line">AI chưa kết nối suy luận</div>
-            </div>
-            <div v-else class="sidebar-foot">
-                <div class="eyebrow">Nguồn dữ liệu</div>
-                <div class="status-line"><i class="dot" :class="{ warn: overview.state.error || !dashboard }"></i>{{ overview.state.error ? 'Mất kết nối API' : dashboard ? 'Đã kết nối API' : 'Đang kết nối' }}</div>
-                <div class="status-line"><i class="dot warn"></i>{{ synthetic ? 'Dữ liệu mô phỏng' : dashboard?.meta?.mode ?? 'Chưa xác định chế độ' }}</div>
+            <div class="sidebar-foot">
+                <a class="home-link" href="/van-hanh/canh-bao"><span aria-hidden="true" v-html="icon('bell')"></span>{{ canOperate ? 'Cảnh báo Red Light · nội bộ' : 'Đăng nhập vận hành' }}</a>
+                <div v-if="isMonitoringView" class="sidebar-card">
+                    <div class="eyebrow">Nguồn camera</div>
+                    <div class="status-line">Danh mục OpenCCTV</div>
+                    <div class="status-line"><i class="dot warn"></i>Ảnh định kỳ · Không phải video</div>
+                    <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ !incidentType || incidentType === 'redlight' ? 'Red Light AI · CCTV và clip' : 'AI chưa kết nối suy luận' }}</div>
+                </div>
+                <div v-else class="sidebar-card">
+                    <div class="eyebrow">Nguồn dữ liệu</div>
+                    <div class="status-line"><i class="dot" :class="{ warn: overview.state.error || !dashboard }"></i>{{ overview.state.error ? 'Mất kết nối API' : dashboard ? 'Đã kết nối API' : 'Đang kết nối' }}</div>
+                    <div class="status-line"><i class="dot warn"></i>{{ synthetic ? 'Dữ liệu mô phỏng' : dashboard?.meta?.mode ?? 'Chưa xác định chế độ' }}</div>
+                </div>
+                <a class="home-link" :href="HOME_HREF"><span aria-hidden="true" v-html="icon('home')"></span>Về trang chủ</a>
             </div>
         </aside>
 
@@ -183,11 +195,14 @@ onBeforeUnmount(() => {
             <header class="topbar">
                 <div class="head-left">
                     <button class="mobile-menu" aria-label="Mở menu điều hướng" aria-controls="sidebar" :aria-expanded="showMobileNav" @click="showMobileNav = !showMobileNav"><span aria-hidden="true" v-html="icon('grid')"></span></button>
-                    <div><div class="eyebrow">Theo dõi đô thị / {{ isMonitoringView ? 'CCTV Việt Nam' : dashboard?.meta?.city ?? 'PM2.5' }}</div><h1 class="page-title">{{ title }}</h1></div>
+                    <div class="head-title"><div class="eyebrow">Theo dõi đô thị / {{ isMonitoringView ? 'CCTV Việt Nam' : dashboard?.meta?.city ?? 'PM2.5' }}</div><h1 class="page-title">{{ title }}</h1><p v-if="subtitle" class="head-sub">{{ subtitle }}</p></div>
                 </div>
-                <div v-if="!isMonitoringView" class="top-actions">
-                    <span class="timestamp">TẢI LÚC {{ dateLabel(sourceState.updatedAt) }}</span>
-                    <button class="refresh" :class="{ spinning: busy }" :disabled="busy" aria-label="Làm mới dữ liệu" @click="refresh"><span aria-hidden="true" v-html="icon('refresh')"></span></button>
+                <div v-if="activeView === 'overview' || !isMonitoringView" class="top-actions">
+                    <span v-if="activeView === 'overview'" class="chip"><i class="dot idle"></i>Local command center</span>
+                    <template v-if="!isMonitoringView">
+                        <span class="timestamp">TẢI LÚC {{ dateLabel(sourceState.updatedAt) }}</span>
+                        <button class="refresh" :class="{ spinning: busy }" :disabled="busy" aria-label="Làm mới dữ liệu" @click="refresh"><span aria-hidden="true" v-html="icon('refresh')"></span></button>
+                    </template>
                 </div>
             </header>
             <div v-if="busy" class="loading-bar" role="status" aria-label="Đang tải dữ liệu"></div>
@@ -197,17 +212,17 @@ onBeforeUnmount(() => {
 
             <CctvBrowser v-if="activeView === 'cctv'" />
             <UrbanMonitoringDashboard v-if="activeView === 'overview'" @open-cctv="navigate('cctv')" @open-incident="navigate(`incident-${$event}`)" />
-            <IncidentDetail v-if="incidentType" :key="incidentType" :type-id="incidentType" @back="navigate('overview')" @open-type="navigate(`incident-${$event}`)" />
+            <IncidentDetail v-if="incidentType" :key="incidentType" :type-id="incidentType" :can-operate="canOperate" @back="navigate('overview')" @open-type="navigate(`incident-${$event}`)" />
 
             <template v-if="activeView === 'air-quality' || activeView === 'map'">
                 <div v-if="activeView === 'air-quality'" class="grid-kpi">
-                    <div class="card kpi"><div class="kpi-label">PM2.5 trung bình</div><div class="kpi-value cyan">{{ formatNumber(summary.mean_pm25) }} <small>µg/m³</small></div><div class="kpi-meta">Từ quan trắc gần nhất có sẵn</div></div>
+                    <div class="card kpi"><div class="kpi-label">PM2.5 trung bình</div><div class="kpi-value tone-sky">{{ formatNumber(summary.mean_pm25) }} <small>µg/m³</small></div><div class="kpi-meta">Từ quan trắc gần nhất có sẵn</div></div>
                     <div class="card kpi"><div class="kpi-label">Trạm đang hoạt động</div><div class="kpi-value">{{ formatNumber(summary.online_count, 0) }}<small> / {{ formatNumber(summary.station_count, 0) }}</small></div><div class="kpi-meta">Tuổi dữ liệu lớn nhất: {{ freshnessLabel(summary.data_freshness_minutes) }}</div></div>
-                    <div class="card kpi"><div class="kpi-label">Cảnh báo đang mở</div><div class="kpi-value amber">{{ formatNumber(summary.open_alerts, 0) }}</div><div class="kpi-meta">{{ rule.open_count ?? '—' }} dự báo h=6 liên tiếp vượt ngưỡng</div></div>
+                    <div class="card kpi"><div class="kpi-label">Cảnh báo đang mở</div><div class="kpi-value tone-warn">{{ formatNumber(summary.open_alerts, 0) }}</div><div class="kpi-meta">{{ rule.open_count ?? '—' }} dự báo h=6 liên tiếp vượt ngưỡng</div></div>
                     <div class="card kpi"><div class="kpi-label">Ngưỡng cảnh báo nội bộ</div><div class="kpi-value">{{ formatNumber(rule.threshold) }} <small>µg/m³</small></div><div class="kpi-meta">{{ rule.rule_version ?? 'Chưa có cấu hình' }}</div></div>
                 </div>
 
-                <div :class="{ 'section-grid': activeView === 'air-quality' }">
+                <div :class="{ 'section-grid': activeView === 'air-quality', 'map-page': activeView === 'map' }">
                     <section class="card panel">
                         <div class="panel-head"><div><h2 class="panel-title">Bản đồ điểm quan trắc</h2><div class="panel-subtitle">Rủi ro theo dự báo h=6; một điểm vượt ngưỡng chưa đồng nghĩa có event mở.</div></div><span class="pill">{{ stations.length }} TRẠM</span></div>
                         <StationMap :stations="stations" :selected-id="selectedStationId" @select="selectedStationId = $event" />
@@ -262,7 +277,7 @@ onBeforeUnmount(() => {
                             <p v-if="!explanations.length" class="empty">{{ detail.state.loading ? 'Đang tải giải thích…' : 'Chưa có giải thích cho dự báo h=6.' }}</p>
                             <p v-if="synthetic" class="panel-subtitle">Các đóng góp demo chỉ minh họa cấu trúc lưu trữ. Chưa chạy SHAP từ mô hình huấn luyện.</p>
                         </section>
-                        <section class="card panel table-panel"><div class="panel-head"><div><h2 class="panel-title">Chất lượng dữ liệu quan trắc</h2><div class="panel-subtitle">Cờ chất lượng được giữ nguyên từ ingestion; giá trị thiếu/bất thường không dùng làm bằng chứng cảnh báo.</div></div><span class="pill">{{ qualityRows.length }} MỐC</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Bảng chất lượng dữ liệu"><table class="station-table"><thead><tr><th scope="col">Thời điểm</th><th scope="col">PM2.5</th><th scope="col">Cờ chất lượng</th><th scope="col">Đánh giá</th></tr></thead><tbody><tr v-for="row in qualityRows" :key="row.timestamp"><td>{{ dateLabel(row.timestamp) }}</td><td class="metric">{{ formatNumber(row.pm25) }}<small> µg/m³</small></td><td>{{ row.quality_flag ?? '—' }}</td><td><span class="risk-label" :class="row.valid ? 'normal' : 'unknown'">{{ row.valid ? 'Hợp lệ' : 'Thiếu / bất thường' }}</span></td></tr></tbody></table></div><p v-if="!qualityRows.length" class="empty">Chưa có lịch sử quan trắc.</p></section>
+                        <section class="card panel table-panel"><div class="panel-head"><div><h2 class="panel-title">Chất lượng dữ liệu quan trắc</h2><div class="panel-subtitle">Cờ chất lượng được giữ nguyên từ ingestion; giá trị thiếu/bất thường không dùng làm bằng chứng cảnh báo.</div></div><span class="pill">{{ qualityRows.length }} MỐC</span></div><div class="table-scroll limit" tabindex="0" role="region" aria-label="Bảng chất lượng dữ liệu"><table class="station-table"><thead><tr><th scope="col">Thời điểm</th><th scope="col">PM2.5</th><th scope="col">Cờ chất lượng</th><th scope="col">Đánh giá</th></tr></thead><tbody><tr v-for="row in qualityRows" :key="row.timestamp"><td>{{ dateLabel(row.timestamp) }}</td><td class="metric">{{ formatNumber(row.pm25) }}<small> µg/m³</small></td><td>{{ row.quality_flag ?? '—' }}</td><td><span class="risk-label" :class="row.valid ? 'normal' : 'unknown'">{{ row.valid ? 'Hợp lệ' : 'Thiếu / bất thường' }}</span></td></tr></tbody></table></div><p v-if="!qualityRows.length" class="empty">Chưa có lịch sử quan trắc.</p></section>
                     </div>
                     <section class="card panel table-panel"><div class="panel-head"><h2 class="panel-title">Sự kiện tại trạm</h2></div><div v-for="event in detail.state.data?.events ?? []" :key="event.id" class="alert-item"><i class="alert-marker" :class="{ resolved: event.status !== 'open' }"></i><div><div class="alert-name">EVT-{{ event.id }} · {{ statusLabel(event.status) }} · {{ eventHorizonLabel(event) }}</div><div class="alert-place">Mở {{ dateLabel(event.opened_at) }} · đóng {{ dateLabel(event.closed_at) }}</div><div class="alert-place">{{ event.rule_version }} · {{ event.model_version }}</div></div><div class="alert-value">{{ formatNumber(event.predicted_pm25) }}<small>Ngưỡng {{ formatNumber(event.threshold) }}</small></div></div><p v-if="!detail.state.data?.events?.length" class="empty">Chưa có sự kiện được ghi nhận.</p></section>
                 </template>

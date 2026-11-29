@@ -3,14 +3,17 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useUrbanResource } from '../composables/useUrbanResource';
 import { catalogUrl, isLocalVideo } from '../lib/cctv';
 import CctvLiveViewer from './CctvLiveViewer.vue';
+import { liveRequest } from '../lib/redlight';
 
 const catalog = useUrbanResource(null, (payload) => Array.isArray(payload?.data) && payload?.meta && Array.isArray(payload?.regions));
 const query = ref('');
 const region = ref('');
-const applied = ref({ query: '', region: '' });
+const feed = ref('video');
+const applied = ref({ query: '', region: '', feed: 'video' });
 const regions = ref([]);
 const selected = ref(null);
 const mode = ref('source');
+const aiSources = ref({});
 const videoUrl = ref('');
 const videoName = ref('');
 const videoError = ref('');
@@ -20,17 +23,18 @@ const count = (value) => Number(value ?? 0).toLocaleString('vi-VN');
 
 async function load(page = 1) {
     selected.value = null;
-    await catalog.load(catalogUrl(applied.value.query, applied.value.region, page), { clear: true });
+    await catalog.load(catalogUrl(applied.value.query, applied.value.region, page, applied.value.feed), { clear: true });
 }
 
 function search() {
-    applied.value = { query: query.value, region: region.value };
+    applied.value = { query: query.value, region: region.value, feed: feed.value };
     load();
 }
 
 function reset() {
     query.value = '';
     region.value = '';
+    feed.value = '';
     search();
 }
 
@@ -63,9 +67,12 @@ function openVideo(event) {
 watch(() => catalog.state.data, (payload) => {
     if (!payload) return;
     regions.value = payload.regions;
-    selected.value = payload.data.find((camera) => camera.id === '209690') ?? payload.data[0] ?? null;
+    selected.value = payload.data.find((camera) => camera.id === 'CMR-0322') ?? payload.data.find((camera) => camera.id === '209690') ?? payload.data[0] ?? null;
 });
-onMounted(() => load());
+onMounted(() => {
+    load();
+    liveRequest('/cameras').then(data => { aiSources.value = data; }).catch(() => {});
+});
 onBeforeUnmount(clearVideo);
 </script>
 
@@ -73,29 +80,32 @@ onBeforeUnmount(clearVideo);
     <div class="cctv-workspace">
         <section class="cctv-intro">
             <div>
-                <div class="eyebrow">CAMERA EXPLORER / VIỆT NAM</div>
+                <div class="eyebrow">CAMERA EXPLORER / VIỆT NAM + LUỒNG CÔNG KHAI</div>
                 <h2>Góc nhìn đường phố<span>.</span></h2>
-                <p>Chọn camera để xem ảnh đường phố cập nhật ngay trong web.</p>
+                <p>Chọn camera để xem video giao lộ trực tiếp (HLS, YouTube) hoặc ảnh đường phố cập nhật ngay trong web.</p>
             </div>
             <div class="cctv-total" aria-label="Quy mô danh mục">
                 <strong>{{ catalog.state.data ? count(meta.catalog_total) : '—' }}</strong>
-                <span>trang camera trong danh mục</span>
-                <small>Không phải số camera đang online</small>
+                <span>camera trong danh mục</span>
+                <small>{{ catalog.state.data ? `${count(meta.video_total)} có video trực tiếp` : 'Không phải số camera đang online' }}</small>
             </div>
         </section>
 
         <p class="notice warn cctv-disclosure" role="note">
-            <strong>Xem ảnh camera trực tiếp từ nguồn công khai.</strong>
-            Camera có liên kết ảnh gốc TP.HCM được cập nhật mỗi 20 giây; không phải video liên tục.
-            Chỉ camera đang chọn được tải. Một số điểm có thể offline hoặc chưa hỗ trợ xem trong web.
+            <strong>Xem camera trực tiếp từ nguồn công khai.</strong>
+            Một số camera HLS Seattle SDOT và DelDOT có nút kẻ vạch để chạy Red Light AI trực tiếp. Độ trễ phụ thuộc nguồn.
+            Camera TP.HCM chỉ có ảnh cập nhật mỗi 20 giây. Chỉ camera đang chọn được tải; một số điểm có thể offline.
         </p>
 
         <div class="cctv-layout">
             <section class="card panel cctv-catalog" :aria-busy="catalog.state.loading" aria-label="Danh mục CCTV">
-                <div class="panel-head"><div><h3 class="panel-title">Chọn điểm quan sát</h3><p class="panel-subtitle">Nguồn: OpenCCTV · Catalog {{ meta.catalog_updated_at ?? '2026-10-04' }}</p></div></div>
+                <div class="panel-head"><div><h3 class="panel-title">Chọn điểm quan sát</h3><p class="panel-subtitle">Nguồn: OpenCCTV · Seattle SDOT · DelDOT · YouTube live · Catalog {{ meta.catalog_updated_at ?? '2026-10-25' }}</p></div></div>
                 <form class="cctv-filters" @submit.prevent="search">
                     <label class="cctv-search">Tìm tên đường hoặc mã camera
                         <input v-model="query" type="search" class="select" placeholder="Ví dụ: nguyen binh khiem" maxlength="120">
+                    </label>
+                    <label>Loại nguồn
+                        <select v-model="feed" class="select"><option value="">Video và ảnh</option><option value="video">Video trực tiếp</option><option value="snapshot">Ảnh cập nhật</option></select>
                     </label>
                     <label>Khu vực theo nguồn
                         <select v-model="region" class="select"><option value="">Tất cả khu vực</option><option v-for="item in regions" :key="item" :value="item">{{ item }}</option></select>
@@ -104,7 +114,7 @@ onBeforeUnmount(clearVideo);
                 </form>
                 <div class="cctv-result-line" role="status" aria-live="polite">
                     <span>{{ catalog.state.loading ? 'Đang tải danh mục…' : catalog.state.error ? 'Chưa tải được danh mục' : `${count(meta.total)} kết quả` }}</span>
-                    <button v-if="applied.query || applied.region" class="link-button" @click="reset">Xóa bộ lọc</button>
+                    <button v-if="applied.query || applied.region || applied.feed" class="link-button" @click="reset">Xóa bộ lọc</button>
                 </div>
                 <div v-if="catalog.state.error" class="notice error" role="alert">
                     Không tải được danh mục CCTV. Kiểm tra Laravel và file catalog.
@@ -116,8 +126,8 @@ onBeforeUnmount(clearVideo);
                     <button v-for="camera in rows" :key="camera.id" class="cctv-camera" :class="{ selected: selected?.id === camera.id }" :aria-pressed="selected?.id === camera.id" @click="choose(camera)">
                         <span class="cctv-camera-code">CAM / {{ camera.id }}</span>
                         <strong>{{ camera.name }}</strong>
-                        <span class="cctv-camera-region">{{ camera.region }}</span>
-                        <span class="cctv-camera-state">Mở camera <span aria-hidden="true">→</span></span>
+                        <span class="cctv-camera-region">{{ camera.region }}<template v-if="camera.bitrate_kbps"> · {{ camera.resolution ?? '' }} ~{{ (camera.bitrate_kbps / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) }} Mbps</template></span>
+                        <span class="cctv-camera-state">{{ camera.feed === 'video' ? 'Video trực tiếp' : 'Ảnh cập nhật' }} <span aria-hidden="true">→</span></span>
                     </button>
                 </div>
                 <nav v-if="catalog.state.data" class="pager cctv-pager" aria-label="Phân trang CCTV">
@@ -137,12 +147,13 @@ onBeforeUnmount(clearVideo);
                     <div v-else class="cctv-screen">
                         <div class="cctv-screen-mark" aria-hidden="true">CCTV</div>
                         <h3>Chọn một camera</h3>
-                        <p>Chọn điểm quan sát trong danh mục để kết nối nguồn ảnh.</p>
+                        <p>Chọn điểm quan sát trong danh mục để kết nối nguồn video hoặc ảnh.</p>
                     </div>
                     <div v-if="selected" class="cctv-detail" aria-live="polite">
                         <div class="eyebrow">CAM / {{ selected.id }}</div>
                         <h3>{{ selected.name }}</h3>
-                        <dl><div><dt>Khu vực theo catalog</dt><dd>{{ selected.region }}</dd></div><div><dt>Danh mục</dt><dd>{{ selected.source }}</dd></div></dl>
+                        <a v-if="aiSources[selected.id]" class="cctv-primary" :href="'/van-hanh/cctv?camera='+encodeURIComponent(selected.id)">Kẻ vạch và nhận diện trực tiếp →</a>
+                        <dl><div><dt>Khu vực theo catalog</dt><dd>{{ selected.region }}</dd></div><div><dt>Danh mục</dt><dd>{{ selected.source }}</dd></div><div><dt>Loại nguồn</dt><dd>{{ selected.feed === 'video' ? 'Video trực tiếp' : 'Ảnh cập nhật' }}</dd></div></dl>
                     </div>
                 </template>
                 <template v-else>

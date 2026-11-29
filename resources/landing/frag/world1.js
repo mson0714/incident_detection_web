@@ -98,6 +98,17 @@ function buildShell() {
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -18); floor.receiveShadow = true;
+  /* three.js draws opaque meshes grouped by material, in the order the materials were
+     made, and the paving's came first: every one of its fragments was lit by every
+     light in the scene, and then the road, the podium, the towers or the trees were
+     drawn over most of them. Drawn last, the depth test throws those fragments away
+     before they are shaded — the same picture to the last bit (frame by frame, clock
+     frozen), and 3.7 ms a frame cheaper in the hero and in the plaza on the Intel iGPU.
+     Nothing opaque sits exactly in its plane: the road is lifted 12 mm and the
+     crossing has a polygon offset, so the order cannot flip a tie. */
+  floor.renderOrder = 1;
+  /* about two thirds of the way through the scene's draw stream: where the fabrics' frames run (clothsched.js) */
+  floor.onBeforeRender = (r, s, cam) => { if (cam === camera) clothRun(r.getContext()); };
   scene.add(floor);
   WORLD.floor = floor;
 

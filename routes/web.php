@@ -1,14 +1,55 @@
 <?php
 
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\OperatorSessionController;
+use App\Http\Controllers\RedlightController;
+use App\Http\Controllers\RedlightLiveController;
+use App\Http\Controllers\TrafficReviewController;
 use Illuminate\Support\Facades\Route;
 
 // Home page: the WebGL landing built from resources/landing.
 Route::get('/', LandingController::class);
 
 // The dashboard (Vue). Its views are hash routes on /dashboard; CCTV has a path of its own.
-Route::view('/dashboard', 'app');
-Route::view('/dashboard/cctv', 'app');
+Route::view('/dashboard', 'app')->middleware('cache.headers:private;no_store');
+Route::view('/dashboard/cctv', 'app')->middleware('cache.headers:private;no_store');
+
+Route::get('/dang-nhap', [OperatorSessionController::class, 'create'])->name('login');
+Route::post('/dang-nhap', [OperatorSessionController::class, 'store'])->middleware('throttle:8,1');
+Route::post('/dang-xuat', [OperatorSessionController::class, 'destroy'])->name('logout');
+
+$operators = ['auth', 'can:operate-redlight', 'cache.headers:private;no_store'];
+Route::prefix('van-hanh')->middleware($operators)->group(function () {
+    Route::redirect('phan-tich-clip', '/dashboard?clip=1#incident-redlight')->name('ops.analyze');
+    Route::get('cctv', function (\Illuminate\Http\Request $request) {
+        $camera = $request->validate(['camera' => 'nullable|string|alpha_dash:ascii|max:40'])['camera'] ?? null;
+        return redirect('/dashboard'.($camera ? '?liveCamera='.rawurlencode($camera) : '').'#incident-redlight');
+    })->name('ops.live');
+    Route::get('canh-bao', [TrafficReviewController::class, 'index'])->name('ops.events');
+    Route::prefix('canh-bao/{event}')->where(['event' => '[a-f0-9]{64}'])->controller(TrafficReviewController::class)->group(function () {
+        Route::get('/', 'show')->name('ops.show');
+        Route::get('anh', 'evidence')->name('ops.evidence');
+        Route::post('xac-minh', 'review')->name('ops.review');
+        Route::post('ghi-chu', 'note')->name('ops.note');
+    });
+});
+
+Route::get('api/v1/red-light/live/cameras', [RedlightLiveController::class, 'cameras']);
+Route::prefix('api/v1/red-light/live')->middleware($operators)->controller(RedlightLiveController::class)->group(function () {
+    Route::post('/', 'open')->middleware('throttle:12,1');
+    Route::get('{key}', 'frame')->where('key', '[a-f0-9]{32}');
+    Route::post('{key}/arm', 'arm')->where('key', '[a-f0-9]{32}');
+    Route::delete('{key}', 'stop')->where('key', '[a-f0-9]{32}');
+});
+
+Route::get('api/v1/red-light/health', [RedlightController::class, 'health'])->middleware('throttle:60,1');
+Route::get('api/v1/red-light/samples/{camera}', [RedlightController::class, 'sample'])->where('camera', '[a-zA-Z0-9_-]+');
+Route::prefix('api/v1/red-light')->middleware($operators)->controller(RedlightController::class)->group(function () {
+    Route::post('runs', 'store')->middleware('throttle:6,1');
+    Route::get('runs/latest', 'latest');
+    Route::get('runs/{run}', 'show')->whereUuid('run');
+    Route::get('runs/{run}/evidence/{index}', 'evidence')->whereUuid('run')->whereNumber('index');
+});
 
 // The dashboard used to be the site root, so /cctv was its address.
 Route::redirect('/cctv', '/dashboard/cctv');

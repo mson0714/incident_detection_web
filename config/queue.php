@@ -34,6 +34,15 @@ return [
             'driver' => 'sync',
         ],
 
+        // Keep GPU work asynchronous even when the rest of the demo uses sync.
+        'redlight' => [
+            'driver' => 'database',
+            'table' => 'jobs',
+            'queue' => 'redlight',
+            'retry_after' => 1320,
+            'after_commit' => false,
+        ],
+
         'database' => [
             'driver' => 'database',
             'connection' => env('DB_QUEUE_CONNECTION'),

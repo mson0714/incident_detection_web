@@ -1,24 +1,10 @@
 
-/* the last link in the bar leaves the page for the dashboard, so it takes the accent */
-.nav-links .nav-app{ color:var(--accent); }
-
 /* ================================================== AIRSCOPE · placement
    The foreground is the nearest plane on the page and it stands in front of
    the reading, so it has to be kept off the places where the page keeps its
-   words. Two of those are settled here: the cards carry their captions along
-   the top edge (the facades and planting own the foot of the frame), and the
-   first chapter's figures sit in the clear court between the facade on the
-   left and the signal mast on the right. */
-.card-lab{ top:14px; bottom:auto; flex-wrap:wrap; align-items:baseline; row-gap:5px; }
-.card-lab .meta{ flex:0 0 100%; display:flex; justify-content:space-between; gap:10px;
-  font-style:normal; font-size:10px; letter-spacing:.16em; text-transform:uppercase;
-  color:rgba(230,237,246,.58); }
-.card-ar{ top:auto; bottom:14px; }
-.card-fr::after{ background:linear-gradient(rgba(4,8,16,.58), rgba(4,8,16,0) 40%); }
-
-/* the figure captions are short phrases in a narrow cell: balance the two
-   lines so a single word never sits alone on the second one */
-.gate-stats div span{ text-wrap:balance; }
+   words. The look of those words lives in redesign.css; this sheet only
+   decides where the cut-outs may stand, and ends with the motion rules the
+   performance test pins down (they must stay last, so they win). */
 
 /* without WebGL the wordmark is plain text, set by the template for four
    letters at 21.4vw; eight letters need 16.2vw to stay inside the frame */
@@ -31,7 +17,6 @@
 
 /* the colophon's labels run along the very bottom edge: the planting shows its
    tips only and the footer sits above them */
-.foot{ padding-bottom:clamp(74px,10vh,108px); }
 [data-fg="foot"] .fg-bush, [data-fg="foot"] .fg-grass, [data-fg="foot"] .fg-stones{ bottom:0; }
 [data-fg="foot"] .fg-el > img{ transform:translateY(max(0px, calc(100% - 54px))); }
 
@@ -48,41 +33,44 @@
   [data-fg] .fg-el--flip > img{ transform:translateY(max(0px, calc(100% - 64px))) scaleX(-1); }
   [data-fg] .fg-lantern{ bottom:-58px; }
   [data-fg] .fg-lantern > img{ transform:none; }
-  /* the cards stack and the first one rests right under the bar, so their
-     captions go back to the foot of each card, where the strips are shallow */
-  .card-lab{ top:auto; bottom:14px; }
-  .card-ar{ top:14px; bottom:auto; }
-  .card-fr::after{ background:linear-gradient(rgba(4,8,16,0) 46%, rgba(4,8,16,.80)); }
-  /* the vertical title hangs from the bar on the right edge; at this width that
-     is where the headline runs, and the B layout's rule outranks the plain
-     `display:none` the base sheet gives it */
-  body[data-layout-hero="b"] .hero-side{ display:none; }
+  .hero-side{ display:none; }
 }
 
 @media (min-width:821px){
-  /* The closing chapter: the template spreads its three left-hand items over
-     the rows the tall vertical title spans, which drops the call to action into
-     the lower-left corner where the foreground planting stands. They gather in
-     the middle instead, level with the title's centre, and the title is held
-     inside short frames so it never rises into the bar. */
-  body[data-layout-closing="b"] .fin{ grid-template-rows:1fr auto auto auto 1fr; }
-  body[data-layout-closing="b"] .fin .eyebrow{ grid-row:2; }
-  body[data-layout-closing="b"] .fin p{ grid-row:3; }
-  body[data-layout-closing="b"] .fin .cta{ grid-row:4; margin-top:14px; }
-  body[data-layout-closing="b"] .fin h2{ grid-row:1 / 6; font-size:clamp(46px,min(6vw,9vh),82px); }
-
-  /* eight letters run the whole width of the frame, so the lower right corner
-     the template leaves open is where the word's last two letters stand. The
-     live window hangs in the upper right instead, beside the vertical title. */
-  body[data-layout-hero="b"] .peek{
-    right:calc(var(--pad) + clamp(78px,7vw,120px));
-    top:calc(var(--nav-h) + clamp(14px,3vh,42px)); bottom:auto;
-  }
-  [data-fg="gate"] .fg-wall  { left:-2%;  bottom:-28px;  width:clamp(300px,31vw,500px); }
+  /* the first chapter's figures run the whole width in four tiles, so the
+     facade keeps to the corner and the grass sits lower than the template's */
+  [data-fg="gate"] .fg-wall  { left:-3%;  bottom:-70px;  width:clamp(260px,24vw,400px); }
   [data-fg="gate"] .fg-pine  { right:-6%; bottom:-46px;  width:clamp(160px,18vw,320px); }
-  [data-fg="gate"] .fg-grass { left:30%;  bottom:-210px; width:clamp(380px,48vw,820px); }
-  .gate-stats{ margin-left:auto; width:min(100%,56vw); }
+  [data-fg="gate"] .fg-grass { left:30%;  bottom:-230px; width:clamp(380px,48vw,820px); }
+  /* the right-hand bough and the hedge sit lower and smaller than the template's,
+     so the third card keeps its caption while the cards are still low in the frame */
+  [data-fg="pathways"] .fg-leaves { right:-8%; bottom:-150px; width:clamp(280px,32vw,560px); }
+  [data-fg="pathways"] .fg-bush   { right:-6%; bottom:-80px;  width:clamp(220px,26vw,460px); }
+  [data-fg="pathways"] .fg-sakura { left:-8%;  bottom:-130px; width:clamp(380px,44vw,760px); }
   /* the atlas plates run the whole width, so the third chapter's facade is a
      corner piece rather than a wall */
   [data-fg="lessons"] .fg-wall { right:-5%; bottom:-64px; width:clamp(200px,20vw,360px); }
 }
+
+/* ============================================ motion that stays on the compositor
+   Three things moved by animating a layout property — the load bar's right
+   edge, a tick's width, a hovered row's padding — and each of those is a layout
+   (for the row, a re-wrap and a repaint of its text-shadow) on every frame of
+   the transition, on a page whose main thread is busy drawing the scene. Each
+   is now a transform of the element itself, which the compositor plays alone. */
+
+/* the load bar advances while the scene is being built, which is exactly when
+   the main thread has no time to animate anything: a scale keeps moving anyway */
+.pre-bar i{ inset:0; transform:scaleX(0); transform-origin:left center; transition:transform .35s linear; }
+
+/* the chapter rail: a tick is full width and scaled down to 14/22 at rest */
+.rail i{ width:22px; transform:scaleX(.6364); transition:transform .5s var(--ease-out), background-color .5s var(--ease-out); }
+.rail button.on i, .rail button:hover i{ transform:none; }
+
+/* a hovered tile slides its contents across instead of growing its left padding */
+.les{ --nudge:6px; transition:none; }
+.les:hover{ padding-left:20px; }
+.les > .k{ transition:transform .5s var(--ease-out), color .4s; }
+.les > h3, .les > p, .les > .t{ transition:transform .5s var(--ease-out); }
+.les:hover > .k, .les:hover > h3, .les:hover > p, .les:hover > .t{ transform:translate3d(var(--nudge),0,0); }
+@media (max-width:820px){ .les{ --nudge:0px; } }

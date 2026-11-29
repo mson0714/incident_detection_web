@@ -328,7 +328,7 @@ function forecastAriaLabel(forecast) {
 
 .observed-series path {
   fill: none;
-  stroke: var(--cyan, #5eead4);
+  stroke: var(--blue, #75b9f3);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -336,7 +336,7 @@ function forecastAriaLabel(forecast) {
 
 .observed-series circle {
   fill: var(--panel, #121a24);
-  stroke: var(--cyan, #5eead4);
+  stroke: var(--blue, #75b9f3);
   stroke-width: 2;
 }
 
@@ -401,7 +401,7 @@ function forecastAriaLabel(forecast) {
   border-radius: 2px;
 }
 
-.legend-swatch--observed { background: var(--cyan, #5eead4); }
+.legend-swatch--observed { background: var(--blue, #75b9f3); }
 .legend-swatch--forecast { width: 10px; height: 10px; border-radius: 50%; background: var(--amber, #f2b866); }
 .legend-swatch--selected { width: 13px; height: 13px; border: 2px solid var(--amber, #f2b866); border-radius: 50%; }
 .legend-swatch--threshold { height: 0; border-top: 2px dashed var(--amber, #f2b866); }

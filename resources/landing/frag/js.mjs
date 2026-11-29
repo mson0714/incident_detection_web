@@ -136,12 +136,63 @@ export default function (script, sub) {
   /* every camera that draws the scene must tell the light sprites its own pixel scale */
   S('c.aspect = aspect; c.updateProjectionMatrix();\n  _push',
     'c.aspect = aspect; c.updateProjectionMatrix();\n  flareScale(c.fov, C.rt ? C.rt.height : renderer.domElement.height);\n  _push');
-  S('  renderer.render(scene, camera);\n  renderCards(',
-    '  flareScale(camera.fov, renderer.domElement.height);\n  renderer.render(scene, camera);\n  renderCards(');
+  /* the frame: how the card views get in (cardview.js) and what render() does (render.js),
+     and a quad pass that no longer clears twice (see the comment on pass) */
+  region('function renderCards(rt) {', '/* ==================================================== 13 · the machine */', read('cardview.js'));
+  region('let FRAME = 0;\nfunction render() {', 'function frame(now) {', read('render.js'));
+  S('  if (!additive) renderer.clear(true, false, false);\n  renderer.render(POST.qScene, POST.cam);\n}',
+    '  /* a pass writes every pixel of its target, so nothing is cleared ahead of it; only an\n' +
+    '     additive one is added onto the clear colour that render() lays down first, which\n' +
+    '     the bloom\'s up-pass has always relied on */\n' +
+    '  const keep = renderer.autoClear; renderer.autoClear = !!additive;\n' +
+    '  renderer.render(POST.qScene, POST.cam);\n' +
+    '  renderer.autoClear = keep;\n}');
+  /* the fabrics' frames run from inside the scene's draw stream (clothsched.js) instead of as callbacks of their own */
+  S('function createCloth(output, plate, options) {', read('clothsched.js') + 'function createCloth(output, plate, options) {');
+  S('raf = requestAnimationFrame(frame);', 'raf = clothRaf(frame);', true);
+  S('running = false; cancelAnimationFrame(raf); } else start(); };', 'running = false; clothCancel(raf); } else start(); };');
+  S('function frame(now) {\n  if (!running) return;\n', 'function frame(now) {\n  if (!running) return;\n  CLOTH_NOW = now;\n');
   S("console.error('[kage] job \"'", "console.error('[airscope] job \"'");
   /* the debug handle also carries the card viewports and the light finder */
-  S('anchors: () => anchors };', 'anchors: () => anchors, CARDS: CARDS, findLight: findLight, placeGlows: placeGlows };');
-  /* a resize reshapes every card frame, so the glows follow the lit objects again */
-  S('placeMoon();\n  layoutWord();\n  measure();\n}', 'placeMoon();\n  layoutWord();\n  measure();\n  placeGlows();\n}');
+  S('anchors: () => anchors };',
+    'anchors: () => anchors, CARDS: CARDS, findLight: findLight, placeGlows: placeGlows,\n' +
+    '  /* true: card views are quads in the scene pass, false: pasted afterwards (?cards=blit) */\n' +
+    '  cardQuads: on => { CARD_QUADS = !!on && WANT_POST; CARDS.forEach(C => { if (C.quad) C.quad.visible = false; }); },\n' +
+    '  /* true: the fabrics\' frames run inside the scene\'s draw stream, false: as callbacks of their own (?cloth=raf) */\n' +
+    '  clothMid: on => { CLOTH_MID = !!on; if (!CLOTH_MID) { const q = [...CLOTH_Q]; CLOTH_Q.clear(); q.forEach(f => requestAnimationFrame(f)); } } };');
+  /* a resize reshapes every card frame, so the glows follow the lit objects again;
+     it also re-fits the cloth canvases, whose pixel ratio follows the governor's */
+  S('placeMoon();\n  layoutWord();\n  measure();\n}', 'placeMoon();\n  layoutWord();\n  measure();\n  placeGlows();\n  CLOTHS.forEach(c => c.fit());\n}');
+
+  /* ---- performance ----------------------------------------------------------
+     The resolution governor is a fragment of its own, with its own tests: the
+     original read the raw frame interval against two fixed thresholds, so one
+     stall could trip it for good and a 60 Hz screen could never climb back. */
+  S("const PERF = { scale: 1, acc: 0, n: 0, locked: qs('adapt', '1') === '0' };",
+    read('governor.js') + "const PERF = { scale: 1, acc: 0, n: 0, cool: 0, wait: GOV.wait, probe: false, back: 1, settle: 0, locked: qs('adapt', '1') === '0' };");
+  S(/  if \(!PERF\.locked && clock > 2\.2\) \{[\s\S]*?\n  \}\n  RIG\.prog = /,
+    "  if (!PERF.locked && clock > 2.2) {\n    const to = govern(PERF, raw, now / 1000); /* … the governor reads the truth, in wall-clock time */\n    if (to) { PERF.scale = to; resize(); }\n  }\n  RIG.prog = ");
+
+  /* two per-element loops normalised a vector with Math.hypot, the general
+     n-ary routine, which costs a good deal more than the same square root
+     written out — and gives the same bits once they are stored: every node of
+     the cloth, every frame, and every texel of each normal map, once, at load */
+  S('const inv = 1 / Math.hypot(dzdx, dzdy, 1);', 'const inv = 1 / Math.sqrt(dzdx * dzdx + dzdy * dzdy + 1);');
+  S('const il = 1 / Math.hypot(nx, ny, nz);', 'const il = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz);');
+  /* … and its canvas is sized by the page's own pixel ratio (cap and governor), not a cap of its own */
+  S('const dpr = Math.min(devicePixelRatio || 1, 2);\n    const w = Math.max(1, Math.round(output.clientWidth * dpr));',
+    'const dpr = clothRatio();\n    const w = Math.max(1, Math.round(output.clientWidth * dpr));');
+  S('if (output.width !== w || output.height !== h) { output.width = w; output.height = h; }\n  }',
+    'if (output.width === w && output.height === h) return false;\n    output.width = w; output.height = h;\n    return true;\n  }');
+  S('return { refresh(){ syncSize(); upload(); start(); }, wake: start,',
+    'return { refresh(){ syncSize(); upload(); start(); }, wake: start,\n           fit(){ if (syncSize()) start(); },');
+
+  /* the load bar advances while the scene is being built, which is when the main
+     thread has no time for a width: it scales instead, on the compositor */
+  S("preFill.style.right = ((1 - p) * 100).toFixed(1) + '%';", "preFill.style.transform = 'scaleX(' + p.toFixed(3) + ')';");
+  /* a heading word keeps its own layer only while it travels: once the reveal has
+     landed the layer goes back to the page */
+  S('function wireReveals() {\n  splitHeadingWords();',
+    "function wireReveals() {\n  splitHeadingWords();\n  document.addEventListener('transitionend', e => {\n    if (e.propertyName === 'transform' && e.target.classList && e.target.classList.contains('word')) e.target.style.willChange = 'auto';\n  });");
   return s;
 }

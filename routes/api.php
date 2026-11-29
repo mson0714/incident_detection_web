@@ -14,7 +14,7 @@ Route::get('/model/metrics', [UrbanController::class, 'metrics']);
 Route::get('/pipeline/status', [UrbanController::class, 'pipeline']);
 Route::get('/health', [UrbanController::class, 'health']);
 Route::get('/cctv', [CctvController::class, 'index']);
-Route::get('/cctv/{id}/playback', [CctvController::class, 'playback'])->whereNumber('id')->middleware('throttle:30,1');
+Route::get('/cctv/{id}/playback', [CctvController::class, 'playback'])->where('id', '[A-Za-z0-9_-]{1,40}')->middleware('throttle:30,1');
 
 Route::prefix('v1/flood')->group(function () {
     Route::get('/health', [\App\Http\Controllers\FloodController::class, 'health']);

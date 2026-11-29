@@ -101,7 +101,7 @@ Trang cần Internet để tải font Be Vietnam Pro từ Google Fonts; three.js
 
 Trang mặc định của dashboard, `/dashboard#overview`, hiện là **Urban Operations Control Room**: CCTV là lớp quan sát đầu vào, còn Accident AI / Helmet AI / Red Light AI / Flood AI là bốn năng lực xử lý chính. Bố cục gồm AI Capability Map, Camera / Map Overview, luồng cảnh báo gần đây và trạng thái hệ thống. Số đếm 03/18/07/02 và các sự kiện là **UI SAMPLE** theo mockup, không phải kết quả inference. Chọn thẻ hoặc model card để mở workspace chi tiết tương ứng.
 
-Khung camera dùng lại trình xem ảnh công khai; tab Map chỉ đánh dấu camera có tọa độ đã xác minh, không suy đoán vị trí còn thiếu. Các AI ghi rõ **Chưa kết nối**. Dashboard PM2.5 cũ được giữ tại menu **Chất lượng không khí** (`/dashboard#air-quality`).
+Khung camera dùng lại trình xem ảnh công khai; tab Map chỉ đánh dấu camera có tọa độ đã xác minh. **Red Light AI** có hai chế độ nội bộ: nhận diện trên CCTV trực tiếp sau khi xác nhận vạch, và phân tích clip. [Kho cảnh báo Red Light](http://127.0.0.1:8000/van-hanh/canh-bao) lưu ảnh ứng viên từ clip, trạng thái xác minh và nhật ký theo tài khoản; không nhập các khung từ phiên live hay dữ liệu minh họa. Xem [cách tạo tài khoản, chạy worker và demo](docs/red-light.md#kho-cảnh-báo-nội-bộ-từ-clip). Các nhóm còn lại trên giao diện vẫn dùng dữ liệu minh họa. Dashboard PM2.5 nằm tại menu **Chất lượng không khí** (`/dashboard#air-quality`).
 
 ### CCTV trên web local
 
@@ -115,7 +115,7 @@ Tab **Video của bạn** phát MP4/WebM/OGV trên máy bằng trình duyệt, k
 
 ### Phạm vi hiện tại
 
-Phạm vi bàn giao là **web MVP**. Dữ liệu TP.HCM được tạo để demo, chưa nối OpenAQ/Open-Meteo, chưa huấn luyện XGBoost/Persistence hoặc tính SHAP thật. Bronze/Silver/Gold hiện chỉ là số liệu minh họa từ DB, chưa có kho Parquet hay pipeline Python cho PM2.5. Ngưỡng `35` và cooldown `6` giờ là cấu hình demo, không phải P90 đã tính từ train hoặc chuẩn sức khỏe. Chưa có đăng nhập, phân quyền, email/SMS hoặc triển khai Internet.
+Phạm vi bàn giao là **web MVP**. Dữ liệu TP.HCM được tạo để demo, chưa nối OpenAQ/Open-Meteo, chưa huấn luyện XGBoost/Persistence hoặc tính SHAP thật. Bronze/Silver/Gold hiện chỉ là số liệu minh họa từ DB, chưa có kho Parquet hay pipeline Python cho PM2.5. Ngưỡng `35` và cooldown `6` giờ là cấu hình demo, không phải P90 đã tính từ train hoặc chuẩn sức khỏe. Có đăng nhập dành cho vận hành Red Light; chưa có màn hình quản trị tài khoản, email/SMS hoặc triển khai Internet.
 
 Phần bổ sung Flood Detection nằm độc lập trong `ml/flood_detection`: baseline CPU-friendly, preprocessing/split Stage 2 và FastAPI inference worker. Laravel thêm schema/API `/api/v1/flood`; prediction được lưu idempotent nhưng chưa tự mở alert theo từng frame. Cần cung cấp dataset có license rõ ràng và đặt `FLOOD_API_TOKEN` trước khi dùng ngoài máy local.
 

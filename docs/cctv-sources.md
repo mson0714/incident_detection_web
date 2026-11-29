@@ -13,11 +13,25 @@ powershell -NoProfile -File scripts/collect-opencctv-vietnam.ps1
 
 Script có delay mặc định `500 ms/request`; giảm tốc độ hoặc dừng nếu website yêu cầu. Hãy đọc điều khoản và `robots.txt` trước khi xây collector ảnh/video riêng.
 
+## Camera video trực tiếp (HLS) cho module AI
+
+Kiểm tra ngày `2026-10-25`: Việt Nam chưa có camera giao thông công khai nào phát video; cổng TP.HCM chỉ cho ảnh 11–20 giây/ảnh, Đà Nẵng (`camera.0511.vn`) đã đóng, Hà Nội chỉ xem qua app iHanoi. Vì module **Red Light AI** cần video liên tục để theo dõi xe qua vạch dừng, catalog thứ hai [`docs/data/live-hls-cameras.csv`](data/live-hls-cameras.csv) gom các nguồn video công khai ngoài Việt Nam đã đọc được bằng `ffprobe` và OpenCV:
+
+| Nguồn | Số camera | Định dạng | Chất lượng đo được | Ghi chú |
+| --- | --- | --- | --- | --- |
+| [Seattle SDOT](https://the-sink.github.io/seattle-traffic-cams/) (danh sách `data/sdot.json`) | `394` giao lộ | HLS công khai, có CORS | 1280×720, 15 fps, trễ 10–20 s | Mẫu `CMR-0322` (24th Ave NW & NW Market St) nhìn thẳng xuống giao lộ, thấy đèn và vạch dừng |
+| [DelDOT](https://deldot.gov/map/) (JSON `tmc.deldot.gov/json/videocamera.json`) | `364`, trong đó `189` giao lộ đô thị | HLS công khai, có CORS | 1920×1080, 15 fps | Camera PTZ, góc quay đổi theo ca trực; phải xem trước khi chọn |
+| YouTube live giao lộ | `8` stream có đèn tín hiệu | Trình nhúng chính thức; HLS qua `yt-dlp` cho AI | 720p, 30–60 fps | Link HLS hết hạn sau ~6 giờ |
+
+Cột CSV: `source,id,name,region,stream_type,stream_url,page_url,lat,lon,notes`. `CctvController` chỉ nhận HLS `https` trên hai origin `video.deldot.gov` và `61e0c5d388c2e.streamlock.net` (cổng 443, đường dẫn `.m3u8`, không query) và id YouTube 11 ký tự; dòng khác bị bỏ. Trình duyệt tải playlist trực tiếp từ nguồn (không proxy). Nút **Lấy link HLS cho AI** ở camera YouTube gọi `?resolve=1`, server chạy `yt-dlp` (`CCTV_YT_DLP_PATH`, để trống để tắt) và chỉ trả URL `*.googlevideo.com`.
+
+Quyền sử dụng: SDOT và DelDOT là dữ liệu công khai của cơ quan nhà nước Mỹ, ghi nguồn khi dùng trong báo cáo. Luồng YouTube lấy qua `yt-dlp` chỉ dùng cho học thuật/demo, không phát lại hay lưu trữ công khai. Chi tiết khảo sát và cách ghi video mẫu: `red_light_ai/docs/cameras/NGUON_CAMERA_TRUC_TUYEN.md`.
+
 ## Nguồn đã xác minh truy cập được
 
 ### Xem trong Airscope
 
-Mở **[http://127.0.0.1:8000/dashboard/cctv](http://127.0.0.1:8000/dashboard/cctv)** (địa chỉ cũ `/cctv` tự chuyển hướng) hoặc menu **CCTV giao thông**. Danh mục có tìm kiếm không dấu, lọc khu vực và phân trang; API `GET /api/cctv` chỉ đọc CSV local, không tải frame hoặc kiểm tra hàng loạt camera.
+Mở **[http://127.0.0.1:8000/dashboard/cctv](http://127.0.0.1:8000/dashboard/cctv)** (địa chỉ cũ `/cctv` tự chuyển hướng) hoặc menu **CCTV giao thông**. Danh mục có tìm kiếm không dấu, lọc loại nguồn (video/ảnh), lọc khu vực và phân trang; API `GET /api/cctv` chỉ đọc hai CSV local, không tải frame hoặc kiểm tra hàng loạt camera.
 
 Kiểm tra lại ngày `2026-10-05`: trang OpenCCTV vẫn trả `X-Frame-Options: SAMEORIGIN`, nhưng trang camera mẫu **11B Nguyễn Bỉnh Khiêm** có liên kết **Open feed URL** tới ảnh gốc công khai của Cổng giao thông TP.HCM. Ảnh gốc trả `200 image/jpeg` và hiển thị trực tiếp trong Airscope. Ứng dụng chỉ đọc trang của camera đang chọn để tìm đúng liên kết HTTPS `giaothong.hochiminhcity.gov.vn/render/ImageHandler.ashx?id=...`, cache metadata 6 giờ; không tải hàng loạt catalog, không proxy ảnh, không sử dụng signed feed/token OpenCCTV.
 

@@ -22,6 +22,12 @@ services:
       CACHE_STORE: file
       SESSION_DRIVER: file
       QUEUE_CONNECTION: sync
+      REDLIGHT_WORKER_URL: "${REDLIGHT_WORKER_URL:-http://host.docker.internal:8091}"
+      REDLIGHT_API_TOKEN: "${REDLIGHT_API_TOKEN:-}"
+      REDLIGHT_WEB_MAX_MB: "${REDLIGHT_WEB_MAX_MB:-32}"
+      REDLIGHT_WEB_MAX_FRAMES: "${REDLIGHT_WEB_MAX_FRAMES:-1800}"
+      REDLIGHT_SILVA_CLIP: "${REDLIGHT_SILVA_CLIP:-/opt/redlight/video3.mp4}"
+      REDLIGHT_DEMO_DIR: "${REDLIGHT_DEMO_DIR:-/opt/redlight/demo_clips}"
       URBAN_MODE: "${URBAN_MODE:-synthetic}"
       URBAN_CITY: "${URBAN_CITY:-Ho Chi Minh City}"
       URBAN_TIMEZONE: "${URBAN_TIMEZONE:-Asia/Ho_Chi_Minh}"

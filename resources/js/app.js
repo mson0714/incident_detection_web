@@ -2,4 +2,5 @@ import './bootstrap';
 import { createApp } from 'vue';
 import App from './App.vue';
 
-createApp(App).mount('#app');
+const root = document.getElementById('app');
+createApp(App, { canOperate: root.dataset.operator === 'yes' }).mount(root);

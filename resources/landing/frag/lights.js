@@ -21,21 +21,27 @@ function buildLights() {
   moonKey.target.position.set(0, 8, -40); scene.add(moonKey.target);
   scene.add(moonKey);
 
+  /* Point lights are the one lighting cost that grows with what is on screen:
+     three.js runs every light's shading on every lit fragment, in range or not
+     (≈ 1.1 ms a frame each at 1280×720 on the Intel iGPU). Seven are kept — the
+     four street lamps in world3.js and the three below. A blue glow on the hall
+     sign and a blue fill over the flight used to be two more; with them gone the
+     picture moves by under 0.3 of 255 on average in every chapter (no 64 px
+     tile by more than 7, and that one is the hall sign), so they were not worth
+     2.3 ms. Merging more of them looked worse for a few percent more: see the
+     README ("Hiệu năng"). */
+
   /* The centre's own light. It pools on the podium and the head of the flight
      and nothing else — a range that reaches the tower turns the whole building
      into a lantern and the silhouette disappears. */
   const hallL = new THREE.PointLight(0xffc27a, 2.4, 16, 2);
   hallL.position.set(0, PODIUM + 1.4, CIVIC_Z + 9.0); scene.add(hallL); WORLD.hallLight = hallL;
-  const dashL = new THREE.PointLight(0x7ab4ff, 1.8, 20, 2);
-  dashL.position.set(0, PODIUM + 7.5, CIVIC_Z + 9.5); scene.add(dashL);
 
-  /* the moon throws almost nothing, but a trace of blue high on the right keeps
-     it attached to the scene instead of floating on top of it */
+  /* the moon itself throws little, but this blue high on the right is the
+     biggest single light in the frame: it is the right-hand face of the trees,
+     the towers and the flight, and keeps the moon attached to the scene */
   const moonL = new THREE.PointLight(0x7aa4ff, 2.2, 46, 2);
   moonL.position.set(11.0, 17.0, -24.0); scene.add(moonL); WORLD.moonLight = moonL;
-
-  const fill = new THREE.PointLight(0x78a8ff, .9, 30, 2);
-  fill.position.set(-1, 13.5, -16.0); scene.add(fill);
 
   /* the flight is the spine of the composition — without a lamp of its own it
      falls into the same black as the ground and the eye has nothing to climb */

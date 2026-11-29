@@ -155,6 +155,14 @@ function buildStills() {
   placeGlows();
 }
 
+/* The fabric is drawn at the page's own pixel ratio — the same cap, times the
+   governor's scale — so a machine that has to give up pixels gives them up in
+   the three cloth canvases as well as in the scene. They are the other big
+   fill on the page: a window and its bleed, at full density, each with its own
+   multisampled buffer. */
+const CLOTHS = [];
+const clothRatio = () => Math.min(devicePixelRatio || 1, DPR_CAP) * PERF.scale;
+
 function buildCardCloth() {
   if (COARSE) return;                     /* no pointer to brush it with */
   CARDS.forEach(C => {
@@ -175,6 +183,7 @@ function buildCardCloth() {
       cornerRadius: 20, perspective: 1200, pin: 'top' });
     /* only hide the card's own painting once the fabric is really carrying it */
     if (!inst) { out.remove(); return; }
+    CLOTHS.push(inst);
     fr.classList.add('on-cloth');
     const card = fr.closest('.card') || fr;
     card.addEventListener('pointerenter', () => inst.setEdge(.185), { passive: true });

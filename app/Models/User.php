@@ -33,6 +33,13 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public const INTERNAL_ROLES = ['operator', 'admin'];
+
+    public function canOperate(): bool
+    {
+        return $this->is_active && in_array($this->role, self::INTERNAL_ROLES, true);
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -43,6 +50,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 }

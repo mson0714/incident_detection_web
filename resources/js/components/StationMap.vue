@@ -226,8 +226,8 @@ onBeforeUnmount(() => {
   width: 100%;
   min-height: 430px;
   overflow: hidden;
-  background: #e9efee;
-  border: 1px solid #d3dfdd;
+  background: #0a1220;
+  border: 1px solid var(--line);
   border-radius: 14px;
   isolation: isolate;
 }
@@ -239,14 +239,14 @@ onBeforeUnmount(() => {
   top: 14px;
   left: 50%;
   max-width: calc(100% - 28px);
-  padding: 8px 12px;
-  color: #153a40;
-  font-size: 0.8rem;
-  line-height: 1.35;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #d3dfdd;
-  border-radius: 8px;
-  box-shadow: 0 5px 18px rgba(21, 58, 64, 0.12);
+  padding: 9px 14px;
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  background: rgba(8, 13, 22, 0.94);
+  border: 1px solid var(--line-hi);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -259,39 +259,38 @@ onBeforeUnmount(() => {
   bottom: 14px;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px 12px;
+  gap: 7px 14px;
   max-width: calc(100% - 28px);
-  padding: 7px 9px;
-  color: #c6d2df;
-  font-size: 0.72rem;
+  padding: 8px 11px;
+  color: var(--ink-dim);
+  font-size: 0.78rem;
   line-height: 1.3;
-  background: rgba(11, 17, 24, 0.88);
-  border: 1px solid #253444;
-  border-radius: 7px;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+  background: rgba(8, 13, 22, 0.9);
+  border: 1px solid var(--line-hi);
+  border-radius: 10px;
   pointer-events: none;
 }
 
 .map-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .legend-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex: 0 0 auto;
   border-radius: 50%;
 }
 
-.legend-dot--normal { background: #087f76; }
-.legend-dot--elevated { background: #c87725; }
-.legend-dot--unknown { background: #879595; }
+.legend-dot--normal { background: #3ee08a; }
+.legend-dot--elevated { background: #ff756f; }
+.legend-dot--unknown { background: #8a98ac; }
 
 .map-empty {
   top: 50%;
-  color: #637779;
+  color: var(--muted);
   transform: translate(-50%, -50%);
 }
 
@@ -299,21 +298,50 @@ onBeforeUnmount(() => {
   min-height: 430px;
   width: 100%;
   font: inherit;
-  color: #153a40;
-  background: #e9efee;
+  color: var(--ink);
+  background: #0a1220;
 }
 
+/* the street tiles are light; inverting only their pane keeps the markers and controls as they are */
 :deep(.leaflet-tile-pane) {
-  filter: saturate(0.36) contrast(0.96);
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.55);
+}
+
+:deep(.leaflet-bar) {
+  border: 1px solid var(--line-hi);
+  box-shadow: none;
+}
+
+:deep(.leaflet-bar a) {
+  color: var(--ink);
+  background: #0d1626;
+  border-bottom-color: var(--line);
+}
+
+:deep(.leaflet-bar a:hover) {
+  color: var(--ember);
+  background: #16223a;
 }
 
 :deep(.leaflet-control-attribution) {
-  color: #637779;
-  background: rgba(255, 255, 255, 0.88);
+  color: var(--muted);
+  background: rgba(8, 13, 22, 0.85);
 }
 
 :deep(.leaflet-control-attribution a) {
-  color: #087f76;
+  color: var(--ember);
+}
+
+:deep(.leaflet-popup-content-wrapper),
+:deep(.leaflet-popup-tip) {
+  color: var(--ink);
+  background: #0e1727;
+  border: 1px solid var(--line-hi);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+:deep(.leaflet-container a.leaflet-popup-close-button) {
+  color: var(--muted);
 }
 
 :deep(.urban-station-marker) {
@@ -321,34 +349,34 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 42px !important;
   height: 42px !important;
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 800;
+  color: #06101a;
+  font-size: 0.8rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  border: 3px solid rgba(255, 255, 255, 0.95);
+  border: 3px solid #050810;
   border-radius: 50%;
-  box-shadow: 0 3px 10px rgba(21, 58, 64, 0.26);
+  box-shadow: 0 0 0 1px rgba(230, 237, 246, 0.35), 0 6px 18px rgba(0, 0, 0, 0.6);
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 
-:deep(.urban-station-marker--elevated) { background: #c87725; }
-:deep(.urban-station-marker--normal) { background: #087f76; }
-:deep(.urban-station-marker--unknown) { background: #879595; }
+:deep(.urban-station-marker--elevated) { background: #ff756f; }
+:deep(.urban-station-marker--normal) { background: #3ee08a; }
+:deep(.urban-station-marker--unknown) { background: #8a98ac; }
 
 :deep(.urban-station-marker:hover),
 :deep(.urban-station-marker:focus-visible),
 :deep(.urban-station-marker.is-selected) {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(8, 127, 118, 0.24), 0 5px 14px rgba(21, 58, 64, 0.3);
+  box-shadow: 0 0 0 4px rgba(255, 138, 31, 0.5), 0 6px 18px rgba(0, 0, 0, 0.6);
 }
 
 :deep(.urban-station-popup) {
   display: grid;
   gap: 4px;
-  min-width: 170px;
-  color: #153a40;
-  font-size: 0.78rem;
+  min-width: 180px;
+  color: var(--ink-dim);
+  font-size: 0.82rem;
 }
 
-:deep(.urban-station-popup strong) { font-size: 0.86rem; }
+:deep(.urban-station-popup strong) { color: var(--ink); font-size: 0.92rem; }
 </style>

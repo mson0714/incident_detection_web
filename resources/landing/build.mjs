@@ -99,8 +99,10 @@ css = sub(css, `filter:saturate(.88) brightness(.86);`, `filter:saturate(.95) br
 css = sub(css, `[data-fg="pathways"] .fg-lantern > img{ filter:saturate(.96) brightness(1); }`, `[data-fg="pathways"] .fg-lantern > img{ filter:none; }`);
 css = sub(css, `/* the lantern is the one lit object in the library — it keeps its ember */`, `/* the street lamp is the one lit object in the library — it keeps its glow */`);
 
-/* where the foreground may stand, and where the cards keep their words */
-css += '\n' + frag('urban.css');
+/* the page's own look over the template's base rules, then where the
+   foreground may stand and the motion rules the performance test pins down
+   (urban.css stays last, so its rules win) */
+css += '\n' + frag('redesign.css') + '\n' + frag('urban.css');
 
 /* ============================================================== head + body */
 const head = `<!DOCTYPE html>
@@ -114,7 +116,7 @@ const head = `<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
 <script>
 /* the dashboard used to be the site root, so old links ended in #overview,
    #air-quality and the like — send them on to where those views live now */
@@ -125,6 +127,9 @@ if (/^#(overview|air-quality|map|alerts|model|pipeline|cctv|incident-[a-z]+)$/.t
 /* ================================================================== JS */
 for (const [from, to] of (has('js-edits.json') ? JSON.parse(frag('js-edits.json')) : [])) script = sub(script, from, to, true);
 if (has('js.mjs')) script = (await import(pathToFileURL(path.join(SP, 'frag', 'js.mjs')).href + '?t=' + Date.now())).default(script, sub);
+
+/* the page's own interactions ride after the engine, inside the document */
+script = sub(script, '</body>', '<script>\n' + frag('ui.js') + '</script>\n</body>');
 
 const body = frag('body.html').replaceAll('%ASSETS%', URLS.assets).replaceAll('%APP%', URLS.app);
 const unresolved = body.match(/%[A-Z]+%/g);

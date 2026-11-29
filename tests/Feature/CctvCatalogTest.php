@@ -6,6 +6,13 @@ use Tests\TestCase;
 
 class CctvCatalogTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // These tests describe the OpenCCTV catalog alone; the live video catalog has its own test class.
+        config(['cctv.live_catalog_path' => null]);
+    }
+
     public function test_catalog_works_without_database_or_remote_requests(): void
     {
         \Illuminate\Support\Facades\Http::preventStrayRequests();
