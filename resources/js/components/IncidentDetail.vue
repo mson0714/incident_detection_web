@@ -5,7 +5,14 @@ import { createIncidentFixtures, filterIncidents, incidentProfiles, reviewStates
 import IncidentEvidence from './IncidentEvidence.vue';
 import RedlightConsole from './RedlightConsole.vue';
 import RedlightLive from './RedlightLive.vue';
+import RedlightNotifications from './RedlightNotifications.vue';
 const clipOpen = ref(new URLSearchParams(window.location.search).get('clip') === '1');
+const clipStarted = ref(clipOpen.value);
+const notifications = ref(null);
+function toggleClip(event) {
+    clipOpen.value = event.target.open;
+    if (clipOpen.value) clipStarted.value = true;
+}
 const requestedCamera = new URLSearchParams(window.location.search).get('liveCamera');
 const liveHref = requestedCamera && /^[\w-]{1,40}$/.test(requestedCamera)
     ? '/van-hanh/cctv?camera=' + encodeURIComponent(requestedCamera) : '/van-hanh/cctv';
@@ -14,8 +21,14 @@ const props = defineProps({ typeId: { type: String, required: true }, canOperate
 defineEmits(['back', 'open-type']);
 const type = computed(() => eventTypes.find((item) => item.id === props.typeId));
 const profile = computed(() => incidentProfiles[props.typeId]);
-const records = ref(createIncidentFixtures(props.typeId));
-const selectedId = ref(records.value[0]?.id);
+const showDemo = ref(false);
+const records = ref([]);
+const selectedId = ref(null);
+function openDemo() {
+    records.value = createIncidentFixtures(props.typeId);
+    selectedId.value = records.value[0]?.id;
+    showDemo.value = true;
+}
 const query = ref('');
 const status = ref('');
 const severity = ref('');
@@ -58,16 +71,21 @@ function saveNote() {
     <div class="incident-page" :style="{ '--event': type.color }">
         <div class="incident-breadcrumb"><button @click="$emit('back')">← Tổng quan</button><span>/</span><span>Chi tiết cảnh báo</span><span>/</span><strong>{{ type.label }}</strong></div>
         <header class="incident-hero"><div><span class="incident-kicker">{{ profile.code }} / INCIDENT WORKSPACE</span><h2>{{ type.description }}<span>.</span></h2><p>{{ profile.intro }}</p></div><div class="hero-model"><i></i><span>{{ type.model }}<small>{{ typeId === 'redlight' ? 'CCTV trực tiếp / clip' : 'Chưa kết nối suy luận' }}</small></span></div></header>
-        <nav class="incident-type-tabs" aria-label="Nhóm cảnh báo"><button v-for="item in eventTypes" :key="item.id" :aria-current="item.id === typeId ? 'page' : undefined" :style="{ '--type-color': item.color }" @click="$emit('open-type', item.id)"><i></i>{{ item.label }}<span v-if="typeId !== 'redlight' && item.id !== 'redlight'">{{ String(item.count).padStart(2, '0') }}</span></button></nav>
+        <nav class="incident-type-tabs" aria-label="Nhóm cảnh báo"><button v-for="item in eventTypes" :key="item.id" :aria-current="item.id === typeId ? 'page' : undefined" :style="{ '--type-color': item.color }" @click="$emit('open-type', item.id)"><i></i>{{ item.label }}</button></nav>
         <template v-if="typeId === 'redlight'">
             <p class="redlight-entry" v-if="canOperate"><a href="/van-hanh/canh-bao">Mở danh sách cảnh báo và nhật ký xác minh →</a></p>
             <p class="redlight-entry" v-else>Phân tích và ảnh ứng viên dành cho tài khoản nội bộ.
                 <a href="/van-hanh/phan-tich-clip">Đăng nhập để phân tích clip</a> · <a :href="liveHref">Đăng nhập để mở AI trực tiếp</a>
             </p>
-            <RedlightLive v-if="canOperate" />
-            <details v-if="canOperate" class="redlight-archive" :open="clipOpen" @toggle="clipOpen = $event.target.open"><summary>Phân tích clip tải lên hoặc clip đã ghi</summary><RedlightConsole v-if="clipOpen" /></details>
+            <RedlightNotifications v-if="canOperate" ref="notifications" />
+            <RedlightLive v-if="canOperate" @notice="notifications?.show('live', $event)" />
+            <details v-if="canOperate" class="redlight-archive" :open="clipOpen" @toggle="toggleClip"><summary>Phân tích clip tải lên hoặc clip đã ghi</summary><RedlightConsole v-if="clipStarted" @notice="notifications?.show('clip', $event)" /></details>
             <details class="redlight-archive"><summary>Video tham khảo · Hà Nội (đã phân tích sẵn)</summary><IncidentEvidence type="redlight" camera="VNTRAFFIC" /></details>
         </template>
+        <section v-else-if="!showDemo" class="incident-demo">
+            <p>Chưa kết nối nguồn cảnh báo {{ type.description.toLowerCase() }}. Hiện chưa có hồ sơ vận hành để hiển thị.</p>
+            <button class="select" @click="openDemo">Xem ví dụ minh họa</button>
+        </section>
         <template v-else>
         <p class="incident-demo" role="note"><b>UI DEMO</b> Toàn bộ bản ghi, thời gian, mức độ và sơ đồ bên dưới là minh họa. Thao tác chỉ tồn tại trên trang này, sẽ đặt lại khi rời trang hoặc tải lại. Không phải kết luận AI hay bằng chứng vi phạm.</p>
         <section class="incident-stats" aria-label="Thống kê cảnh báo mẫu"><div><span>{{ typeId === 'flood' ? 'Vị trí theo dõi' : 'Tổng sự kiện' }}</span><strong>{{ String(records.length).padStart(2, '0') }}<small>MẪU</small></strong></div><div><span>Chờ xác minh</span><strong>{{ String(pendingCount).padStart(2, '0') }}</strong></div><div><span>Đã xử lý</span><strong>{{ String(resolvedCount).padStart(2, '0') }}</strong></div><div><span>Bằng chứng thực tế</span><strong>—<small>CHƯA KẾT NỐI</small></strong></div></section>

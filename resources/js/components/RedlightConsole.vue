@@ -1,6 +1,14 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { evidenceUrl, redlightHealth, redlightRun, startRedlight } from '../lib/redlight';
+import { clipNotice } from '../lib/redlightNotices';
+
+const emit = defineEmits(['notice']);
+function acceptResult(next) {
+    run.value = next;
+    const notice = clipNotice(next);
+    if (notice) emit('notice', notice);
+}
 
 const health = ref(null);
 const camera = ref('');
@@ -35,10 +43,11 @@ async function poll(id) {
     try {
         const next = await redlightRun(id);
         if (disposed || run.value?.id !== id) return;
-        run.value = next;
+        acceptResult(next);
         error.value = '';
     } catch (cause) {
-        if ([401, 403, 404].includes(cause.status)) { run.value = null; error.value = cause.message; return; }
+        if (disposed || run.value?.id !== id) return;
+        if ([401, 403, 404].includes(cause.status)) { run.value = null; emit('notice', null); error.value = cause.message; return; }
         error.value = 'Gián đoạn kết nối. Đang thử đọc lại trạng thái…';
     }
     if (!disposed && pending.value) timer = setTimeout(() => poll(id), 2500);
@@ -49,7 +58,10 @@ async function submit(sample = false) {
     if (!sample && file.value.size > health.value.max_upload_bytes) { error.value = 'Video vượt giới hạn tải lên.'; return; }
     busy.value = true;
     try {
-        run.value = await startRedlight({ camera: camera.value, file: file.value, sample });
+        const next = await startRedlight({ camera: camera.value, file: file.value, sample });
+        if (disposed) return;
+        emit('notice', null);
+        acceptResult(next);
         if (pending.value) poll(run.value.id);
     } catch (cause) { error.value = cause.message; }
     finally { busy.value = false; }

@@ -6,7 +6,9 @@ Worker đọc liên tục HLS công khai từ 7 camera Seattle và 3 DelDOT tron
 
 Chỉ chạy một phiên CCTV và một tác vụ suy luận trên GPU cùng lúc. Nếu camera quay, bị che hoặc mất kết nối, dừng và kiểm tra lại vạch; kiểm tra dịch chuyển ảnh tự động chỉ là hỗ trợ. **Dừng CCTV** để nhả nguồn. Worker tự ngắt nếu tab không đọc trạng thái trong 40 giây hoặc sau một giờ. Cần Internet, một tiến trình uvicorn duy nhất và web Laravel. Queue Laravel chỉ dành cho clip, không dùng cho live.
 
-Để phân tích offline, đăng nhập rồi mở **Phân tích clip tải lên hoặc clip đã ghi**; Silva là clip ban ngày. Video Hà Nội là video tham khảo độc lập, không tạo hồ sơ.
+Trong màn hình Red Light, khi worker gửi ứng viên live mới hoặc hoàn tất phân tích clip có ứng viên pha đỏ, một thông báo hiện kèm ảnh và thời điểm tính từ đầu nguồn. **Đã xem** chỉ đóng thông báo, không xác nhận vi phạm. Khôi phục một báo cáo đã hoàn tất không bật lại thông báo. Với clip, **Mở hồ sơ** dẫn tới bước xác minh.
+
+Để phân tích offline, đăng nhập rồi mở **Phân tích clip tải lên hoặc clip đã ghi**; Silva là clip ban ngày. Video Hà Nội có phụ đề theo thời điểm trong báo cáo `vntraffic_reallight_final_hybrid_960_demo/events.json`; phát video tham khảo không tạo hồ sơ.
 
 ## Kho cảnh báo nội bộ từ clip
 
@@ -78,6 +80,7 @@ Các đường dẫn dưới đây có tiền tố `/api/v1/red-light` và dùng
 | `POST /live/{id}/arm` | 5 điểm `[x,y]` chuẩn hóa 0..1 theo thứ tự trên |
 | `GET /live/{id}`, `DELETE /live/{id}` | Khung mới và sự kiện trong phiên hoặc dừng. Biến `after` / `seen` tránh truyền lại ảnh đã nhận |
 | `GET /health` | Camera, giới hạn, clip có sẵn; HTTP 503 khi worker chưa sẵn sàng |
+| `GET /events` | Tổng số hồ sơ từ clip và tối đa 20 hồ sơ gần nhất, chỉ người vận hành; không gồm phiên live |
 | `GET /samples/{camera}` | Phát MP4 đã đăng ký cho góc mẫu, hỗ trợ byte range; 404 nếu không có tệp và 409 nếu SHA-256 không khớp |
 | `POST /runs` | Multipart: `source=upload`, `camera`, `file`; hoặc `source=sample`, `camera` lấy từ khóa của `health.samples`. HTTP 202 vào hàng đợi, 200 nếu đã có kết quả |
 | `GET /runs/{uuid}` | `queued`, `processing`, `completed` (kèm `report.events`) hoặc `failed` |

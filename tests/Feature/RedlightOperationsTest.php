@@ -122,6 +122,7 @@ class RedlightOperationsTest extends TestCase
     public function test_guests_disabled_and_non_operators_cannot_process_or_read_private_data(): void
     {
         $this->get('/dang-nhap')->assertOk();
+        $this->getJson('/api/v1/red-light/events')->assertUnauthorized();
         $this->postJson('/api/v1/red-light/runs', [])->assertUnauthorized();
         $this->postJson('/api/v1/red-light/live', [])->assertUnauthorized();
         $user = $this->operator();
@@ -130,7 +131,9 @@ class RedlightOperationsTest extends TestCase
         $this->post('/dang-nhap', ['email' => $user->email, 'password' => 'only-a-test-password'])->assertSessionHasErrors('email');
         $this->assertGuest();
         $this->actingAs($user)->get('/van-hanh/canh-bao')->assertForbidden();
+        $this->getJson('/api/v1/red-light/events')->assertForbidden();
         $this->actingAs(User::factory()->create())->get('/van-hanh/canh-bao')->assertForbidden();
+        $this->getJson('/api/v1/red-light/events')->assertForbidden();
     }
 
     public function test_worker_ids_are_clip_scoped_and_legacy_private_runs_remain_private(): void
@@ -204,6 +207,22 @@ class RedlightOperationsTest extends TestCase
         $user->forceFill(['is_active' => false])->save();
         $this->app['auth']->forgetGuards();
         $this->getJson($page)->assertForbidden();
+    }
+
+    public function test_operator_dashboard_feed_contains_only_persisted_red_light_events(): void
+    {
+        $this->fakeWorker();
+        $run = $this->runFor('feed');
+        Storage::fake('local');
+        $this->finishRun($run);
+        $operator = $this->operator();
+        $this->login($operator);
+        $this->getJson('/api/v1/red-light/events')
+            ->assertOk()
+            ->assertJsonPath('count', 1)
+            ->assertJsonPath('events.0.id', TrafficEvent::sole()->id)
+            ->assertJsonPath('events.0.status', 'suspected')
+            ->assertJsonPath('events.0.source_kind', 'sample');
     }
 
     public function test_internal_accounts_are_provisioned_without_public_registration(): void

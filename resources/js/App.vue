@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
             <div v-if="synthetic && !isMonitoringView" class="data-notice" role="note"><span class="pill warn">DEMO</span> Dữ liệu trạm, dự báo và chỉ số đều được mô phỏng. Không phải kết quả huấn luyện, khuyến cáo y tế hoặc bản đồ phủ toàn thành phố.</div>
 
             <CctvBrowser v-if="activeView === 'cctv'" />
-            <UrbanMonitoringDashboard v-if="activeView === 'overview'" @open-cctv="navigate('cctv')" @open-incident="navigate(`incident-${$event}`)" />
+            <UrbanMonitoringDashboard v-if="activeView === 'overview'" :can-operate="canOperate" @open-cctv="navigate('cctv')" @open-incident="navigate(`incident-${$event}`)" />
             <IncidentDetail v-if="incidentType" :key="incidentType" :type-id="incidentType" :can-operate="canOperate" @back="navigate('overview')" @open-type="navigate(`incident-${$event}`)" />
 
             <template v-if="activeView === 'air-quality' || activeView === 'map'">

@@ -1,6 +1,9 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 import { liveRequest } from '../lib/redlight';
+import { liveNotice } from '../lib/redlightNotices';
+
+const emit = defineEmits(['notice']);
 
 const cameras = ref({}), camera = ref(''), key = ref(''), info = ref({}), picture = ref('');
 const points = ref([]), drawing = ref(false), busy = ref(false), error = ref(''), events = ref([]);
@@ -38,6 +41,9 @@ async function poll(k, gen) {
         if (disposed || gen !== generation) return;
         if (d.frame) picture.value = jpg(d.frame);
         if (d.events) events.value = d.events;
+        const notice = liveNotice(d, seen);
+        if (notice) emit('notice', notice);
+        error.value = '';
         version = d.version; seen = d.count;
         const { frame, events: ignored, ...status } = d;
         info.value = status;
@@ -46,6 +52,7 @@ async function poll(k, gen) {
         if (disposed || gen !== generation) return;
         if ([401, 403].includes(e.status)) {
             key.value = ''; picture.value = ''; events.value = []; info.value = {phase: 'stopped'};
+            emit('notice', null);
             error.value = 'Phiên không còn quyền vận hành. Vui lòng đăng nhập lại.';
             return;
         }
@@ -55,6 +62,7 @@ async function poll(k, gen) {
     timer = setTimeout(() => poll(k, gen), 240);
 }
 async function open() {
+    emit('notice', null);
     busy.value = true; error.value = ''; reference(); picture.value = ''; events.value = [];
     info.value = {phase:'connecting'}; version = seen = -1;
     const gen = ++generation;

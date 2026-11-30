@@ -99,7 +99,7 @@ Trang cần Internet để tải font Be Vietnam Pro từ Google Fonts; three.js
 
 ### Urban Monitoring Dashboard
 
-Trang mặc định của dashboard, `/dashboard#overview`, hiện là **Urban Operations Control Room**: CCTV là lớp quan sát đầu vào, còn Accident AI / Helmet AI / Red Light AI / Flood AI là bốn năng lực xử lý chính. Bố cục gồm AI Capability Map, Camera / Map Overview, luồng cảnh báo gần đây và trạng thái hệ thống. Số đếm 03/18/07/02 và các sự kiện là **UI SAMPLE** theo mockup, không phải kết quả inference. Chọn thẻ hoặc model card để mở workspace chi tiết tương ứng.
+Trên `/dashboard#overview`, người vận hành thấy tổng số hồ sơ Red Light từ clip và 20 hồ sơ mới nhất trong kho xác minh, cập nhật mỗi 15 giây. Khách không thấy dữ liệu nội bộ. Các nhóm chưa kết nối hiển thị dấu gạch ngang thay vì số đếm minh họa; ví dụ giao diện chỉ xuất hiện khi chọn **Xem ví dụ minh họa**.
 
 Khung camera dùng lại trình xem ảnh công khai; tab Map chỉ đánh dấu camera có tọa độ đã xác minh. **Red Light AI** có hai chế độ nội bộ: nhận diện trên CCTV trực tiếp sau khi xác nhận vạch, và phân tích clip. [Kho cảnh báo Red Light](http://127.0.0.1:8000/van-hanh/canh-bao) lưu ảnh ứng viên từ clip, trạng thái xác minh và nhật ký theo tài khoản; không nhập các khung từ phiên live hay dữ liệu minh họa. Xem [cách tạo tài khoản, chạy worker và demo](docs/red-light.md#kho-cảnh-báo-nội-bộ-từ-clip). Các nhóm còn lại trên giao diện vẫn dùng dữ liệu minh họa. Dashboard PM2.5 nằm tại menu **Chất lượng không khí** (`/dashboard#air-quality`).
 

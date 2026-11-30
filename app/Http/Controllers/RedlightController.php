@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\AnalyzeRedlight;
 use App\Models\RedlightRun;
+use App\Models\TrafficEvent;
 use App\Services\RedlightWorker;
 use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Http\JsonResponse;
@@ -25,6 +26,20 @@ class RedlightController extends Controller
     {
         $run = RedlightRun::where('owner', $this->owner($request))->latest('updated_at')->orderByDesc('id')->first();
         return response()->json(['run' => $run])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function events(): JsonResponse
+    {
+        $events = TrafficEvent::query()
+            ->latest('created_at')->orderByDesc('id')->limit(20)->get([
+                'id', 'camera',
+                'video_time_ms', 'status', 'source_kind', 'created_at',
+            ]);
+
+        return response()->json([
+            'count' => TrafficEvent::count(),
+            'events' => $events,
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function sample(string $camera)

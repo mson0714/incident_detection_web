@@ -11,7 +11,9 @@ const videoError = ref(false);
         <div v-if="type === 'redlight'" class="evidence-video-block">
             <div class="evidence-video-heading"><div><span>03 / RED LIGHT AI</span><strong>Video demo final · YOLO + HSV</strong></div><b>1080p · 16,7 GIÂY</b></div>
             <div class="evidence-video-frame">
-                <video class="evidence-video" :src="redLightVideoUrl" controls playsinline preload="metadata" aria-label="Video demo final phát hiện vượt đèn đỏ, YOLO kết hợp HSV" @error="videoError = true" @loadedmetadata="videoError = false"></video>
+                <video class="evidence-video" :src="redLightVideoUrl" controls playsinline preload="metadata" aria-label="Video demo final phát hiện vượt đèn đỏ, YOLO kết hợp HSV" @error="videoError = true" @loadedmetadata="videoError = false">
+                    <track kind="captions" src="/media/redlight-final-hybrid-960.vi.vtt" srclang="vi" label="Ứng viên trong clip tham khảo" default>
+                </video>
             </div>
             <p v-if="videoError" class="evidence-video-note" role="alert">Không tải được video. Vui lòng tải lại trang hoặc mở video bằng liên kết bên dưới.</p>
             <p class="evidence-video-note"><strong>Model xe final + model đèn v1, dự phòng HSV · imgsz 960.</strong> Video đã xử lý sẵn từ bản vntraffic_reallight_final_hybrid_960_demo, không phải camera trực tiếp. 39 ứng viên trong video tham khảo này độc lập với kết quả của clip bạn gửi.</p>

@@ -11,7 +11,7 @@ class RedlightRun extends Model
 
     protected $table = 'redlight_runs';
     protected $guarded = [];
-    protected $visible = ['id', 'camera', 'filename', 'status', 'error', 'report', 'max_frames'];
+    protected $visible = ['id', 'camera', 'filename', 'source_kind', 'status', 'error', 'report', 'max_frames'];
 
     protected function casts(): array
     {

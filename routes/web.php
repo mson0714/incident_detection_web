@@ -45,6 +45,7 @@ Route::prefix('api/v1/red-light/live')->middleware($operators)->controller(Redli
 Route::get('api/v1/red-light/health', [RedlightController::class, 'health'])->middleware('throttle:60,1');
 Route::get('api/v1/red-light/samples/{camera}', [RedlightController::class, 'sample'])->where('camera', '[a-zA-Z0-9_-]+');
 Route::prefix('api/v1/red-light')->middleware($operators)->controller(RedlightController::class)->group(function () {
+    Route::get('events', 'events');
     Route::post('runs', 'store')->middleware('throttle:6,1');
     Route::get('runs/latest', 'latest');
     Route::get('runs/{run}', 'show')->whereUuid('run');

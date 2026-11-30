@@ -1,22 +1,30 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { redlightHealth } from '../lib/redlight';
+import { useUrbanResource } from '../composables/useUrbanResource';
+import { formatDate } from '../lib/urban';
 import CctvLiveViewer from './CctvLiveViewer.vue';
 import CameraOverviewMap from './CameraOverviewMap.vue';
-import { demoEvents, eventTypes, filterEvents, overviewCameras } from '../lib/monitoring';
+import { eventTypes, overviewCameras } from '../lib/monitoring';
 
+const props = defineProps({ canOperate: Boolean });
 defineEmits(['open-cctv', 'open-incident']);
-const filter = ref('all');
 const view = ref('camera');
 const camera = ref(overviewCameras[0]);
 const expanded = ref(null);
-const events = computed(() => filterEvents(demoEvents, filter.value));
 const redlightReady = ref(null);
-onMounted(async () => {
-    try { redlightReady.value = (await redlightHealth()).ready === true; }
-    catch { redlightReady.value = false; }
+const feed = useUrbanResource('/api/v1/red-light/events', data => Number.isInteger(data?.count) && Array.isArray(data.events));
+let refreshTimer;
+onMounted(() => {
+    redlightHealth().then(h => { redlightReady.value = h.ready === true; }).catch(() => { redlightReady.value = false; });
+    if (props.canOperate) {
+        feed.load();
+        refreshTimer = setInterval(() => { if (!feed.state.loading) feed.load(undefined, { clear: feed.state.error }); }, 15000);
+    }
 });
-const typeOf = (id) => eventTypes.find((type) => type.id === id);
+onBeforeUnmount(() => clearInterval(refreshTimer));
+const events = computed(() => feed.state.data?.events ?? []);
+const statusNames = { suspected: 'Chờ xác minh', confirmed: 'Đã xác nhận', false_positive: 'Báo nhầm' };
 function selectCamera(id) {
     camera.value = overviewCameras.find((item) => item.id === id) ?? overviewCameras[0];
     view.value = 'camera';
@@ -31,14 +39,14 @@ const paths = {
 
 <template>
     <div class="monitoring">
-        <div class="demo-disclosure" role="note"><b>OPERATING MODE</b><span>Mở Red Light AI để kẻ vạch và nhận diện trên CCTV trực tiếp. Các số đếm và nhật ký ở trang tổng quan vẫn là dữ liệu minh họa.</span><strong>4 AI / CCTV INPUT</strong></div>
+        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Kho Red Light lưu hồ sơ từ clip đã phân tích. Cảnh báo CCTV trực tiếp chỉ hiển thị trong phiên đang xem.</span></div>
 
-        <section aria-label="Tổng quan sự kiện minh họa">
-            <div class="section-label"><span class="eyebrow">Tổng quan sự kiện</span><span class="pill warn">Minh họa</span></div>
+        <section aria-label="Tổng quan sự kiện">
+            <div class="section-label"><span class="eyebrow">Tổng quan sự kiện</span></div>
             <div class="event-metrics">
                 <button v-for="(type, index) in eventTypes" :key="type.id" class="event-metric" :style="{ '--event-color': type.color, '--reveal-order': index }" :aria-label="`Xem chi tiết ${type.label}`" @click="$emit('open-incident', type.id)">
                     <span class="metric-top"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="paths[type.icon]" /></svg></span><span class="metric-tag">{{ type.label }}</span><span class="metric-arrow" aria-hidden="true">↗</span></span>
-                    <span class="metric-number">{{ String(type.count).padStart(2, '0') }}<span>{{ type.unit }}</span></span>
+                    <span class="metric-number">{{ type.id === 'redlight' && !feed.state.error ? (feed.state.data?.count ?? '—') : '—' }}<span>{{ type.id !== 'redlight' ? 'Chưa kết nối' : canOperate ? 'hồ sơ từ clip' : 'Nội bộ' }}</span></span>
                     <span class="metric-desc">{{ type.description }}</span>
                 </button>
             </div>
@@ -84,17 +92,20 @@ const paths = {
 
         <div class="monitoring-bottom">
             <section class="monitor-panel recent-events" aria-labelledby="recent-events-title">
-                <header class="monitor-panel-head"><div><span class="section-number">03 / EVENT LOG</span><h2 id="recent-events-title">Luồng cảnh báo gần đây</h2></div><span class="demo-label">UI SAMPLE</span></header>
-                <div class="event-filter-bar"><span>{{ filter === 'all' ? 'Tất cả loại sự kiện' : typeOf(filter).description }}</span><button v-if="filter !== 'all'" @click="filter = 'all'">Xóa bộ lọc ×</button><span v-else>4 bản ghi mẫu</span></div>
-                <ul class="monitor-event-list">
-                    <li v-for="event in events" :key="event.id" :style="{ '--event-color': typeOf(event.type).color }">
+                <header class="monitor-panel-head"><div><span class="section-number">03 / EVENT LOG</span><h2 id="recent-events-title">Luồng cảnh báo Red Light</h2></div><span class="demo-label">KHO XÁC MINH</span></header>
+                <p v-if="!canOperate" class="event-empty"><a href="/van-hanh/canh-bao">Đăng nhập vận hành</a> để xem hồ sơ từ clip.</p>
+                <p v-else-if="feed.state.error" class="event-empty" role="alert">Không tải được kho cảnh báo. <button @click="feed.load(undefined, { clear: true })">Thử lại</button></p>
+                <p v-else-if="!feed.state.data" class="event-empty" role="status">Đang tải hồ sơ…</p>
+                <p v-else-if="!events.length" class="event-empty">Chưa có hồ sơ vượt đèn đỏ từ clip.</p>
+                <ul v-else class="monitor-event-list">
+                    <li v-for="event in events" :key="event.id" style="--event-color:#e8cd74">
                         <button :aria-expanded="expanded === event.id" :aria-controls="`detail-${event.id}`" @click="expanded = expanded === event.id ? null : event.id">
-                            <i aria-hidden="true"></i><span class="event-name">{{ typeOf(event.type).label }}<small>{{ event.camera }}</small></span><span class="event-camera">{{ event.camera }}</span><time>{{ event.time }}</time><span class="event-chevron" aria-hidden="true">{{ expanded === event.id ? '−' : '+' }}</span>
+                            <i aria-hidden="true"></i><span class="event-name">{{ statusNames[event.status] }}<small>{{ event.camera }}</small></span><span class="event-camera">{{ event.camera }}</span><time :datetime="event.created_at">{{ formatDate(event.created_at) }}</time><span class="event-chevron" aria-hidden="true">{{ expanded === event.id ? '−' : '+' }}</span>
                         </button>
-                        <div v-if="expanded === event.id" :id="`detail-${event.id}`" class="event-explanation">{{ event.note }} {{ event.id }} · Mã CAM trong mockup không liên kết với camera công khai phía trên.</div>
+                        <div v-if="expanded === event.id" :id="`detail-${event.id}`" class="event-explanation">{{ event.source_kind === 'sample' ? 'Clip mẫu' : 'Clip tải lên' }} · {{ event.video_time_ms / 1000 }} giây trong clip · <a :href="'/van-hanh/canh-bao/' + event.id">Mở hồ sơ xác minh</a></div>
                     </li>
                 </ul>
-                <footer class="event-footer">Mốc giờ minh họa · Chọn sự kiện để xem chi tiết</footer>
+                <footer v-if="canOperate" class="event-footer">Giờ lưu hồ sơ (Việt Nam) · <a href="/van-hanh/canh-bao">Xem toàn bộ hồ sơ</a></footer>
             </section>
 
             <section class="monitor-panel system-status" aria-labelledby="system-status-title">
@@ -103,12 +114,14 @@ const paths = {
                 <div class="system-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg><span>Luồng chuẩn: CCTV → AI inference → cảnh báo → xác minh → nhật ký điều hành.<br>Chưa hiển thị trạng thái online giả.</span></div>
             </section>
         </div>
-        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Camera thật · Sự kiện minh họa</span></footer>
+        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Camera thật · Red Light từ kho xác minh</span></footer>
     </div>
 </template>
 
 <style scoped>
 .monitoring { display: grid; gap: 20px; }
+.event-empty { margin:16px 22px; color:var(--ink-dim); }
+.event-camera { overflow-wrap:anywhere; }
 
 .demo-disclosure { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(230, 237, 246, .03); color: var(--ink-dim); font-size: 13.5px; line-height: 1.6; }
 .demo-disclosure b { flex: none; padding: 4px 10px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); color: var(--ember); font: 500 12px/1.4 var(--mono); letter-spacing: .1em; }
@@ -189,7 +202,7 @@ const paths = {
 .monitor-event-list, .service-list { margin: 0; padding: 0 22px; list-style: none; }
 .monitor-event-list li { border-bottom: 1px solid var(--line); }
 .monitor-event-list li:last-child { border-bottom: 0; }
-.monitor-event-list li > button { display: grid; grid-template-columns: 10px minmax(0, 1fr) 72px 52px 16px; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 0; border: 0; background: none; color: var(--ink); text-align: left; transition: color .25s; }
+.monitor-event-list li > button { display: grid; grid-template-columns: 10px minmax(0, 1fr) minmax(80px,1fr) 11ch 16px; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 0; border: 0; background: none; color: var(--ink); text-align: left; transition: color .25s; }
 .monitor-event-list li > button:hover { color: var(--event-color); }
 .monitor-event-list i { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--event-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--event-color) 18%, transparent); }
 .event-name { font-size: 14.5px; font-weight: 600; }
@@ -245,7 +258,7 @@ const paths = {
   .camera-directory { grid-template-columns: minmax(0, 1fr); padding: 14px; }
   .monitor-event-list, .service-list { padding: 0 16px; }
   .event-filter-bar { padding: 12px 16px; }
-  .monitor-event-list li > button { grid-template-columns: 10px minmax(0, 1fr) 52px 16px; gap: 10px; }
+  .monitor-event-list li > button { grid-template-columns: 10px minmax(0, 1fr) 11ch 16px; gap: 10px; }
   .event-camera { display: none; }
   .event-name small { display: block; margin-top: 3px; color: var(--muted); font: 400 12px var(--mono); }
   .event-footer, .system-note { padding-inline: 16px; }

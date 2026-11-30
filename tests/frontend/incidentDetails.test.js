@@ -3,11 +3,12 @@ import { test } from 'node:test';
 import { eventTypes } from '../../resources/js/lib/monitoring.js';
 import { createIncidentFixtures, filterIncidents, incidentProfiles, incidentTypeFromView, reviewStates } from '../../resources/js/lib/incidentDetails.js';
 
-test('each detail dataset matches its overview count and has unique explicit demo records', () => {
+test('only disconnected modules have optional demo records', () => {
     const ids = [];
     for (const type of eventTypes) {
         const records = createIncidentFixtures(type.id);
-        assert.equal(records.length, type.count);
+        if (type.id === 'redlight') assert.deepEqual(records, []);
+        else assert.ok(records.length > 0);
         assert.equal(incidentProfiles[type.id].checklist.length, 3);
         assert.ok(records.every((row) => row.id.startsWith('DEMO-') && row.type === type.id && reviewStates[row.status]));
         assert.ok(records.every((row) => /^\d{2}:\d{2}$/.test(row.time)));

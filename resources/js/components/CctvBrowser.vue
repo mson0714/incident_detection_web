@@ -164,6 +164,7 @@ onBeforeUnmount(clearVideo);
                     <p v-if="videoName" class="cctv-filename">{{ videoName }}</p>
                     <p v-if="videoError" class="notice error" role="alert">{{ videoError }}</p>
                     <button v-if="videoUrl" class="link-button" @click="clearVideo">Đóng video</button>
+                    <p>Trình phát cục bộ không chạy AI. <a href="/van-hanh/phan-tich-clip">Mở phân tích clip để phát hiện vượt đèn đỏ →</a></p>
                 </template>
                 <div class="cctv-footnote">Dùng cho nghiên cứu có trách nhiệm. Xem công khai không đồng nghĩa được tải, huấn luyện hoặc phân phối lại. Tên khu vực giữ theo nguồn catalog.</div>
             </section>
