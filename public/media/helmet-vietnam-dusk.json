@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "source": "pexels_36077788_vn_intersection_dusk.mp4",
+  "video": "helmet-vietnam-dusk.mp4",
+  "frames": 125,
+  "fps": 15.0,
+  "duration_seconds": 8.333333333333334,
+  "width": 1280,
+  "height": 720,
+  "detection_counts": {
+    "helmet": 1062,
+    "no_helmet": 5
+  },
+  "frames_with_detection": {
+    "helmet": 125,
+    "no_helmet": 5
+  },
+  "elapsed_seconds": 14.027,
+  "profile": "helmet_tiles_v2_640_0.42_no_helmet_full_0.34"
+}

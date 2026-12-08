@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { redlightHealth } from '../lib/redlight';
+import { helmetHealth } from '../lib/helmet';
 import { useUrbanResource } from '../composables/useUrbanResource';
 import { formatDate } from '../lib/urban';
 import CctvLiveViewer from './CctvLiveViewer.vue';
@@ -13,18 +14,43 @@ const view = ref('camera');
 const camera = ref(overviewCameras[0]);
 const expanded = ref(null);
 const redlightReady = ref(null);
-const feed = useUrbanResource('/api/v1/red-light/events', data => Number.isInteger(data?.count) && Array.isArray(data.events));
+const helmetReady = ref(null);
+const redlightFeed = useUrbanResource('/api/v1/red-light/events', data => Number.isInteger(data?.count) && Array.isArray(data.events));
+const helmetFeed = useUrbanResource('/api/v1/helmet/events', data => Number.isInteger(data?.count) && Array.isArray(data.events));
 let refreshTimer;
 onMounted(() => {
     redlightHealth().then(h => { redlightReady.value = h.ready === true; }).catch(() => { redlightReady.value = false; });
     if (props.canOperate) {
-        feed.load();
-        refreshTimer = setInterval(() => { if (!feed.state.loading) feed.load(undefined, { clear: feed.state.error }); }, 15000);
+        helmetHealth().then(h => { helmetReady.value = h.ready === true; }).catch(() => { helmetReady.value = false; });
+        redlightFeed.load();
+        helmetFeed.load();
+        refreshTimer = setInterval(() => {
+            if (!redlightFeed.state.loading) redlightFeed.load(undefined, { clear: redlightFeed.state.error });
+            if (!helmetFeed.state.loading) helmetFeed.load(undefined, { clear: helmetFeed.state.error });
+        }, 15000);
     }
 });
 onBeforeUnmount(() => clearInterval(refreshTimer));
-const events = computed(() => feed.state.data?.events ?? []);
+const events = computed(() => [...(redlightFeed.state.data?.events ?? []), ...(helmetFeed.state.data?.events ?? [])]
+    .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at)).slice(0, 20));
+const feedsReady = computed(() => Boolean(redlightFeed.state.data && helmetFeed.state.data));
+const feedError = computed(() => redlightFeed.state.error || helmetFeed.state.error);
+const connectedCount = computed(() => Number(redlightReady.value === true) + Number(helmetReady.value === true));
 const statusNames = { suspected: 'Chờ xác minh', confirmed: 'Đã xác nhận', false_positive: 'Báo nhầm' };
+function eventCount(type) {
+    if (type === 'redlight') return redlightFeed.state.error ? '—' : (redlightFeed.state.data?.count ?? '—');
+    if (type === 'helmet') return helmetFeed.state.error ? '—' : (helmetFeed.state.data?.count ?? '—');
+    return '—';
+}
+function serviceReady(type) {
+    return type === 'redlight' ? redlightReady.value : type === 'helmet' ? helmetReady.value : null;
+}
+function serviceText(type) {
+    const ready = serviceReady(type);
+    if (!['redlight', 'helmet'].includes(type)) return 'Chờ kết nối';
+    if (type === 'helmet' && !props.canOperate) return 'Nội bộ';
+    return ready === null ? 'Đang kiểm tra' : ready ? 'Worker sẵn sàng' : 'Chưa sẵn sàng';
+}
 function selectCamera(id) {
     camera.value = overviewCameras.find((item) => item.id === id) ?? overviewCameras[0];
     view.value = 'camera';
@@ -39,14 +65,14 @@ const paths = {
 
 <template>
     <div class="monitoring">
-        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Kho Red Light lưu hồ sơ từ clip đã phân tích. Cảnh báo CCTV trực tiếp chỉ hiển thị trong phiên đang xem.</span></div>
+        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Kho vận hành lưu ứng viên Red Light từ clip và No Helmet từ ảnh. Mọi kết quả cần người xem lại.</span></div>
 
         <section aria-label="Tổng quan sự kiện">
             <div class="section-label"><span class="eyebrow">Tổng quan sự kiện</span></div>
             <div class="event-metrics">
                 <button v-for="(type, index) in eventTypes" :key="type.id" class="event-metric" :style="{ '--event-color': type.color, '--reveal-order': index }" :aria-label="`Xem chi tiết ${type.label}`" @click="$emit('open-incident', type.id)">
                     <span class="metric-top"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="paths[type.icon]" /></svg></span><span class="metric-tag">{{ type.label }}</span><span class="metric-arrow" aria-hidden="true">↗</span></span>
-                    <span class="metric-number">{{ type.id === 'redlight' && !feed.state.error ? (feed.state.data?.count ?? '—') : '—' }}<span>{{ type.id !== 'redlight' ? 'Chưa kết nối' : canOperate ? 'hồ sơ từ clip' : 'Nội bộ' }}</span></span>
+                    <span class="metric-number">{{ eventCount(type.id) }}<span>{{ ['redlight', 'helmet'].includes(type.id) ? (canOperate ? 'hồ sơ cần xác minh' : 'Nội bộ') : 'Chưa kết nối' }}</span></span>
                     <span class="metric-desc">{{ type.description }}</span>
                 </button>
             </div>
@@ -92,29 +118,29 @@ const paths = {
 
         <div class="monitoring-bottom">
             <section class="monitor-panel recent-events" aria-labelledby="recent-events-title">
-                <header class="monitor-panel-head"><div><span class="section-number">03 / EVENT LOG</span><h2 id="recent-events-title">Luồng cảnh báo Red Light</h2></div><span class="demo-label">KHO XÁC MINH</span></header>
+                <header class="monitor-panel-head"><div><span class="section-number">03 / EVENT LOG</span><h2 id="recent-events-title">Luồng cảnh báo giao thông</h2></div><span class="demo-label">KHO XÁC MINH</span></header>
                 <p v-if="!canOperate" class="event-empty"><a href="/van-hanh/canh-bao">Đăng nhập vận hành</a> để xem hồ sơ từ clip.</p>
-                <p v-else-if="feed.state.error" class="event-empty" role="alert">Không tải được kho cảnh báo. <button @click="feed.load(undefined, { clear: true })">Thử lại</button></p>
-                <p v-else-if="!feed.state.data" class="event-empty" role="status">Đang tải hồ sơ…</p>
-                <p v-else-if="!events.length" class="event-empty">Chưa có hồ sơ vượt đèn đỏ từ clip.</p>
+                <p v-else-if="feedError" class="event-empty" role="alert">Không tải đủ kho cảnh báo. <button @click="redlightFeed.load(undefined, { clear: true }); helmetFeed.load(undefined, { clear: true })">Thử lại</button></p>
+                <p v-else-if="!feedsReady" class="event-empty" role="status">Đang tải hồ sơ…</p>
+                <p v-else-if="!events.length" class="event-empty">Chưa có hồ sơ Red Light hoặc No Helmet.</p>
                 <ul v-else class="monitor-event-list">
-                    <li v-for="event in events" :key="event.id" style="--event-color:#e8cd74">
+                    <li v-for="event in events" :key="event.id" :style="{ '--event-color': event.event_type === 'no_helmet' ? '#f4a261' : '#e8cd74' }">
                         <button :aria-expanded="expanded === event.id" :aria-controls="`detail-${event.id}`" @click="expanded = expanded === event.id ? null : event.id">
-                            <i aria-hidden="true"></i><span class="event-name">{{ statusNames[event.status] }}<small>{{ event.camera }}</small></span><span class="event-camera">{{ event.camera }}</span><time :datetime="event.created_at">{{ formatDate(event.created_at) }}</time><span class="event-chevron" aria-hidden="true">{{ expanded === event.id ? '−' : '+' }}</span>
+                            <i aria-hidden="true"></i><span class="event-name">{{ event.event_type === 'no_helmet' ? 'No Helmet' : 'Red Light' }} · {{ statusNames[event.status] }}<small>{{ event.camera }}</small></span><span class="event-camera">{{ event.camera }}</span><time :datetime="event.created_at">{{ formatDate(event.created_at) }}</time><span class="event-chevron" aria-hidden="true">{{ expanded === event.id ? '−' : '+' }}</span>
                         </button>
-                        <div v-if="expanded === event.id" :id="`detail-${event.id}`" class="event-explanation">{{ event.source_kind === 'sample' ? 'Clip mẫu' : 'Clip tải lên' }} · {{ event.video_time_ms / 1000 }} giây trong clip · <a :href="'/van-hanh/canh-bao/' + event.id">Mở hồ sơ xác minh</a></div>
+                        <div v-if="expanded === event.id" :id="`detail-${event.id}`" class="event-explanation">{{ event.source_kind === 'sample' ? (event.event_type === 'no_helmet' ? 'Ảnh demo' : 'Clip mẫu') : (event.event_type === 'no_helmet' ? 'Ảnh tải lên' : 'Clip tải lên') }}<template v-if="event.event_type !== 'no_helmet'"> · {{ event.video_time_ms / 1000 }} giây trong clip</template> · <a :href="'/van-hanh/canh-bao/' + event.id">Mở hồ sơ xác minh</a></div>
                     </li>
                 </ul>
                 <footer v-if="canOperate" class="event-footer">Giờ lưu hồ sơ (Việt Nam) · <a href="/van-hanh/canh-bao">Xem toàn bộ hồ sơ</a></footer>
             </section>
 
             <section class="monitor-panel system-status" aria-labelledby="system-status-title">
-                <header class="monitor-panel-head"><div><span class="section-number">04 / AI SERVICES</span><h2 id="system-status-title">Trạng thái hệ thống</h2></div><span class="service-count">{{ redlightReady === null ? '…' : Number(redlightReady) }}/4</span></header>
-                <ul class="service-list"><li v-for="type in eventTypes" :key="type.id" @click="$emit('open-incident', type.id)"><span><b class="service-index">{{ type.id.slice(0, 3).toUpperCase() }}</b>{{ type.model }}</span><span class="service-state">{{ type.id !== 'redlight' ? 'Chờ kết nối' : redlightReady === null ? 'Đang kiểm tra' : redlightReady ? 'Worker sẵn sàng' : 'Chưa sẵn sàng' }}<i aria-hidden="true"></i></span></li></ul>
+                <header class="monitor-panel-head"><div><span class="section-number">04 / AI SERVICES</span><h2 id="system-status-title">Trạng thái hệ thống</h2></div><span class="service-count">{{ connectedCount }}/4</span></header>
+                <ul class="service-list"><li v-for="type in eventTypes" :key="type.id" @click="$emit('open-incident', type.id)"><span><b class="service-index">{{ type.id.slice(0, 3).toUpperCase() }}</b>{{ type.model }}</span><span class="service-state" :class="{ online: serviceReady(type.id) === true }">{{ serviceText(type.id) }}<i aria-hidden="true"></i></span></li></ul>
                 <div class="system-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg><span>Luồng chuẩn: CCTV → AI inference → cảnh báo → xác minh → nhật ký điều hành.<br>Chưa hiển thị trạng thái online giả.</span></div>
             </section>
         </div>
-        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Camera thật · Red Light từ kho xác minh</span></footer>
+        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Red Light + No Helmet · kho xác minh nội bộ</span></footer>
     </div>
 </template>
 
@@ -219,6 +245,7 @@ const paths = {
 .service-index { display: inline-grid; place-items: center; min-width: 38px; height: 24px; margin-right: 10px; border: 1px solid var(--line-hi); border-radius: 6px; color: var(--ink-dim); font: 500 12px/1 var(--mono); letter-spacing: .04em; }
 .service-state { display: flex; align-items: center; gap: 9px; color: var(--ink-dim); font-size: 13px; font-weight: 400; }
 .service-state i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+.service-state.online { color: var(--good); }.service-state.online i { background: var(--good); }
 .system-note { display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.7; }
 .system-note svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--ember); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .monitoring-footer { display: flex; justify-content: space-between; gap: 15px; padding-top: 4px; color: var(--muted); font: 400 12px/1.5 var(--mono); letter-spacing: .06em; }

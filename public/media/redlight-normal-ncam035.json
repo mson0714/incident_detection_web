@@ -1,0 +1,35 @@
+{
+  "video": "..\\demo_videos_minh_son_20261207\\inputs\\01_redlight_normal_ncam035.mp4",
+  "video_sha256": "cf8efc8fee4bb953a8a693e933ebda46ef4217828c88d5c94d8d8e2d48861639",
+  "camera_id": "deldot_ncam035",
+  "fps": 15.0,
+  "size": [
+    800,
+    450
+  ],
+  "frames_total": 124,
+  "frames_processed": 124,
+  "duration_s": 8.27,
+  "processing": {
+    "seconds": 20.61,
+    "fps": 6.02
+  },
+  "models": {
+    "vehicle": "models\\vehicle\\best.pt",
+    "light": "models\\light\\best.pt"
+  },
+  "params": {
+    "vehicle_imgsz": 800,
+    "vehicle_conf": 0.3,
+    "vehicle_iou": 0.6,
+    "tracker": "bytetrack.yaml",
+    "light_conf": 0.1,
+    "light_hsv_fallback": false,
+    "dedupe_window_s": 0.25,
+    "dedupe_iou": 0.75,
+    "dedupe_distance": 0.01
+  },
+  "violations": 0,
+  "dedupe_dropped": 0,
+  "events": []
+}

@@ -7,7 +7,7 @@ test('only disconnected modules have optional demo records', () => {
     const ids = [];
     for (const type of eventTypes) {
         const records = createIncidentFixtures(type.id);
-        if (type.id === 'redlight') assert.deepEqual(records, []);
+        if (['redlight', 'helmet'].includes(type.id)) assert.deepEqual(records, []);
         else assert.ok(records.length > 0);
         assert.equal(incidentProfiles[type.id].checklist.length, 3);
         assert.ok(records.every((row) => row.id.startsWith('DEMO-') && row.type === type.id && reviewStates[row.status]));
@@ -19,13 +19,13 @@ test('only disconnected modules have optional demo records', () => {
 });
 
 test('detail filters combine status, severity and accent-insensitive query', () => {
-    const rows = createIncidentFixtures('helmet');
-    const found = filterIncidents(rows, { query: 'NUT GIAO MO PHONG', status: 'pending', severity: 'medium' });
+    const rows = createIncidentFixtures('accident');
+    const found = filterIncidents(rows, { query: 'NUT GIAO MO PHONG', status: 'pending', severity: 'high' });
     assert.ok(found.length > 0);
-    assert.ok(found.every((row) => row.status === 'pending' && row.severity === 'medium'));
+    assert.ok(found.every((row) => row.status === 'pending' && row.severity === 'high'));
     assert.equal(filterIncidents(rows, { query: rows[0].id }).length, 1);
     assert.equal(filterIncidents(rows, { query: 'does-not-exist' }).length, 0);
-    assert.equal(filterIncidents(rows).length, 18);
+    assert.equal(filterIncidents(rows).length, 3);
 });
 
 test('only known detail routes resolve and fixture mutations never affect a fresh page', () => {

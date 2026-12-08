@@ -20,6 +20,7 @@ const showLines = ref(true);
 const previewError = ref(false);
 let timer;
 let disposed = false;
+let queuedSample = '';
 
 const cameras = computed(() => health.value?.cameras ?? []);
 const sample = computed(() => health.value?.samples?.[camera.value]);
@@ -66,6 +67,24 @@ async function submit(sample = false) {
     } catch (cause) { error.value = cause.message; }
     finally { busy.value = false; }
 }
+async function runSample(nextCamera) {
+    if (pending.value) {
+        error.value = 'Đang có một clip được xử lý. Chờ hoàn tất rồi chạy ca tiếp theo.';
+        return;
+    }
+    if (busy.value || !health.value) {
+        queuedSample = nextCamera;
+        return;
+    }
+    if (!cameras.value.includes(nextCamera)) {
+        error.value = 'Clip demo này chưa được đăng ký với worker hiện tại.';
+        return;
+    }
+    camera.value = nextCamera;
+    previewError.value = false;
+    await submit(true);
+}
+defineExpose({ runSample });
 onMounted(async () => {
     busy.value = true;
     try {
@@ -74,6 +93,11 @@ onMounted(async () => {
         if (pending.value) poll(run.value.id);
     } catch (cause) { error.value = cause.message || 'Không tải được lần phân tích gần nhất.'; }
     finally { busy.value = false; }
+    if (queuedSample) {
+        const nextCamera = queuedSample;
+        queuedSample = '';
+        await runSample(nextCamera);
+    }
 });
 onUnmounted(() => { disposed = true; stopPolling(); });
 </script>

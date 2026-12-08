@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "source": "03_helmet_normal_traffic.mp4",
+  "video": "helmet-normal-traffic.mp4",
+  "frames": 124,
+  "fps": 10.0,
+  "duration_seconds": 12.4,
+  "width": 1280,
+  "height": 720,
+  "detection_counts": {
+    "helmet": 160
+  },
+  "frames_with_detection": {
+    "helmet": 78
+  },
+  "elapsed_seconds": 13.821,
+  "profile": "helmet_tiles_v2_640_0.42_no_helmet_full_0.34"
+}

@@ -1,17 +1,27 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { eventTypes } from '../lib/monitoring';
 import { createIncidentFixtures, filterIncidents, incidentProfiles, reviewStates, severityLabels } from '../lib/incidentDetails';
 import IncidentEvidence from './IncidentEvidence.vue';
 import RedlightConsole from './RedlightConsole.vue';
+import RedlightVideoGallery from './RedlightVideoGallery.vue';
 import RedlightLive from './RedlightLive.vue';
 import RedlightNotifications from './RedlightNotifications.vue';
+import HelmetConsole from './HelmetConsole.vue';
+import HelmetVideoGallery from './HelmetVideoGallery.vue';
 const clipOpen = ref(new URLSearchParams(window.location.search).get('clip') === '1');
 const clipStarted = ref(clipOpen.value);
+const redlightConsole = ref(null);
 const notifications = ref(null);
 function toggleClip(event) {
     clipOpen.value = event.target.open;
     if (clipOpen.value) clipStarted.value = true;
+}
+async function runRedlightSample(camera) {
+    clipOpen.value = true;
+    clipStarted.value = true;
+    await nextTick();
+    redlightConsole.value?.runSample(camera);
 }
 const requestedCamera = new URLSearchParams(window.location.search).get('liveCamera');
 const liveHref = requestedCamera && /^[\w-]{1,40}$/.test(requestedCamera)
@@ -70,16 +80,21 @@ function saveNote() {
 <template>
     <div class="incident-page" :style="{ '--event': type.color }">
         <div class="incident-breadcrumb"><button @click="$emit('back')">← Tổng quan</button><span>/</span><span>Chi tiết cảnh báo</span><span>/</span><strong>{{ type.label }}</strong></div>
-        <header class="incident-hero"><div><span class="incident-kicker">{{ profile.code }} / INCIDENT WORKSPACE</span><h2>{{ type.description }}<span>.</span></h2><p>{{ profile.intro }}</p></div><div class="hero-model"><i></i><span>{{ type.model }}<small>{{ typeId === 'redlight' ? 'CCTV trực tiếp / clip' : 'Chưa kết nối suy luận' }}</small></span></div></header>
+        <header class="incident-hero"><div><span class="incident-kicker">{{ profile.code }} / INCIDENT WORKSPACE</span><h2>{{ type.description }}<span>.</span></h2><p>{{ profile.intro }}</p></div><div class="hero-model"><i></i><span>{{ type.model }}<small>{{ typeId === 'redlight' ? 'CCTV trực tiếp / clip + demo đã xử lý' : typeId === 'helmet' ? 'Ảnh trực tiếp / video demo đã xử lý' : 'Chưa kết nối suy luận' }}</small></span></div></header>
         <nav class="incident-type-tabs" aria-label="Nhóm cảnh báo"><button v-for="item in eventTypes" :key="item.id" :aria-current="item.id === typeId ? 'page' : undefined" :style="{ '--type-color': item.color }" @click="$emit('open-type', item.id)"><i></i>{{ item.label }}</button></nav>
-        <template v-if="typeId === 'redlight'">
+        <template v-if="typeId === 'helmet'">
+            <HelmetVideoGallery />
+            <HelmetConsole :can-operate="canOperate" />
+        </template>
+        <template v-else-if="typeId === 'redlight'">
+            <RedlightVideoGallery :can-operate="canOperate" @run-sample="runRedlightSample" />
             <p class="redlight-entry" v-if="canOperate"><a href="/van-hanh/canh-bao">Mở danh sách cảnh báo và nhật ký xác minh →</a></p>
             <p class="redlight-entry" v-else>Phân tích và ảnh ứng viên dành cho tài khoản nội bộ.
                 <a href="/van-hanh/phan-tich-clip">Đăng nhập để phân tích clip</a> · <a :href="liveHref">Đăng nhập để mở AI trực tiếp</a>
             </p>
             <RedlightNotifications v-if="canOperate" ref="notifications" />
             <RedlightLive v-if="canOperate" @notice="notifications?.show('live', $event)" />
-            <details v-if="canOperate" class="redlight-archive" :open="clipOpen" @toggle="toggleClip"><summary>Phân tích clip tải lên hoặc clip đã ghi</summary><RedlightConsole v-if="clipStarted" @notice="notifications?.show('clip', $event)" /></details>
+            <details v-if="canOperate" class="redlight-archive" :open="clipOpen" @toggle="toggleClip"><summary>Phân tích clip tải lên hoặc chạy lại bộ demo</summary><RedlightConsole v-if="clipStarted" ref="redlightConsole" @notice="notifications?.show('clip', $event)" /></details>
             <details class="redlight-archive"><summary>Video tham khảo · Hà Nội (đã phân tích sẵn)</summary><IncidentEvidence type="redlight" camera="VNTRAFFIC" /></details>
         </template>
         <section v-else-if="!showDemo" class="incident-demo">

@@ -1,12 +1,15 @@
 @extends('operations.layout')
-@section('title', 'Cảnh báo vượt đèn đỏ')
+@section('title', 'Kho cảnh báo giao thông')
 @section('content')
 <div class="ops-heading"><div>
-    <p class="ops-kicker">RED LIGHT AI / HỒ SƠ TỪ CLIP</p>
-    <h1>Cảnh báo vượt đèn đỏ</h1>
-    <p>Ứng viên do worker trả về từ clip đã xử lý. Clip mẫu có nhãn riêng; các khung CCTV trực tiếp không được lưu ở đây.</p>
-</div><a class="ops-primary" href="{{ route('ops.analyze') }}">Phân tích clip</a></div>
+    <p class="ops-kicker">RED LIGHT + NO HELMET / KHO XÁC MINH</p>
+    <h1>Cảnh báo giao thông</h1>
+    <p>Ứng viên từ clip Red Light và ảnh No Helmet đã phân tích. Mọi kết quả đều cần người vận hành xác minh.</p>
+</div><div><a class="ops-primary" href="{{ route('ops.analyze') }}">Phân tích Red Light</a> <a href="/van-hanh/no-helmet">Phân tích No Helmet</a></div></div>
 <form class="ops-filters" method="get" action="{{ route('ops.events') }}">
+    <label>Loại cảnh báo<select name="type"><option value="">Tất cả loại</option>
+        @foreach (\App\Models\TrafficEvent::TYPES as $value => $label)<option value="{{ $value }}" @selected(($filters['type'] ?? '') === $value)>{{ $label }}</option>@endforeach
+    </select></label>
     <label>Trạng thái<select name="status"><option value="">Tất cả trạng thái</option>
         @foreach (\App\Models\TrafficEvent::STATUSES as $value => $label)<option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ $label }}</option>@endforeach
     </select></label>
@@ -19,12 +22,12 @@
 <ul class="ops-items">
     @forelse ($events as $event)
         <li><a href="{{ route('ops.show', $event) }}">
-            <div><strong>{{ $event->camera }}</strong><code>{{ $event->worker_event_id }}</code></div>
-            <div><b>{{ number_format($event->video_time_ms / 1000, 2, ',', '.') }} giây trong clip</b><small>{{ \App\Models\TrafficEvent::SOURCES[$event->source_kind] }} · hồ sơ {{ substr($event->id, 0, 10) }}</small></div>
+            <div><strong>{{ \App\Models\TrafficEvent::TYPES[$event->event_type] }} · {{ $event->camera }}</strong><code>{{ $event->worker_event_id }}</code></div>
+            <div><b>{{ $event->event_type === 'no_helmet' ? 'Vùng đầu cần xác minh' : number_format($event->video_time_ms / 1000, 2, ',', '.').' giây trong clip' }}</b><small>{{ $event->sourceLabel() }} · hồ sơ {{ substr($event->id, 0, 10) }}</small></div>
             <span class="ops-status" data-state="{{ $event->status }}">{{ \App\Models\TrafficEvent::STATUSES[$event->status] }}</span>
         </a></li>
     @empty
-        <li class="ops-empty">Không có cảnh báo phù hợp. Hãy đổi bộ lọc hoặc phân tích một clip có ứng viên vượt đèn đỏ.</li>
+        <li class="ops-empty">Không có cảnh báo phù hợp. Hãy đổi bộ lọc hoặc chạy một ảnh/clip mẫu.</li>
     @endforelse
 </ul>
 @include('operations.pager', ['items' => $events])

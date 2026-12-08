@@ -30,14 +30,14 @@ class RedlightController extends Controller
 
     public function events(): JsonResponse
     {
-        $events = TrafficEvent::query()
+        $events = TrafficEvent::query()->where('event_type', 'red_light_violation')
             ->latest('created_at')->orderByDesc('id')->limit(20)->get([
-                'id', 'camera',
+                'id', 'event_type', 'camera',
                 'video_time_ms', 'status', 'source_kind', 'created_at',
             ]);
 
         return response()->json([
-            'count' => TrafficEvent::count(),
+            'count' => TrafficEvent::where('event_type', 'red_light_violation')->count(),
             'events' => $events,
         ])->header('Cache-Control', 'private, no-store');
     }

@@ -5,6 +5,7 @@ use App\Http\Controllers\OperatorSessionController;
 use App\Http\Controllers\RedlightController;
 use App\Http\Controllers\RedlightLiveController;
 use App\Http\Controllers\TrafficReviewController;
+use App\Http\Controllers\HelmetController;
 use Illuminate\Support\Facades\Route;
 
 // Home page: the WebGL landing built from resources/landing.
@@ -13,6 +14,7 @@ Route::get('/', LandingController::class);
 // The dashboard (Vue). Its views are hash routes on /dashboard; CCTV has a path of its own.
 Route::view('/dashboard', 'app')->middleware('cache.headers:private;no_store');
 Route::view('/dashboard/cctv', 'app')->middleware('cache.headers:private;no_store');
+Route::redirect('/van-hanh/no-helmet', '/dashboard#incident-helmet');
 
 Route::get('/dang-nhap', [OperatorSessionController::class, 'create'])->name('login');
 Route::post('/dang-nhap', [OperatorSessionController::class, 'store'])->middleware('throttle:8,1');
@@ -50,6 +52,19 @@ Route::prefix('api/v1/red-light')->middleware($operators)->controller(RedlightCo
     Route::get('runs/latest', 'latest');
     Route::get('runs/{run}', 'show')->whereUuid('run');
     Route::get('runs/{run}/evidence/{index}', 'evidence')->whereUuid('run')->whereNumber('index');
+});
+
+Route::prefix('api/v1/helmet')->controller(HelmetController::class)->group(function () use ($operators) {
+    Route::get('health', 'health')->middleware('throttle:60,1');
+    Route::get('sample', 'sample');
+    Route::post('demo', 'demo')->middleware('throttle:6,1');
+    Route::middleware($operators)->group(function () {
+        Route::get('events', 'events');
+        Route::post('runs', 'store')->middleware('throttle:12,1');
+        Route::get('runs/latest', 'latest');
+        Route::get('runs/{run}', 'show')->whereUuid('run');
+        Route::get('runs/{run}/evidence', 'evidence')->whereUuid('run');
+    });
 });
 
 // The dashboard used to be the site root, so /cctv was its address.

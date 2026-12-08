@@ -175,12 +175,12 @@ onBeforeUnmount(() => {
                 </div>
             </nav>
             <div class="sidebar-foot">
-                <a class="home-link" href="/van-hanh/canh-bao"><span aria-hidden="true" v-html="icon('bell')"></span>{{ canOperate ? 'Cảnh báo Red Light · nội bộ' : 'Đăng nhập vận hành' }}</a>
+                <a class="home-link" href="/van-hanh/canh-bao"><span aria-hidden="true" v-html="icon('bell')"></span>{{ canOperate ? 'Kho cảnh báo AI · nội bộ' : 'Đăng nhập vận hành' }}</a>
                 <div v-if="isMonitoringView" class="sidebar-card">
                     <div class="eyebrow">Nguồn camera</div>
                     <div class="status-line">Danh mục OpenCCTV</div>
                     <div class="status-line"><i class="dot warn"></i>Ảnh định kỳ · Không phải video</div>
-                    <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ !incidentType || incidentType === 'redlight' ? 'Red Light AI · CCTV và clip' : 'AI chưa kết nối suy luận' }}</div>
+                    <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ !incidentType ? 'Red Light + No Helmet · đã tích hợp' : incidentType === 'redlight' ? 'Red Light AI · CCTV và clip' : incidentType === 'helmet' ? 'No Helmet AI · ảnh và hồ sơ' : 'AI chưa kết nối suy luận' }}</div>
                 </div>
                 <div v-else class="sidebar-card">
                     <div class="eyebrow">Nguồn dữ liệu</div>

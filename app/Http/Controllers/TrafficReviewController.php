@@ -15,10 +15,11 @@ class TrafficReviewController extends Controller
         $filters = $request->validate([
             'status' => ['nullable', Rule::in(array_keys(TrafficEvent::STATUSES))],
             'source' => ['nullable', Rule::in(array_keys(TrafficEvent::SOURCES))],
+            'type' => ['nullable', Rule::in(array_keys(TrafficEvent::TYPES))],
             'camera' => 'nullable|string|max:200', 'page' => 'nullable|integer|min:1',
         ]);
         $query = TrafficEvent::query();
-        foreach (['status' => 'status', 'source' => 'source_kind', 'camera' => 'camera'] as $filter => $column) {
+        foreach (['status' => 'status', 'source' => 'source_kind', 'type' => 'event_type', 'camera' => 'camera'] as $filter => $column) {
             if (filled($filters[$filter] ?? null)) {
                 $query->where($column, $filters[$filter]);
             }

@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "source": "04_no_helmet_event_saigon.mp4",
+  "video": "helmet-saigon-intersection.mp4",
+  "frames": 107,
+  "fps": 10.0,
+  "duration_seconds": 10.7,
+  "width": 1280,
+  "height": 720,
+  "detection_counts": {
+    "helmet": 289,
+    "no_helmet": 22
+  },
+  "frames_with_detection": {
+    "helmet": 95,
+    "no_helmet": 17
+  },
+  "elapsed_seconds": 14.761,
+  "profile": "helmet_tiles_v2_640_0.42_no_helmet_full_0.34"
+}

@@ -37,7 +37,7 @@ export const incidentProfiles = {
 // Deterministic UI fixtures, separate from public cameras and all inference APIs.
 export function createIncidentFixtures(typeId) {
     const profile = incidentProfiles[typeId];
-    const count = { accident: 3, helmet: 18, flood: 2 }[typeId];
+    const count = { accident: 3, flood: 2 }[typeId];
     if (!Number.isInteger(count)) return [];
     const firstCamera = { accident: 3, helmet: 1, flood: 12 }[typeId];
     const firstMinute = { accident: 24, helmet: 20, flood: 15 }[typeId];

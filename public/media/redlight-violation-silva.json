@@ -1,0 +1,62 @@
+{
+  "video": "..\\demo_videos_minh_son_20261207\\inputs\\02_redlight_violation_silva.mp4",
+  "video_sha256": "100a49369dd642c5c460eda0354ab2ca85c0975de104322f69f76e29c7eefe90",
+  "camera_id": "silva-day-through",
+  "fps": 30.0,
+  "size": [
+    1280,
+    720
+  ],
+  "frames_total": 251,
+  "frames_processed": 251,
+  "duration_s": 8.37,
+  "processing": {
+    "seconds": 38.9,
+    "fps": 6.45
+  },
+  "models": {
+    "vehicle": "models\\vehicle\\best.pt",
+    "light": "models\\light\\best.pt"
+  },
+  "params": {
+    "vehicle_imgsz": 800,
+    "vehicle_conf": 0.3,
+    "vehicle_iou": 0.6,
+    "tracker": "bytetrack.yaml",
+    "light_conf": 0.1,
+    "light_hsv_fallback": true,
+    "dedupe_window_s": 0.25,
+    "dedupe_iou": 0.75,
+    "dedupe_distance": 0.01
+  },
+  "violations": 1,
+  "dedupe_dropped": 0,
+  "events": [
+    {
+      "camera_id": "silva-day-through",
+      "approach_id": "through",
+      "track_id": 10,
+      "vehicle_class": "car",
+      "frame_idx": 57,
+      "t": 1.9,
+      "light_state": "red",
+      "red_duration_s": 1.9,
+      "light_conf": 0.755,
+      "vehicle_conf": 0.936,
+      "bbox": [
+        754.9,
+        332.9,
+        920.4,
+        433.7
+      ],
+      "point": [
+        837.6,
+        433.7
+      ],
+      "event_id": "silva-day-through-through-10-57",
+      "type": "red_light_violation",
+      "evidence_image": "evidence/silva-day-through-through-10-57.jpg",
+      "evidence_sha256": "a8ce01dbe886409b17c717aaa1d595a272b29187b35c380f67f34ef77b53d27f"
+    }
+  ]
+}
