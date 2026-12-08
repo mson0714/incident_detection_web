@@ -9,10 +9,10 @@ const videos = [
         source: 'https://www.pexels.com/video/urban-traffic-scene-with-motorbikes-and-pedestrians-37247221/',
     },
     {
-        id: 'saigon', group: 'Bộ demo chính', scenario: 'Có sự kiện để model detect', title: 'Ngã tư Sài Gòn · No Helmet',
-        context: 'Ban ngày · camera thấp', src: '/media/helmet-saigon-intersection.mp4', poster: '/media/helmet-saigon-intersection.jpg',
-        duration: '10,7 giây', fps: 10, helmet: 289, noHelmet: 22, noHelmetFrames: 17, tone: 'event',
-        source: 'https://www.pexels.com/video/vehicles-in-a-busy-intersection-5036725/',
+        id: 'closeup', group: 'Bộ demo chính', scenario: 'Có sự kiện rõ để model detect', title: 'Cận cảnh người không đội mũ',
+        context: 'Ban ngày · camera ngang tầm đầu', src: '/media/helmet-nohelmet-closeup.mp4', poster: '/media/helmet-nohelmet-closeup.jpg',
+        duration: '5,0 giây', fps: 15, helmet: 68, noHelmet: 7, noHelmetFrames: 7, tone: 'event',
+        source: 'https://www.pexels.com/video/urban-traffic-scene-with-motorbikes-and-pedestrians-37247221/',
     },
     {
         id: 'night', group: 'Kịch bản bổ sung', scenario: 'Điều kiện khó', title: 'Giao lộ xe máy ban đêm',
@@ -28,7 +28,7 @@ const videos = [
     },
 ];
 
-const selectedId = ref(videos[0].id);
+const selectedId = ref('closeup');
 const selected = computed(() => videos.find((video) => video.id === selectedId.value) ?? videos[0]);
 </script>
 
@@ -36,9 +36,9 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
     <section class="helmet-videos" aria-labelledby="helmet-video-title">
         <header class="video-head">
             <div><span class="incident-kicker">BỘ DEMO ĐÃ KIỂM CHỨNG / MODEL OUTPUT</span><h3 id="helmet-video-title">No Helmet trên video giao thông Việt Nam</h3></div>
-            <span class="video-count">04 CLIP · 01 ÂM / 03 DƯƠNG</span>
+            <span class="video-count">04 CLIP · 01 ÂM / 01 RÕ / 02 ĐIỀU KIỆN KHÓ</span>
         </header>
-        <p class="video-intro">Hai clip đầu là bộ demo chính: một ca bình thường không sinh <b>no_helmet</b> và một ca có sự kiện. Hai clip còn lại mở rộng sang ban đêm và chạng vạng. Tất cả đã chạy bằng checkpoint Helmet đang tích hợp với crop chồng lấn để bắt vùng đầu nhỏ.</p>
+        <p class="video-intro">Hai clip đầu là bộ demo chính: một ca bình thường không sinh <b>no_helmet</b> và một đoạn cận cảnh có người thật sự không đội mũ đi sát camera. Hai clip còn lại mở rộng sang ban đêm và chạng vạng. Tất cả đã chạy bằng checkpoint Helmet đang tích hợp với crop chồng lấn để bắt vùng đầu nhỏ.</p>
 
         <div class="video-stage">
             <div class="video-player">

@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "source": "pexels_37247221_motorbikes_signal.mp4",
+  "source_segment_seconds": [8.8, 13.8],
+  "video": "helmet-nohelmet-closeup.mp4",
+  "frames": 75,
+  "fps": 15.0,
+  "duration_seconds": 5.0,
+  "width": 1280,
+  "height": 720,
+  "detection_counts": {
+    "helmet": 68,
+    "no_helmet": 7
+  },
+  "frames_with_detection": {
+    "helmet": 32,
+    "no_helmet": 7
+  },
+  "profile": "helmet_tiles_v2_640_0.42_no_helmet_full_0.45",
+  "review": "Selected for the close, unobstructed no-helmet rider at source time 10.6-11.3 seconds."
+}
