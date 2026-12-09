@@ -117,14 +117,14 @@ function selectCamera(id) {
             </header>
             <div class="observation-layout">
                 <div class="observation-stage">
-                    <div class="stage-heading"><strong>{{ view === 'camera' ? camera.name : 'TP. Hồ Chí Minh' }}</strong><span>{{ view === 'camera' ? `CAM / ${camera.id}` : 'CAMERA LOCATIONS' }}</span></div>
+                    <div class="stage-heading"><strong>{{ view === 'camera' ? camera.name : 'Camera công khai' }}</strong><span>{{ view === 'camera' ? `CAM / ${camera.id}` : 'CAMERA LOCATIONS' }}</span></div>
                     <CctvLiveViewer v-if="view === 'camera'" :key="camera.id" :camera="camera" />
                     <CameraOverviewMap v-else :cameras="overviewCameras" @select="selectCamera" />
                 </div>
                 <aside class="camera-directory" aria-label="Camera quan sát nhanh">
                     <div class="directory-heading">ĐIỂM QUAN SÁT <span>02</span></div>
                     <button v-for="(item, index) in overviewCameras" :key="item.id" :class="{ selected: camera.id === item.id }" :aria-pressed="camera.id === item.id" @click="selectCamera(item.id)">
-                        <span class="camera-index">0{{ index + 1 }}</span><span><strong>{{ item.name }}</strong><small>{{ item.region }}</small><em>Ảnh cập nhật · 20 giây</em></span>
+                        <span class="camera-index">0{{ index + 1 }}</span><span><strong>{{ item.name }}</strong><small>{{ item.region }}</small><em>Video trực tiếp</em></span>
                     </button>
                     <div class="directory-note"><span class="directory-rule"></span><p>Quan sát tại nguồn.<br>Chưa chạy nhận diện AI trên ảnh camera.</p></div>
                     <button class="all-cameras" @click="$emit('open-cctv')">Mở danh mục CCTV <span aria-hidden="true">↗</span></button>

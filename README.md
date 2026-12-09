@@ -82,9 +82,7 @@ Trên `/dashboard#overview`, người vận hành thấy tổng số hồ sơ Re
 
 ### CCTV trên web local
 
-Mở [http://127.0.0.1:8000/dashboard/cctv](http://127.0.0.1:8000/dashboard/cctv) (địa chỉ cũ `/cctv` tự chuyển hướng) hoặc chọn **CCTV giao thông** trong menu. Trang này đọc danh mục camera công khai, hỗ trợ tìm tên đường có/không dấu, mã camera, lọc khu vực và phân trang. Con số tổng không phải số camera đang online.
-
-**Xem ảnh CCTV trong Airscope:** chọn camera để tìm liên kết ảnh gốc công khai của Cổng giao thông TP.HCM. Trình duyệt tải trực tiếp ảnh và cập nhật mỗi 20 giây; có tạm dừng, làm mới và báo mất kết nối. Chỉ camera đang chọn được tải; rời tab hoặc chuyển sang video cục bộ sẽ dừng cập nhật. Đây là ảnh chụp định kỳ, không phải video liên tục; thời gian nhận ảnh không bảo đảm thời gian chụp. Camera chưa có nguồn phù hợp vẫn có liên kết mở trang nguồn. Không proxy feed OpenCCTV, dùng token hoặc vượt xác thực.
+Mở [http://127.0.0.1:8000/dashboard/cctv](http://127.0.0.1:8000/dashboard/cctv) (địa chỉ cũ `/cctv` tự chuyển hướng) hoặc chọn **CCTV giao thông** trong menu. Trang này chỉ liệt kê camera phát được video ngay trong web (Seattle SDOT, DelDOT và YouTube live); hỗ trợ tìm theo tên/mã camera có hoặc không dấu, lọc khu vực và phân trang. Con số tổng không phải số camera đang online. Chưa có camera Việt Nam nào đáp ứng điều kiện này, nên danh mục Việt Nam trước đây (OpenCCTV) đã được gỡ; xem `docs/cctv-sources.md`.
 
 Tab **Video của bạn** phát MP4/WebM/OGV trên máy bằng trình duyệt, không upload hay chạy nhận diện AI. Danh mục CCTV không cần database hoặc gọi camera bên ngoài để tải trang.
 
@@ -138,7 +136,7 @@ Docker uses MySQL 8.4; local checks on this workstation use MariaDB 10.4 through
 
 ## API
 
-Endpoints under `/api`: `/health`, `/cctv` (local camera catalog, not a stream proxy), `/cctv/{id}/playback`, and the `/v1/flood`, `/v1/red-light` and `/v1/helmet` APIs. The complete response contract is in [`docs/API.md`](docs/API.md).
+Endpoints under `/api`: `/health`, `/cctv` (local live-camera catalog, not a stream proxy), `/cctv/{id}/playback`, and the `/v1/flood`, `/v1/red-light` and `/v1/helmet` APIs. The complete response contract is in [`docs/API.md`](docs/API.md).
 
 ## Checks
 

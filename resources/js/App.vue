@@ -108,8 +108,8 @@ onBeforeUnmount(() => {
                 <a v-if="!canOperate" class="home-link" href="/van-hanh/canh-bao"><span aria-hidden="true" v-html="icon('bell')"></span>Đăng nhập vận hành</a>
                 <div class="sidebar-card">
                     <div class="eyebrow">Nguồn camera</div>
-                    <div class="status-line">Danh mục OpenCCTV</div>
-                    <div class="status-line"><i class="dot warn"></i>Ảnh định kỳ · Không phải video</div>
+                    <div class="status-line">Seattle SDOT · DelDOT · YouTube</div>
+                    <div class="status-line"><i class="dot warn"></i>Camera công khai · Chưa có camera Việt Nam</div>
                     <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ !incidentType ? 'Red Light + No Helmet · đã tích hợp' : incidentType === 'redlight' ? 'Red Light AI · CCTV và clip' : incidentType === 'helmet' ? 'No Helmet AI · ảnh và hồ sơ' : 'AI chưa kết nối suy luận' }}</div>
                 </div>
                 <a class="home-link" :href="HOME_HREF"><span aria-hidden="true" v-html="icon('home')"></span>Về trang chủ</a>
@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
             <header class="topbar">
                 <div class="head-left">
                     <button class="mobile-menu" aria-label="Mở menu điều hướng" aria-controls="sidebar" :aria-expanded="showMobileNav" @click="showMobileNav = !showMobileNav"><span aria-hidden="true" v-html="icon('grid')"></span></button>
-                    <div class="head-title"><div class="eyebrow">Theo dõi đô thị / CCTV Việt Nam</div><h1 class="page-title">{{ title }}</h1><p v-if="subtitle" class="head-sub">{{ subtitle }}</p></div>
+                    <div class="head-title"><div class="eyebrow">Theo dõi đô thị / Giám sát sự cố</div><h1 class="page-title">{{ title }}</h1><p v-if="subtitle" class="head-sub">{{ subtitle }}</p></div>
                 </div>
                 <div v-if="activeView === 'overview'" class="top-actions">
                     <span class="chip"><i class="dot idle"></i>Local command center</span>

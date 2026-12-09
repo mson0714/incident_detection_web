@@ -57,19 +57,14 @@ class CctvLiveCatalogTest extends TestCase
     {
         $response = $this->getJson('/api/cctv')->assertOk();
         $meta = $response->json('meta');
-        $this->assertSame(553 + 766, $meta['catalog_total']);
-        $this->assertSame(766, $meta['video_total']);
+        $this->assertSame(766, $meta['catalog_total']);
         $first = $response->json('data.0');
         $this->assertSame('video', $first['feed']);
         $this->assertSame('public_live', $first['status']);
         $this->assertContains($first['playback'], ['hls', 'youtube']);
         $this->assertArrayNotHasKey('hls_url', $first);
         $this->assertContains('Seattle, Mỹ', $response->json('regions'));
-        $this->assertContains('TP. Hồ Chí Minh', $response->json('regions'));
 
-        $this->getJson('/api/cctv?feed=video&per_page=48')->assertOk()->assertJsonPath('meta.total', 766);
-        $this->getJson('/api/cctv?feed=snapshot')->assertOk()->assertJsonPath('meta.total', 553)->assertJsonPath('data.0.source', 'OpenCCTV');
-        $this->getJson('/api/cctv?feed=tape')->assertUnprocessable();
         $this->getJson('/api/cctv?q=seattle')->assertOk()->assertJsonPath('data.0.source', 'Seattle SDOT');
         $seattle = $this->getJson('/api/cctv?q=CMR-0322')->assertOk()->json('data.0');
         $this->assertSame('https://61e0c5d388c2e.streamlock.net/live/24_NW_Market_EW.stream/playlist.m3u8', $seattle['stream_url']);
@@ -93,23 +88,23 @@ class CctvLiveCatalogTest extends TestCase
             ['Evil', 'bad-page', 'Bad page url', 'X', 'hls', self::SEATTLE, 'javascript:alert(1)', '', '', ''],
         ]));
 
-        $rows = $this->getJson('/api/cctv?feed=video')->assertOk()->assertJsonPath('meta.total', 3)->json('data');
+        $rows = $this->getJson('/api/cctv')->assertOk()->assertJsonPath('meta.total', 3)->json('data');
         $this->assertSame(['BPNCPQ-UDZA', 'CMR-0322', 'KCAM031'], array_column($rows, 'id'));
         $this->assertSame('https://video.deldot.gov/live/KCAM031.stream/playlist.m3u8', $rows[2]['stream_url']);
         $this->assertSame('DE 8 @ Saulsbury Rd', $rows[2]['name']);
         $this->assertArrayNotHasKey('stream_url', $rows[0]);
     }
 
-    public function test_missing_or_invalid_live_catalog_only_hides_live_cameras(): void
+    public function test_missing_or_invalid_catalog_file_yields_an_empty_list(): void
     {
         config(['cctv.live_catalog_path' => base_path('does-not-exist-live.csv')]);
-        $this->getJson('/api/cctv')->assertOk()->assertJsonPath('meta.video_total', 0)->assertJsonPath('meta.catalog_total', 553);
+        $this->getJson('/api/cctv')->assertOk()->assertJsonPath('meta.catalog_total', 0)->assertJsonCount(0, 'data');
 
         $this->catalog = tmpfile();
         fwrite($this->catalog, "name,page_url\nx,https://example.com/\n");
         fflush($this->catalog);
         config(['cctv.live_catalog_path' => stream_get_meta_data($this->catalog)['uri']]);
-        $this->getJson('/api/cctv')->assertOk()->assertJsonPath('meta.video_total', 0);
+        $this->getJson('/api/cctv')->assertOk()->assertJsonPath('meta.catalog_total', 0);
     }
 
     public function test_hls_playback_returns_the_catalog_playlist_without_any_outbound_request(): void

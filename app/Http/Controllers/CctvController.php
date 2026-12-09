@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
@@ -14,9 +13,6 @@ class CctvController extends Controller
     /** Public HLS origins the catalog may point at. Anything else is dropped at load time. */
     public const HLS_HOSTS = ['video.deldot.gov', '61e0c5d388c2e.streamlock.net'];
 
-    /** Catalog regions that belong to Vietnam; every other region is an international public stream. */
-    public const VIETNAM_REGIONS = ['Bình Dương', 'Hà Nội', 'TP. Hồ Chí Minh'];
-
     public function index(Request $request)
     {
         $validated = $request->validate([
@@ -24,27 +20,20 @@ class CctvController extends Controller
             'per_page' => 'sometimes|integer|min:6|max:48',
             'q' => 'nullable|string|max:120',
             'region' => 'nullable|string|max:80',
-            'feed' => 'nullable|in:video,snapshot',
-            'scope' => 'nullable|in:vn,intl',
         ]);
 
         $rows = $this->catalog();
 
         $query = Str::lower(Str::ascii(trim((string) ($validated['q'] ?? '')), 'vi'));
         $region = trim((string) ($validated['region'] ?? ''));
-        $feed = (string) ($validated['feed'] ?? '');
-        $scope = (string) ($validated['scope'] ?? '');
-        $inScope = fn (array $row): bool => $scope === ''
-            || (in_array($row['region'], self::VIETNAM_REGIONS, true) === ($scope === 'vn'));
-        $filtered = array_values(array_filter($rows, function (array $row) use ($query, $region, $feed, $inScope): bool {
+        $filtered = array_values(array_filter($rows, function (array $row) use ($query, $region): bool {
             $haystack = Str::lower(Str::ascii($row['name'].' '.$row['region'].' '.$row['id'].' '.$row['source'], 'vi'));
-            return $inScope($row)
-                && ($query === '' || str_contains($haystack, $query))
-                && ($region === '' || $row['region'] === $region)
-                && ($feed === '' || $row['feed'] === $feed);
+
+            return ($query === '' || str_contains($haystack, $query))
+                && ($region === '' || $row['region'] === $region);
         }));
 
-        $regions = array_values(array_unique(array_column(array_filter($rows, $inScope), 'region')));
+        $regions = array_values(array_unique(array_column($rows, 'region')));
         sort($regions);
         $page = (int) ($validated['page'] ?? 1);
         $perPage = (int) ($validated['per_page'] ?? 24);
@@ -57,13 +46,11 @@ class CctvController extends Controller
             'meta' => [
                 'total' => $total,
                 'catalog_total' => count($rows),
-                'video_total' => count(array_filter($rows, fn (array $row) => $row['feed'] === 'video')),
-                'vietnam_total' => count(array_filter($rows, fn (array $row) => in_array($row['region'], self::VIETNAM_REGIONS, true))),
                 'current_page' => $page,
                 'last_page' => $lastPage,
                 'per_page' => $perPage,
                 'catalog_updated_at' => config('cctv.catalog_updated_at'),
-                'source' => 'OpenCCTV public camera index + public HLS traffic cameras',
+                'source' => 'Public live traffic cameras (Seattle SDOT, DelDOT, YouTube live)',
             ],
             'regions' => $regions,
         ]);
@@ -74,11 +61,10 @@ class CctvController extends Controller
         $camera = collect($this->catalog())->firstWhere('id', $id);
         abort_unless($camera, 404, 'Camera not found');
 
-        return match ($camera['playback']) {
-            'hls' => response()->json(['data' => $this->hlsPlayback($camera)]),
-            'youtube' => response()->json(['data' => $this->youtubePlayback($camera, $request->boolean('resolve'))]),
-            default => $this->snapshotPlayback($camera),
-        };
+        return response()->json(['data' => match ($camera['playback']) {
+            'hls' => $this->hlsPlayback($camera),
+            default => $this->youtubePlayback($camera, $request->boolean('resolve')),
+        }]);
     }
 
     /** Public HLS playlist: the browser plays it directly (the origins send CORS headers), nothing is proxied. */
@@ -181,84 +167,17 @@ class CctvController extends Controller
         return $env;
     }
 
-    private function snapshotPlayback(array $camera)
-    {
-        // Resolve only a selected catalog page. Never proxy images, signed feeds or arbitrary URLs.
-        try {
-            $data = Cache::remember('cctv:public-image:v1:'.sha1($camera['page_url']), 21600, function () use ($camera) {
-                $page = Http::connectTimeout(4)->timeout(8)->withoutRedirecting()->get($camera['page_url']);
-                abort_unless($page->successful(), 502, 'Camera source is unavailable');
-                $html = html_entity_decode($page->body(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                $url = null;
-                if (preg_match('~href=["\'](https://giaothong\.hochiminhcity\.gov\.vn/render/ImageHandler\.ashx\?id=[a-f0-9]{24})["\']~i', $html, $match)) {
-                    $url = $match[1];
-                }
-
-                return [
-                    'type' => $url ? 'snapshot' : 'external_only',
-                    'image_url' => $url,
-                    'refresh_seconds' => 20,
-                    'source' => $url ? 'Cổng thông tin giao thông TP.HCM' : 'OpenCCTV',
-                    'page_url' => $camera['page_url'],
-                ];
-            });
-        } catch (\Illuminate\Http\Client\ConnectionException $exception) {
-            return response()->json(['message' => 'Camera source timed out'], 504);
-        }
-
-        return response()->json(['data' => $data]);
-    }
-
-    /** Live video cameras first (they are the ones the AI modules can use), then the OpenCCTV snapshot pages. */
+    /**
+     * Public live video cameras only: a camera appears here when its video plays inside the web app
+     * (HLS the browser pulls itself, or the official YouTube embed). Pages that can only be opened elsewhere are not listed.
+     */
     private function catalog(): array
     {
-        return array_merge($this->liveCatalog(), $this->openCctvCatalog());
-    }
-
-    private function openCctvCatalog(): array
-    {
-        $path = config('cctv.catalog_path');
-        if (! is_readable($path)) {
-            abort(503, 'CCTV catalog is unavailable');
-        }
-
-        $handle = fopen($path, 'rb');
-        if ($handle === false) {
-            abort(503, 'CCTV catalog is unavailable');
-        }
-        $headers = fgetcsv($handle, 0, ',', '"', '');
-        if ($headers) $headers[0] = preg_replace('/^\xEF\xBB\xBF/', '', $headers[0]);
-        if (! $headers || ! in_array('name', $headers, true) || ! in_array('page_url', $headers, true)) {
-            fclose($handle);
-            abort(503, 'CCTV catalog is invalid');
-        }
-
-        $rows = [];
-        while (($values = fgetcsv($handle, 0, ',', '"', '')) !== false) {
-            if (count($values) !== count($headers)) continue;
-            $row = array_combine($headers, $values);
-            $url = trim($row['page_url']);
-            $name = trim($row['name']);
-            // Catalog entries are outbound links, never arbitrary URLs for a server-side proxy.
-            if ($name === '' || ! preg_match('#^https://opencctv\.org/cameras/vietnam/(?:[a-z0-9-]+/)+[a-z0-9-]+-([0-9]+)$#D', $url, $match)) continue;
-            $rows[$url] = [
-                'id' => $match[1],
-                'name' => $name,
-                'region' => $this->regionFromUrl($url),
-                'source' => 'OpenCCTV',
-                'feed' => 'snapshot',
-                'page_url' => $url,
-                'playback' => 'resolve_on_select',
-                'status' => 'unverified',
-            ];
-        }
-        fclose($handle);
-
-        return array_values($rows);
+        return $this->liveCatalog();
     }
 
     /**
-     * Optional second catalog of public live video cameras (HLS playlists on whitelisted origins, YouTube live ids).
+     * Catalog of public live video cameras (HLS playlists on whitelisted origins, YouTube live ids).
      * The file is trusted only as far as this validation goes: unknown hosts, http, query strings and odd ids are dropped.
      */
     private function liveCatalog(): array
@@ -341,19 +260,5 @@ class CctvController extends Controller
             'status' => 'public_live',
             'notes' => $row['notes'] ?? '',
         ];
-    }
-
-    private function regionFromUrl(string $url): string
-    {
-        if (preg_match('#/cameras/vietnam/([^/]+)/#', $url, $matches)) {
-            return match ($matches[1]) {
-                'ho-chi-minh-city' => 'TP. Hồ Chí Minh',
-                'binh-duong-province' => 'Bình Dương',
-                'hanoi' => 'Hà Nội',
-                default => ucwords(str_replace('-', ' ', $matches[1])),
-            };
-        }
-
-        return 'Khác';
     }
 }

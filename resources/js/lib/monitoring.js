@@ -16,16 +16,17 @@ export const iconPaths = {
 // The two stored-event feeds (red light, helmet) share one response shape.
 export const isEventFeed = (data) => Number.isInteger(data?.count) && Array.isArray(data.events);
 
-// Two Vietnam cameras whose OpenCCTV pages were still online on 2026-12-09 (see docs/cctv-sources.md).
-// The catalog has no coordinates for them, so the map correctly shows none rather than inventing positions.
+// Two public live cameras that play inside the web app (see docs/cctv-sources.md). Ids match docs/data/live-hls-cameras.csv.
 export const overviewCameras = [
     {
-        id: '356491', name: 'Hậu Giang - Nguyễn Văn Lượng (Phường 11)', region: 'TP. Hồ Chí Minh',
-        page_url: 'https://opencctv.org/cameras/vietnam/ho-chi-minh-city/phuong-11/phuong-11-hau-giang-nguyen-van-luong-356491',
+        id: 'CMR-0322', name: '24th Ave NW & NW Market St', region: 'Seattle, Mỹ',
+        page_url: 'https://the-sink.github.io/seattle-traffic-cams/',
+        latitude: 47.6686786935195, longitude: -122.387576485923,
     },
     {
-        id: '354074', name: 'Phường 12', region: 'TP. Hồ Chí Minh',
-        page_url: 'https://opencctv.org/cameras/vietnam/ho-chi-minh-city/phuong-12/phuong-12-354074',
+        id: 'NCAM271', name: 'De 41 @ De 48', region: 'Delaware, Mỹ',
+        page_url: 'https://deldot.gov/map/',
+        latitude: 39.773049, longitude: -75.671283,
     },
 ];
 

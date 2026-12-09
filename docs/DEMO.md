@@ -12,7 +12,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 - `.env` có `ACCIDENT_API_TOKEN` (giá trị bất kỳ, giữ bí mật). Máy chạy AI dùng đúng token này.
 - Đăng nhập vận hành trước tại `/dang-nhap` (tài khoản vận hành đã có sẵn trong DB local). Chưa đăng nhập thì trang tổng quan hiện "Nội bộ" và không có popup.
-- Có mạng nếu muốn xem video quốc tế (Seattle, DelDOT, YouTube). Không có mạng thì bỏ qua bước 3.
+- Cần có mạng để xem camera ở bước 3 (Seattle, DelDOT, YouTube). Không có mạng thì bỏ qua bước đó.
 - Bấm vào trang một lần trước khi demo để trình duyệt cho phép phát âm báo của popup.
 
 Đẩy sự kiện Accident từ máy AI vào web (xem mục 4):
@@ -32,8 +32,8 @@ Chạy lại lệnh trên không tạo trùng sự kiện (id lấy từ camera 
 
 ## 3. CCTV giao thông (1–2 phút)
 
-- Mặc định là camera Việt Nam (ảnh cập nhật, không phải video). Nói rõ: chưa có nguồn công khai ở Việt Nam phát video; muốn chạy mô hình thật cần thỏa thuận lấy luồng RTSP với đơn vị quản lý camera.
-- Chọn nguồn "Quốc tế (có video)" để xem video HLS Seattle/DelDOT chạy trực tiếp.
+- Danh mục chỉ gồm camera phát được video trong web (Seattle SDOT, DelDOT, YouTube live). Nói rõ: chưa có nguồn công khai ở Việt Nam phát video xem được; camera Việt Nam cần thỏa thuận luồng RTSP/HLS với đơn vị quản lý (xem `docs/cctv-sources.md`).
+- Chọn một camera Seattle: video HLS chạy trực tiếp (nguồn ở nước ngoài, có thể mất 30–60 giây mới có hình).
 
 ## 4. Tai nạn (3 phút) — có popup
 

@@ -24,21 +24,18 @@ Validation error envelope (Laravel default):
 
 ### `GET /api/cctv`
 
-Read-only catalog for the `/dashboard/cctv` screen. Merges two local CSV files and never touches the database, fetches remote images, verifies camera uptime or proxies streams:
+Read-only catalog for the `/dashboard/cctv` screen. It lists only cameras that **play inside the web app** (public live video); pages that can merely be opened elsewhere are not listed. It reads one local CSV and never touches the database, fetches remote images, verifies camera uptime or proxies streams:
 
-- `docs/data/live-hls-cameras.csv` (`cctv.live_catalog_path`, optional): public **live video** cameras. HLS playlists are accepted only on the whitelisted origins `video.deldot.gov` (DelDOT) and `61e0c5d388c2e.streamlock.net` (Seattle SDOT), over HTTPS, port 443, path ending in `.m3u8`, no query string. YouTube live entries are accepted only as an 11-character video id. Rows that fail validation are dropped. These rows come first (`feed: "video"`, `status: "public_live"`).
-- `docs/data/opencctv-vietnam-traffic.csv` (`cctv.catalog_path`, required): OpenCCTV Vietnam pages (`feed: "snapshot"`, `status: "unverified"`).
+- `docs/data/live-hls-cameras.csv` (`cctv.live_catalog_path`; set `CCTV_LIVE_CATALOG_PATH` to an empty string to hide it): public **live video** cameras. HLS playlists are accepted only on the whitelisted origins `video.deldot.gov` (DelDOT) and `61e0c5d388c2e.streamlock.net` (Seattle SDOT), over HTTPS, port 443, path ending in `.m3u8`, no query string. YouTube live entries are accepted by their 11-character video id. Unknown hosts, `http`, query strings, odd ids, duplicates and unsafe page URLs are dropped at load time.
 
 | Query | Contract |
 | --- | --- |
 | `q` | Optional string, up to 120 characters; case/accent-insensitive match on name, region, source or camera ID |
 | `region` | Optional exact region label from `regions`, up to 80 characters |
-| `feed` | Optional `video` or `snapshot` |
-| `scope` | Optional `vn` (Vietnam regions) or `intl` (every other region); also narrows the returned `regions`. `meta.vietnam_total` counts the Vietnam cameras |
 | `page` | Integer >= 1, default 1; clamped to the last page |
 | `per_page` | Integer 6-48, default 24 |
 
-Response shape (two illustrative rows, counts reflect the bundled catalogs):
+Response shape (two illustrative rows, counts reflect the bundled catalog):
 
 ```json
 {
@@ -54,44 +51,38 @@ Response shape (two illustrative rows, counts reflect the bundled catalogs):
     "status": "public_live",
     "notes": "Nhìn thẳng xuống giao lộ, thấy đèn và vạch dừng; 1280x720 15fps"
   }, {
-    "id": "353925",
-    "name": "An Binh Ward",
-    "region": "Bình Dương",
-    "source": "OpenCCTV",
-    "feed": "snapshot",
-    "page_url": "https://opencctv.org/cameras/vietnam/binh-duong-province/an-binh-ward/an-binh-ward-353925",
-    "playback": "resolve_on_select",
-    "status": "unverified"
+    "id": "BPNCPQ-UDZA",
+    "name": "Devon House – Hope Rd & Waterloo Rd (Kingston)",
+    "region": "Kingston, Jamaica",
+    "source": "YouTube live",
+    "feed": "video",
+    "page_url": "https://www.youtube.com/watch?v=BPNCPQ-UDZA",
+    "playback": "youtube",
+    "status": "public_live"
   }],
   "meta": {
-    "total": 2049,
-    "catalog_total": 2049,
-    "video_total": 766,
+    "total": 766,
+    "catalog_total": 766,
     "current_page": 1,
-    "last_page": 86,
+    "last_page": 32,
     "per_page": 24,
-    "catalog_updated_at": "2026-10-25",
-    "source": "OpenCCTV public camera index + public HLS traffic cameras"
+    "catalog_updated_at": "2026-12-09",
+    "source": "Public live traffic cameras (Seattle SDOT, DelDOT, YouTube live)"
   },
-  "regions": ["Bình Dương", "Delaware, Mỹ", "Hà Nội", "Kingston, Jamaica", "Seattle, Mỹ", "TP. Hồ Chí Minh", "Tokyo, Nhật Bản"]
+  "regions": ["Delaware, Mỹ", "Kingston, Jamaica", "Seattle, Mỹ", "Tokyo, Nhật Bản"]
 }
 ```
 
-`total` is the filtered count; `catalog_total` counts accepted rows, `video_total` the live video ones; neither counts online streams. YouTube rows have `playback: "youtube"` and no `stream_url`. Region labels follow the source catalog. Empty searches return `data: []`, `total: 0`, and page 1 of 1. A missing/unreadable OpenCCTV file or invalid headers return `503` without `data`; a missing live catalog only hides the live rows; invalid queries return `422`.
-
-Only HTTPS OpenCCTV Vietnam camera-page URLs without query strings are accepted; duplicate URLs and unsafe entries are skipped. The local-video player is browser-only and has no upload endpoint.
+`total` is the filtered count and `catalog_total` the accepted rows; neither counts online streams. YouTube rows have `playback: "youtube"` and no `stream_url`. Empty searches return `data: []`, `total: 0`, and page 1 of 1. A missing or invalid catalog file yields an empty list (`catalog_total: 0`). There is no Vietnamese camera in the catalog: no public Vietnamese source was found whose video or image can be embedded (see `docs/cctv-sources.md`). The local-video player is browser-only and has no upload endpoint.
 
 ### `GET /api/cctv/{id}/playback`
 
 Resolves one existing catalog ID (`[A-Za-z0-9_-]{1,40}`, 30 requests/minute per client). Behaviour depends on the row's `playback`:
 
-- `hls`: returns `data: {type: "hls", stream_url, latency_seconds: 15, source, page_url, notes}` straight from the catalog, with no outbound request. The browser loads the playlist itself (hls.js, or native HLS on Safari); both origins send `Access-Control-Allow-Origin: *`. Nothing is proxied. The same `stream_url` is what the AI services read with OpenCV/ffmpeg.
-- `youtube`: returns `data: {type: "youtube", video_id, embed_url, watch_url, hls_url: null, hls_error: null, source, page_url, notes}`. The browser plays the official `youtube-nocookie.com` embed. With `?resolve=1` the server runs `yt-dlp -g -f "bv*[height<=720]"` (`cctv.yt_dlp_path`, env `CCTV_YT_DLP_PATH`, empty disables it), accepts only an `https://*.googlevideo.com/...m3u8` result, caches it for 4 hours (YouTube links expire after ~6 hours) and returns it as `hls_url` for the AI services; failures set `hls_error` and keep `hls_url: null` with HTTP 200.
-- `resolve_on_select` (OpenCCTV): reads only that camera's allowlisted OpenCCTV page, with redirects disabled and an 8-second timeout. Accepts only a public original-image link matching `https://giaothong.hochiminhcity.gov.vn/render/ImageHandler.ashx?id=<24 hex characters>`, without extra query parameters. Does not fetch or proxy image bytes, signed OpenCCTV feeds, arbitrary URLs or credentials. Successful metadata is cached for 6 hours. Returns `data: {type: "snapshot", image_url, refresh_seconds: 20, source, page_url}` when found, or `type: "external_only", image_url: null` otherwise; upstream HTTP failures `502`, connection/timeouts `504`.
+- `hls`: returns `data: {type: "hls", stream_url, latency_seconds: 15, bitrate_kbps, resolution, source, page_url, notes}` straight from the catalog, with no outbound request. The browser loads the playlist itself (hls.js first; native HLS only where hls.js is unsupported); both origins send `Access-Control-Allow-Origin: *`. Nothing is proxied. The same `stream_url` is what the AI services read with OpenCV.
+- `youtube`: returns `data: {type: "youtube", video_id, embed_url, watch_url, hls_url: null, hls_error: null, source, page_url, notes}`. The browser plays the official `youtube-nocookie.com` embed. With `?resolve=1` the server runs `yt-dlp -g -f "bv*[height<=720]"` (`cctv.yt_dlp_path`, env `CCTV_YT_DLP_PATH`, empty disables it) to return a short-lived HLS playlist for the AI service (`hls_url`, cached 4 hours; only `googlevideo.com` playlists are accepted, failures go to `hls_error`).
 
-Unknown IDs return `404`, rate limits `429`. Availability of a URL does not prove that its camera is online or that the image is fresh.
-
-The browser displays the original image directly, refreshes only the selected camera every 20 seconds, and pauses on hidden tabs or viewer teardown. Failed refreshes retain the last image with a stale label. Received time is local browser time, not a camera capture timestamp. Snapshot playback is not continuous video; HLS playback is continuous but 10–20 seconds behind real time.
+Unknown IDs return `404`, rate limits `429`. Availability of a URL does not prove that its camera is online.
 
 ### `GET /api/health`
 

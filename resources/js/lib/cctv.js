@@ -1,9 +1,7 @@
-export function catalogUrl(query = '', region = '', page = 1, feed = '', scope = '') {
+export function catalogUrl(query = '', region = '', page = 1) {
     const params = new URLSearchParams({ page: String(page), per_page: '24' });
     if (query.trim()) params.set('q', query.trim());
     if (region) params.set('region', region);
-    if (feed === 'video' || feed === 'snapshot') params.set('feed', feed);
-    if (scope === 'vn' || scope === 'intl') params.set('scope', scope);
     return `/api/cctv?${params}`;
 }
 
@@ -12,11 +10,6 @@ export function isLocalVideo(file) {
         ['video/mp4', 'video/webm', 'video/ogg'].includes(file.type)
         || (!file.type && /\.(mp4|webm|ogv)$/i.test(file.name))
     ));
-}
-
-export function snapshotUrl(url, timestamp = Date.now()) {
-    if (typeof url !== 'string' || !/^https:\/\/giaothong\.hochiminhcity\.gov\.vn\/render\/ImageHandler\.ashx\?id=[a-f0-9]{24}$/i.test(url)) return null;
-    return `${url}&_t=${encodeURIComponent(timestamp)}`;
 }
 
 // Public HLS origins the player may load. Mirrors CctvController::HLS_HOSTS; both must agree.
