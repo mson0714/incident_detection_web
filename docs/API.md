@@ -145,3 +145,15 @@ Trả `count`, `count_24h`, `pending` (đang `suspected`), `events` (20 sự ki�
 ### `POST /api/v1/accident/events/{event}/seen` (người vận hành)
 
 Đánh dấu `acknowledged_at`; popup không hiện lại. Xác minh (Xác nhận / Báo nhầm) làm ở `/van-hanh/canh-bao/{event}` như các loại khác.
+
+### Phát hiện trực tiếp trên camera (người vận hành)
+
+Web không chạy model. Khi người vận hành chọn một camera HLS trong trang CCTV và bấm "Bắt đầu phát hiện" (model Tai nạn), web nhờ worker AI `scripts/accident/live_worker.py` (`ACCIDENT_WORKER_URL`, mặc định `http://127.0.0.1:8093`, cùng token `ACCIDENT_API_TOKEN`) kéo luồng và chạy quét tile. Mỗi tai nạn được xác nhận quay lại web qua `POST /api/v1/accident/events` với `source_kind: "live"` (id sự kiện gồm cả mã lần chạy nên chạy lại không bị coi là trùng) và hiện popup. Mỗi lần chỉ chạy một camera.
+
+| Đường dẫn | Ý nghĩa |
+| --- | --- |
+| `GET /api/v1/accident/live` | Trạng thái: `data.available`, `state` (`idle`, `starting`, `running`, `ended`, `error`, `stopped`, `offline` khi chưa kết nối worker), `camera`, `elapsed`, `t`, `max_p`, `alarms`, `step_ms`, `message` |
+| `POST /api/v1/accident/live` | Body `{"camera": "<id>"}`; id phải có trong danh mục và là camera HLS (YouTube trả `422`). Địa chỉ luồng lấy từ danh mục của server, không nhận từ client. `202` khi worker nhận, `409` khi worker đang theo dõi camera khác. 10 yêu cầu/phút |
+| `DELETE /api/v1/accident/live` | Dừng công việc hiện tại |
+
+API của worker (chỉ nghe trên 127.0.0.1, yêu cầu `Authorization: Bearer <ACCIDENT_API_TOKEN>`): `GET /health`, `GET /status`, `POST /start {camera, stream_url}` (`stream_url` phải là `https://` hoặc `rtsp://`), `POST /stop`.

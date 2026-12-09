@@ -60,7 +60,7 @@ async function markSeen() {
             <span class="alert-popup-kicker">CẢNH BÁO · TAI NẠN GIAO THÔNG</span>
             <h2 id="alert-popup-title">Phát hiện nghi vấn tai nạn</h2>
             <p id="alert-popup-body">
-                Camera <b>{{ current.camera }}</b> · giây {{ (current.video_time_ms / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) }} trong video ·
+                Camera <b>{{ current.camera }}</b> · {{ current.source_kind === 'live' ? 'sau' : 'giây' }} {{ (current.video_time_ms / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) }} {{ current.source_kind === 'live' ? 'giây theo dõi' : 'trong video' }} ·
                 độ tin cậy {{ Math.round(current.vehicle_confidence * 100) }}% · {{ formatDate(current.created_at) }}
             </p>
             <p class="alert-popup-note">{{ sourceNames[current.source_kind] ?? current.source_kind }}. Mô hình chỉ báo nghi vấn, cần người xem lại trước khi xác nhận.</p>

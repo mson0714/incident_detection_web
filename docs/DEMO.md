@@ -15,6 +15,13 @@ php artisan serve --host=127.0.0.1 --port=8000
 - Cần có mạng để xem camera ở bước 3 (Seattle, DelDOT, YouTube). Không có mạng thì bỏ qua bước đó.
 - Bấm vào trang một lần trước khi demo để trình duyệt cho phép phát âm báo của popup.
 
+Bật worker phát hiện trực tiếp (tùy chọn, cho bước 3; cần GPU và Python 3.12 có torch):
+
+```powershell
+$env:ACCIDENT_API_TOKEN = "<token trong .env của web>"
+py -3.12 scripts/accident/live_worker.py
+```
+
 Đẩy sự kiện Accident từ máy AI vào web (xem mục 4):
 
 ```powershell
@@ -34,6 +41,7 @@ Chạy lại lệnh trên không tạo trùng sự kiện (id lấy từ camera 
 
 - Danh mục chỉ gồm camera phát được video trong web (Seattle SDOT, DelDOT, YouTube live). Nói rõ: chưa có nguồn công khai ở Việt Nam phát video xem được; camera Việt Nam cần thỏa thuận luồng RTSP/HLS với đơn vị quản lý (xem `docs/cctv-sources.md`).
 - Chọn một camera Seattle: video HLS chạy trực tiếp (nguồn ở nước ngoài, có thể mất 30–60 giây mới có hình).
+- Phát hiện trực tiếp (cần bật worker, xem mục 1): chọn camera Seattle, trong khung "Phát hiện bằng AI" để model là Tai nạn, bấm "Bắt đầu phát hiện". Sau khoảng 5–10 giây hiện số liệu (giây đã theo dõi, xác suất cao nhất, tốc độ chấm). Nói rõ: đây là camera nước ngoài, cảnh bình thường nên đúng ra không có cảnh báo; nếu có cảnh báo là báo nhầm (xem giới hạn trong `docs/accident_evaluation.md`).
 
 ## 4. Tai nạn (3 phút) — có popup
 

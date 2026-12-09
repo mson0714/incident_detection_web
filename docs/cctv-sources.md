@@ -14,7 +14,7 @@ Trang **CCTV giao thông** chỉ liệt kê camera mà video phát được ngay
 
 Cách đưa camera mới vào: thêm một dòng vào `live-hls-cameras.csv` (`source, id, name, region, stream_type, stream_url, page_url, lat, lon, bitrate_kbps, resolution, notes`). HLS chỉ được nhận từ hai host trong danh sách cho phép (`CctvController::HLS_HOSTS`, `resources/js/lib/cctv.js`); muốn thêm host mới phải sửa cả hai nơi và chạy lại test.
 
-Camera có nút kẻ vạch / nhận diện trực tiếp là camera mà dịch vụ AI Red Light đã đăng ký (`/van-hanh/cctv`).
+Camera có nút kẻ vạch / nhận diện trực tiếp là camera mà dịch vụ AI Red Light đã đăng ký (`/van-hanh/cctv`). Model Tai nạn chạy được trên mọi camera HLS (Seattle, DelDOT) qua worker `scripts/accident/live_worker.py`; xem `docs/API.md`.
 
 ## 2. Nguồn đã loại: OpenCCTV Việt Nam
 

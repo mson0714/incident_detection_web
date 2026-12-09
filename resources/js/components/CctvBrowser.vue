@@ -2,8 +2,11 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useUrbanResource } from '../composables/useUrbanResource';
 import { catalogUrl, isLocalVideo } from '../lib/cctv';
+import CameraDetectPanel from './CameraDetectPanel.vue';
 import CctvLiveViewer from './CctvLiveViewer.vue';
 import { liveRequest } from '../lib/redlight';
+
+defineProps({ canOperate: { type: Boolean, default: false } });
 
 const catalog = useUrbanResource(null, (payload) => Array.isArray(payload?.data) && payload?.meta && Array.isArray(payload?.regions));
 const query = ref('');
@@ -150,6 +153,7 @@ onBeforeUnmount(clearVideo);
                         <a v-if="aiSources[selected.id]" class="cctv-primary" :href="'/van-hanh/cctv?camera='+encodeURIComponent(selected.id)">Kẻ vạch và nhận diện trực tiếp →</a>
                         <dl><div><dt>Khu vực theo catalog</dt><dd>{{ selected.region }}</dd></div><div><dt>Danh mục</dt><dd>{{ selected.source }}</dd></div><div><dt>Loại nguồn</dt><dd>Video trực tiếp</dd></div></dl>
                     </div>
+                    <CameraDetectPanel v-if="selected" :camera="selected" :can-operate="canOperate" :redlight-ready="Boolean(aiSources[selected.id])" />
                 </template>
                 <template v-else>
                     <div class="cctv-local-header"><h3 class="panel-title">Xem video ngay trên local</h3><p class="panel-subtitle">Chọn video bạn sở hữu hoặc được phép sử dụng. File chỉ được phát trong trình duyệt, không upload.</p></div>

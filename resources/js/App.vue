@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
                 </div>
             </header>
 
-            <CctvBrowser v-if="activeView === 'cctv'" />
+            <CctvBrowser v-if="activeView === 'cctv'" :can-operate="canOperate" />
             <UrbanMonitoringDashboard v-if="activeView === 'overview'" :can-operate="canOperate" @open-cctv="navigate('cctv')" @open-incident="navigate(`incident-${$event}`)" />
             <IncidentDetail v-if="incidentType" :key="incidentType" :type-id="incidentType" :can-operate="canOperate" @back="navigate('overview')" @open-type="navigate(`incident-${$event}`)" />
         </main>

@@ -59,6 +59,12 @@ Route::prefix('api/v1/accident')->middleware($operators)->controller(\App\Http\C
     Route::post('events/{event}/seen', 'seen')->where('event', '[a-f0-9]{64}');
 });
 
+Route::prefix('api/v1/accident/live')->middleware($operators)->controller(\App\Http\Controllers\AccidentLiveController::class)->group(function () {
+    Route::get('/', 'status');
+    Route::post('/', 'start')->middleware('throttle:10,1');
+    Route::delete('/', 'stop');
+});
+
 Route::prefix('api/v1/helmet')->controller(HelmetController::class)->group(function () use ($operators) {
     Route::get('health', 'health')->middleware('throttle:60,1');
     Route::get('sample', 'sample');

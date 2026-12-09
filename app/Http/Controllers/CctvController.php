@@ -171,7 +171,7 @@ class CctvController extends Controller
      * Public live video cameras only: a camera appears here when its video plays inside the web app
      * (HLS the browser pulls itself, or the official YouTube embed). Pages that can only be opened elsewhere are not listed.
      */
-    private function catalog(): array
+    public function catalog(): array
     {
         return $this->liveCatalog();
     }
