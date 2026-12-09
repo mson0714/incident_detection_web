@@ -42,8 +42,8 @@ trong `GRAB_EDITS` của `js.mjs`).
   `DASHBOARD_BASE` trong `resources/js/lib/routes.js` và các route trong `routes/web.php`.
 * **Chữ trên bảng LED 3D:** `frag/tex.js` (`texSign`), tên thương hiệu 3D và tên chương ở thanh bên phải: `frag/js.mjs`.
 * **Số liệu đang dùng:** 1.283 camera (`docs/cctv-sources.md`), 04 mô hình AI (`resources/js/lib/monitoring.js`),
-  mốc dự báo 1 / 6 / 24 giờ và quy tắc cảnh báo h = 6 (README chính). Trang nói đúng như dashboard nói: AI chờ kết
-  nối, số liệu PM2.5 và sự kiện là dữ liệu minh họa gắn nhãn DEMO — giữ tinh thần đó khi sửa chữ.
+  trạng thái "chờ kết nối" của từng mô hình (README chính). Trang nói đúng như dashboard nói: AI chờ kết
+  nối, sự kiện minh họa luôn gắn nhãn DEMO — giữ tinh thần đó khi sửa chữ.
 * Lớp tiền cảnh luôn nằm *trước* chữ, nên `frag/urban.css` giữ chúng ra khỏi các chỗ trang đặt chữ (xem phần đầu
   file đó) — thêm nội dung mới ở sát đáy màn hình thì nên kiểm tra lại.
 

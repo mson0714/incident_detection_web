@@ -1,23 +1,45 @@
 export const eventTypes = [
-    { id: 'accident', label: 'Accident', description: 'Tai nạn giao thông', color: '#ff756f', model: 'Accident AI', input: 'CCTV giao thông', output: 'Va chạm / dừng bất thường', icon: 'accident' },
-    { id: 'helmet', label: 'No Helmet', description: 'Không đội mũ bảo hiểm', color: '#f4a261', model: 'Helmet AI', input: 'CCTV làn xe máy', output: 'Đối tượng cần xác minh', icon: 'helmet' },
-    { id: 'redlight', label: 'Red Light', description: 'Vượt đèn đỏ', color: '#e8cd74', model: 'Red Light AI', input: 'CCTV nút giao', output: 'Quỹ đạo qua vạch dừng', icon: 'traffic' },
-    { id: 'flood', label: 'Flood', description: 'Điểm ngập nước', color: '#75b9f3', model: 'Flood AI', input: 'CCTV mặt đường', output: 'Vùng nước / lưu thông', icon: 'water' },
+    { id: 'accident', label: 'Accident', short: 'Tai nạn', description: 'Tai nạn giao thông', color: '#ff756f', model: 'Accident AI', input: 'CCTV giao thông', output: 'Va chạm / dừng bất thường', icon: 'accident', alert: 'popup' },
+    { id: 'helmet', label: 'No Helmet', short: 'Mũ bảo hiểm', description: 'Không đội mũ bảo hiểm', color: '#f4a261', model: 'Helmet AI', input: 'CCTV làn xe máy', output: 'Đối tượng cần xác minh', icon: 'helmet', alert: 'history' },
+    { id: 'redlight', label: 'Red Light', short: 'Vượt đèn đỏ', description: 'Vượt đèn đỏ', color: '#e8cd74', model: 'Red Light AI', input: 'CCTV nút giao', output: 'Quỹ đạo qua vạch dừng', icon: 'traffic', alert: 'history' },
+    { id: 'flood', label: 'Flood', short: 'Ngập lụt', description: 'Điểm ngập nước', color: '#75b9f3', model: 'Flood AI', input: 'CCTV mặt đường', output: 'Vùng nước / lưu thông', icon: 'water', alert: 'popup' },
 ];
 
+// Icon outlines for the four incident types, shared by the overview cards and the sidebar.
+export const iconPaths = {
+    accident: 'M12 3 2 21h20L12 3Zm0 6v5m0 3v1',
+    helmet: 'M4 14a8 8 0 0 1 16 0v3H4v-3Zm8-8v8M3 17h18M7 20h10',
+    traffic: 'M8 2h8v20H8zM11 6h2m-2 6h2m-2 6h2M4 5l4 3m8 0 4-3M4 12l4 3m8 0 4-3',
+    water: 'M3 16c3-4 3 4 6 0s3 4 6 0 3 4 6 0M3 21c3-4 3 4 6 0s3 4 6 0 3 4 6 0M12 2s-4 5-4 7a4 4 0 0 0 8 0c0-2-4-7-4-7Z',
+};
+
+// The two stored-event feeds (red light, helmet) share one response shape.
+export const isEventFeed = (data) => Number.isInteger(data?.count) && Array.isArray(data.events);
+
+// Two Vietnam cameras whose OpenCCTV pages were still online on 2026-12-09 (see docs/cctv-sources.md).
+// The catalog has no coordinates for them, so the map correctly shows none rather than inventing positions.
 export const overviewCameras = [
     {
-        id: '209690', name: '11B Nguyễn Bỉnh Khiêm', region: 'TP. Hồ Chí Minh',
-        page_url: 'https://opencctv.org/cameras/vietnam/ho-chi-minh-city/11b-nguyen-binh-khiem-209690',
-        latitude: 10.7857353555811, longitude: 106.706600189209,
+        id: '356491', name: 'Hậu Giang - Nguyễn Văn Lượng (Phường 11)', region: 'TP. Hồ Chí Minh',
+        page_url: 'https://opencctv.org/cameras/vietnam/ho-chi-minh-city/phuong-11/phuong-11-hau-giang-nguyen-van-luong-356491',
     },
     {
-        id: '210152', name: '255 Hoàng Văn Thụ', region: 'TP. Hồ Chí Minh',
-        page_url: 'https://opencctv.org/cameras/vietnam/ho-chi-minh-city/255-hoang-van-thu-210152',
+        id: '354074', name: 'Phường 12', region: 'TP. Hồ Chí Minh',
+        page_url: 'https://opencctv.org/cameras/vietnam/ho-chi-minh-city/phuong-12/phuong-12-354074',
     },
 ];
 
 export function mappedCameras(cameras) {
     return cameras.filter((camera) => Number.isFinite(camera.latitude) && Number.isFinite(camera.longitude)
         && Math.abs(camera.latitude) <= 90 && Math.abs(camera.longitude) <= 180);
+}
+
+export function formatDate(value, timezone = 'Asia/Ho_Chi_Minh') {
+    if (!value) return '—';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '—';
+    return new Intl.DateTimeFormat('vi-VN', {
+        timeZone: timezone, day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: false,
+    }).format(date);
 }

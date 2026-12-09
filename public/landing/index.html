@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Airscope — Tích hợp AI trong quản lý đô thị</title>
-<meta name="description" content="Airscope: bảng điều khiển CCTV giao thông, dự báo PM2.5 theo trạm và bốn mô hình AI cảnh báo sự cố đô thị — đồ án tốt nghiệp về TP. Hồ Chí Minh, dựng trang chủ bằng WebGL.">
+<meta name="description" content="Airscope: bảng điều khiển CCTV giao thông và bốn mô hình AI cảnh báo sự cố đô thị — đồ án tốt nghiệp về TP. Hồ Chí Minh, dựng trang chủ bằng WebGL.">
 <meta name="theme-color" content="#050810">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1409,7 +1409,7 @@ body{ font-size:15px; }
       <span class="mask-line"><span>Theo dõi dự báo.</span></span>
       <span class="mask-line hl"><span>Hiểu từng cảnh báo.</span></span>
     </h1>
-    <p class="hero-sub body" data-rv="up">CCTV giao thông, dự báo PM2.5 và bốn mô hình AI trên một bảng điều khiển duy nhất.
+    <p class="hero-sub body" data-rv="up">CCTV giao thông, cảnh báo ngập lụt và bốn mô hình AI trên một bảng điều khiển duy nhất.
       Số liệu minh họa luôn được gắn nhãn DEMO để không bị nhầm với số đo thật.</p>
     <div class="hero-cta" data-rv="up">
       <a class="btn btn-primary" href="/dashboard" data-cursor>
@@ -1455,7 +1455,7 @@ body{ font-size:15px; }
       <div class="tele-head"><span>Trạng thái hệ thống</span><b>demo</b></div>
       <div class="tele-row"><i class="ok"></i><span>Camera công khai</span><b>1.283</b></div>
       <div class="tele-row"><i class="wait"></i><span>Mô hình AI</span><b>Chờ kết nối</b></div>
-      <div class="tele-row"><i class="demo"></i><span>PM2.5 · sự kiện</span><b>DEMO</b></div>
+      <div class="tele-row"><i class="demo"></i><span>Cảnh báo AI · sự kiện</span><b>DEMO</b></div>
     </div>
   </div>
 </section>
@@ -1483,10 +1483,10 @@ body{ font-size:15px; }
       <span class="mask-line"><span>một bảng điều khiển.</span></span>
     </h2>
     <div class="gate-copy" data-rv="up">
-      <p class="lead">Airscope gom những gì đô thị đã có — hơn 1.200 camera giao thông công khai, trạm
-        quan trắc PM2.5 và bốn mô hình AI chuyên trách — về một dashboard duy nhất. Người vận hành nhìn cùng
+      <p class="lead">Airscope gom những gì đô thị đã có — hơn 1.200 camera giao thông công khai
+        và bốn mô hình AI chuyên trách — về một dashboard duy nhất. Người vận hành nhìn cùng
         một bức tranh: đâu là điểm nóng, đâu là cảnh báo, và vì sao hệ thống đưa ra cảnh báo đó.</p>
-      <p class="body">Camera là ảnh công khai thật. Kết quả AI, sự kiện và số liệu PM2.5 trong bản demo
+      <p class="body">Camera là ảnh công khai thật. Kết quả AI và sự kiện trong bản demo
         là dữ liệu minh họa, luôn gắn nhãn DEMO — và mọi cảnh báo đều có lịch sử mở / đóng để truy vết.</p>
       <a class="arrowlink" href="#pathways" data-cursor>
         <span>Xem năng lực</span>
@@ -1539,7 +1539,7 @@ body{ font-size:15px; }
       <span class="mask-line"><span>Ba cửa sổ vào hệ thống.</span></span>
     </h2>
     <p class="body-lg" data-rv="up">Mỗi thẻ là một góc nhìn trực tiếp vào thành phố 3D và là lối vào đúng màn hình
-      tương ứng trên dashboard: danh mục camera, bảng cảnh báo và chất lượng không khí.</p>
+      tương ứng trên dashboard: danh mục camera, bảng cảnh báo và chi tiết từng mô hình.</p>
   </div>
   <div class="cards" id="cards">
     <a class="card" href="/dashboard/cctv" data-rv="up" data-view="0" data-cursor aria-label="CCTV giao thông — mở danh mục camera">
@@ -1564,14 +1564,14 @@ body{ font-size:15px; }
         </div>
       </div>
     </a>
-    <a class="card" href="/dashboard#air-quality" data-rv="up" data-view="2" data-cursor aria-label="Không khí PM2.5 — mở dashboard chất lượng không khí">
+    <a class="card" href="/dashboard#incident-flood" data-rv="up" data-view="2" data-cursor aria-label="Ngập lụt — mở chi tiết cảnh báo ngập lụt">
       <div class="card-fr" data-frame>
         <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e6edf6" stroke-width="1.3"/></svg></span>
         <i class="glow" style="--gx:48%; --gy:22%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(150,210,255,.40); --gc2:rgba(60,140,255,.18)"></i>
         <div class="card-lab">
           <span class="card-idx en">03</span>
-          <span class="tx"><b>Không khí PM2.5</b><em class="meta">Dự báo 1 · 6 · 24 giờ theo trạm</em></span>
-          <span class="tag en">Air quality</span>
+          <span class="tx"><b>Ngập lụt</b><em class="meta">Nhận diện nước trên mặt đường</em></span>
+          <span class="tag en">Flood</span>
         </div>
       </div>
     </a>
@@ -1612,33 +1612,33 @@ body{ font-size:15px; }
   <div class="cur" id="cur">
     <div class="les" data-les="0" data-rv="up" data-cursor>
       <span class="k">01</span>
-      <h3>Thu thập<em class="en">Bronze</em></h3>
-      <p>Số liệu quan trắc PM2.5 và khí tượng được lưu nguyên trạng, kèm cờ chất lượng của nguồn.</p>
-      <span class="t">Dữ liệu thô</span><i class="bar"></i>
+      <h3>Thu thập<em class="en">CCTV</em></h3>
+      <p>Nhận ảnh hoặc video từ camera giao thông, giữ nguyên nguồn và thời điểm nhận.</p>
+      <span class="t">Nguồn camera</span><i class="bar"></i>
     </div>
     <div class="les" data-les="1" data-rv="up" data-cursor>
       <span class="k">02</span>
-      <h3>Làm sạch<em class="en">Silver</em></h3>
-      <p>Giá trị thiếu hoặc bất thường bị loại khỏi bằng chứng; chỉ dữ liệu hợp lệ mới được dùng.</p>
-      <span class="t">Kiểm định</span><i class="bar"></i>
+      <h3>Nhận diện<em class="en">AI</em></h3>
+      <p>Bốn mô hình chuyên trách tìm tai nạn, vượt đèn đỏ, không đội mũ bảo hiểm và ngập lụt.</p>
+      <span class="t">Suy luận</span><i class="bar"></i>
     </div>
     <div class="les" data-les="2" data-rv="up" data-cursor>
       <span class="k">03</span>
-      <h3>Đặc trưng<em class="en">Gold</em></h3>
-      <p>Tạo đặc trưng theo trạm và theo giờ làm đầu vào cho mô hình dự báo.</p>
-      <span class="t">Đầu vào mô hình</span><i class="bar"></i>
+      <h3>Bằng chứng<em class="en">Evidence</em></h3>
+      <p>Mỗi sự kiện kèm ảnh bằng chứng, camera, thời điểm và độ tin cậy để người vận hành đối chiếu.</p>
+      <span class="t">Ảnh · clip</span><i class="bar"></i>
     </div>
     <div class="les" data-les="3" data-rv="up" data-cursor>
       <span class="k">04</span>
-      <h3>Dự báo<em class="en">Forecast</em></h3>
-      <p>Dự báo PM2.5 tại các mốc 1, 6 và 24 giờ cho từng trạm, kèm phiên bản mô hình đã dùng.</p>
-      <span class="t">1 · 6 · 24 giờ</span><i class="bar"></i>
+      <h3>Cảnh báo<em class="en">Alert</em></h3>
+      <p>Tai nạn và ngập lụt hiện popup cho người vận hành; vượt đèn đỏ và mũ bảo hiểm được lưu vào lịch sử.</p>
+      <span class="t">Popup</span><i class="bar"></i>
     </div>
     <div class="les" data-les="4" data-rv="up" data-cursor>
       <span class="k">05</span>
-      <h3>Cảnh báo<em class="en">Alert</em></h3>
-      <p>Hai chu kỳ liên tiếp cùng vượt ngưỡng thì mở sự kiện; hai chu kỳ dưới ngưỡng thì đóng.</p>
-      <span class="t">h = 6</span><i class="bar"></i>
+      <h3>Xác minh<em class="en">Review</em></h3>
+      <p>Người vận hành xác nhận hoặc báo nhầm; mọi thao tác được ghi lại để truy vết.</p>
+      <span class="t">Nhật ký</span><i class="bar"></i>
     </div>
   </div>
 </section>
@@ -1666,7 +1666,7 @@ body{ font-size:15px; }
       <span class="mask-line"><span>Sẵn sàng</span></span>
       <span class="mask-line hl"><span>vào hệ thống.</span></span>
     </h2>
-    <p class="body-lg" data-rv="up">Mở dashboard để xem camera giao thông, dự báo PM2.5 và bốn mô hình AI.
+    <p class="body-lg" data-rv="up">Mở dashboard để xem camera giao thông và bốn mô hình AI.
       Chưa cần đăng nhập; số liệu minh họa đều có nhãn DEMO.</p>
     <div class="fin-cta" data-rv="up">
       <a class="cta" href="/dashboard" data-cursor>
@@ -1709,7 +1709,7 @@ body{ font-size:15px; }
       </svg>
       <div>
         <b>AIRSCOPE</b>
-        <p>Đồ án tốt nghiệp “Tích hợp AI trong quản lý đô thị”: CCTV, dự báo PM2.5 và cảnh báo
+        <p>Đồ án tốt nghiệp “Tích hợp AI trong quản lý đô thị”: CCTV và cảnh báo
           sự cố trên một dashboard — trang chủ dựng bằng WebGL.</p>
       </div>
     </div>
@@ -1722,20 +1722,19 @@ body{ font-size:15px; }
     <div><h4>Dashboard</h4><ul>
       <li><a href="/dashboard#overview" data-cursor>Tổng quan</a></li>
       <li><a href="/dashboard/cctv" data-cursor>CCTV giao thông</a></li>
-      <li><a href="/dashboard#air-quality" data-cursor>Chất lượng không khí</a></li>
-      <li><a href="/dashboard#map" data-cursor>Bản đồ trạm</a></li>
+      <li><a href="/dashboard#incident-accident" data-cursor>Cảnh báo tai nạn</a></li>
+      <li><a href="/dashboard#incident-flood" data-cursor>Ngập lụt</a></li>
     </ul></div>
     <div><h4>Quy trình</h4><ul>
       <li><a href="#lessons" data-cursor>Thu thập</a></li>
-      <li><a href="#lessons" data-cursor>Làm sạch</a></li>
-      <li><a href="#lessons" data-cursor>Đặc trưng</a></li>
-      <li><a href="#lessons" data-cursor>Dự báo</a></li>
+      <li><a href="#lessons" data-cursor>Nhận diện</a></li>
+      <li><a href="#lessons" data-cursor>Bằng chứng</a></li>
       <li><a href="#lessons" data-cursor>Cảnh báo</a></li>
+      <li><a href="#lessons" data-cursor>Xác minh</a></li>
     </ul></div>
     <div><h4>Truy vết</h4><ul>
-      <li><a href="/dashboard#alerts" data-cursor>Lịch sử cảnh báo</a></li>
-      <li><a href="/dashboard#model" data-cursor>Mô hình &amp; chỉ số</a></li>
-      <li><a href="/dashboard#pipeline" data-cursor>Trạng thái pipeline</a></li>
+      <li><a href="/dashboard#incident-redlight" data-cursor>Vượt đèn đỏ</a></li>
+      <li><a href="/dashboard#incident-helmet" data-cursor>Mũ bảo hiểm</a></li>
     </ul></div>
   </div>
   <div class="foot-base">

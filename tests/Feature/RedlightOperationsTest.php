@@ -220,6 +220,8 @@ class RedlightOperationsTest extends TestCase
         $this->getJson('/api/v1/red-light/events')
             ->assertOk()
             ->assertJsonPath('count', 1)
+            ->assertJsonPath('count_24h', 1)
+            ->assertJsonPath('pending', 1)
             ->assertJsonPath('events.0.id', TrafficEvent::sole()->id)
             ->assertJsonPath('events.0.status', 'suspected')
             ->assertJsonPath('events.0.source_kind', 'sample');

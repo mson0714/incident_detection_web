@@ -29,8 +29,12 @@ class HelmetController extends Controller
                 'id', 'event_type', 'camera', 'status', 'source_kind', 'created_at',
             ]);
 
+        $all = TrafficEvent::where('event_type', 'no_helmet');
+
         return response()->json([
-            'count' => TrafficEvent::where('event_type', 'no_helmet')->count(),
+            'count' => (clone $all)->count(),
+            'count_24h' => (clone $all)->where('created_at', '>=', now()->subDay())->count(),
+            'pending' => (clone $all)->where('status', 'suspected')->count(),
             'events' => $events,
         ])->header('Cache-Control', 'private, no-store');
     }

@@ -126,7 +126,7 @@ button:disabled, .select:disabled { cursor: not-allowed; opacity: .5; }
 .nav-group { display: grid; gap: 4px; }
 .nav-label { padding: 0 12px 6px; }
 
-.nav button {
+.nav button, .nav-link {
   position: relative;
   display: flex;
   align-items: center;
@@ -143,7 +143,7 @@ button:disabled, .select:disabled { cursor: not-allowed; opacity: .5; }
   transition: background-color .25s, color .25s;
 }
 
-.nav button:hover { color: var(--ink); background: rgba(230, 237, 246, .05); }
+.nav button:hover, .nav-link:hover { color: var(--ink); background: rgba(230, 237, 246, .05); }
 
 .nav button.active {
   color: var(--ink);
@@ -163,8 +163,11 @@ button:disabled, .select:disabled { cursor: not-allowed; opacity: .5; }
   box-shadow: 0 0 12px var(--accent);
 }
 
-.nav button span { display: inline-flex; flex: none; }
+.nav button span, .nav-link span { display: inline-flex; flex: none; }
 .nav button.active span { color: var(--ember); }
+.nav button.event-link > span:first-child { color: var(--event-color); }
+.nav-link { text-decoration: none; }
+.nav-popup { margin-left: auto; padding: 1px 8px; border: 1px solid var(--line-hi); border-radius: 99px; color: var(--muted); font: 500 11px/1.5 var(--mono); font-style: normal; letter-spacing: .04em; }
 
 .nav svg, .refresh svg, .mobile-menu svg, .link-button svg, .home-link svg {
   width: 18px;

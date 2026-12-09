@@ -9,8 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class TrafficEvent extends Model
 {
     public const STATUSES = ['suspected' => 'Chờ xác minh', 'confirmed' => 'Đã xác nhận', 'false_positive' => 'Báo nhầm'];
-    public const SOURCES = ['sample' => 'Clip mẫu', 'upload' => 'Clip tải lên'];
-    public const TYPES = ['red_light_violation' => 'Vượt đèn đỏ', 'no_helmet' => 'Không đội mũ'];
+    public const SOURCES = ['sample' => 'Clip mẫu', 'upload' => 'Clip tải lên', 'live' => 'Camera trực tiếp'];
+    public const TYPES = ['red_light_violation' => 'Vượt đèn đỏ', 'no_helmet' => 'Không đội mũ', 'traffic_accident' => 'Tai nạn'];
+    protected $casts = ['detail' => 'array', 'acknowledged_at' => 'datetime'];
     public $incrementing = false;
     protected $keyType = 'string';
 
@@ -26,9 +27,11 @@ class TrafficEvent extends Model
 
     public function evidencePath(): string
     {
-        return $this->event_type === 'no_helmet'
-            ? 'helmet/'.$this->helmet_run_id.'/evidence.jpg'
-            : 'redlight/'.$this->run_id.'/'.$this->evidence_index.'.jpg';
+        return match ($this->event_type) {
+            'no_helmet' => 'helmet/'.$this->helmet_run_id.'/evidence.jpg',
+            'traffic_accident' => 'accident/'.$this->id.'/evidence.jpg',
+            default => 'redlight/'.$this->run_id.'/'.$this->evidence_index.'.jpg',
+        };
     }
 
     public function sourceLabel(): string

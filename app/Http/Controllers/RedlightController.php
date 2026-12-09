@@ -36,8 +36,12 @@ class RedlightController extends Controller
                 'video_time_ms', 'status', 'source_kind', 'created_at',
             ]);
 
+        $all = TrafficEvent::where('event_type', 'red_light_violation');
+
         return response()->json([
-            'count' => TrafficEvent::where('event_type', 'red_light_violation')->count(),
+            'count' => (clone $all)->count(),
+            'count_24h' => (clone $all)->where('created_at', '>=', now()->subDay())->count(),
+            'pending' => (clone $all)->where('status', 'suspected')->count(),
             'events' => $events,
         ])->header('Cache-Control', 'private, no-store');
     }

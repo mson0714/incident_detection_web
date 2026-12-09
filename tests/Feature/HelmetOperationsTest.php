@@ -115,7 +115,8 @@ class HelmetOperationsTest extends TestCase
             $this->post('/van-hanh/canh-bao/'.$event->id.'/xac-minh', ['status' => 'confirmed'])
                 ->assertRedirect('/van-hanh/canh-bao/'.$event->id);
             $this->assertSame('confirmed', $event->fresh()->status);
-            $this->getJson('/api/v1/helmet/events')->assertOk()->assertJsonPath('count', 2);
+            $this->getJson('/api/v1/helmet/events')->assertOk()->assertJsonPath('count', 2)
+                ->assertJsonPath('count_24h', 2)->assertJsonPath('pending', 1);
             $this->getJson('/api/v1/red-light/events')->assertOk()->assertJsonPath('count', 0);
 
             $this->postJson('/api/v1/helmet/runs', ['source' => 'sample'])->assertOk()->assertJsonPath('id', $runId);

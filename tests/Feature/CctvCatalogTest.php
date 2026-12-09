@@ -18,7 +18,7 @@ class CctvCatalogTest extends TestCase
         \Illuminate\Support\Facades\Http::preventStrayRequests();
         \Illuminate\Support\Facades\DB::shouldReceive('connection')->never();
         $response = $this->getJson('/api/cctv')->assertOk()
-            ->assertJsonPath('meta.catalog_total', 1283)
+            ->assertJsonPath('meta.catalog_total', 553)
             ->assertJsonPath('meta.current_page', 1)
             ->assertJsonCount(24, 'data');
         $rows = $response->json('data');
@@ -87,5 +87,21 @@ class CctvCatalogTest extends TestCase
     public function test_direct_local_cctv_route_serves_the_app(): void
     {
         $this->get('/dashboard/cctv')->assertOk()->assertViewIs('app');
+    }
+
+    public function test_scope_splits_vietnam_cameras_from_international_streams(): void
+    {
+        config(['cctv.live_catalog_path' => base_path('docs/data/live-hls-cameras.csv')]);
+        $vn = $this->getJson('/api/cctv?scope=vn&per_page=48')->assertOk();
+        $intl = $this->getJson('/api/cctv?scope=intl&per_page=48')->assertOk();
+        $all = $this->getJson('/api/cctv')->assertOk();
+
+        $this->assertNotEmpty($vn->json('data'));
+        $this->assertNotEmpty($intl->json('data'));
+        $this->assertSame([], array_diff($vn->json('regions'), \App\Http\Controllers\CctvController::VIETNAM_REGIONS));
+        $this->assertSame([], array_intersect($intl->json('regions'), \App\Http\Controllers\CctvController::VIETNAM_REGIONS));
+        $this->assertSame($vn->json('meta.total') + $intl->json('meta.total'), $all->json('meta.total'));
+        $this->assertSame($vn->json('meta.total'), $all->json('meta.vietnam_total'));
+        $this->getJson('/api/cctv?scope=mars')->assertUnprocessable();
     }
 }

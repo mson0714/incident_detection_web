@@ -111,7 +111,7 @@ const head = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Airscope — Tích hợp AI trong quản lý đô thị</title>
-<meta name="description" content="Airscope: bảng điều khiển CCTV giao thông, dự báo PM2.5 theo trạm và bốn mô hình AI cảnh báo sự cố đô thị — đồ án tốt nghiệp về TP. Hồ Chí Minh, dựng trang chủ bằng WebGL.">
+<meta name="description" content="Airscope: bảng điều khiển CCTV giao thông và bốn mô hình AI cảnh báo sự cố đô thị — đồ án tốt nghiệp về TP. Hồ Chí Minh, dựng trang chủ bằng WebGL.">
 <meta name="theme-color" content="#050810">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">

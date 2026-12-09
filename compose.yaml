@@ -33,14 +33,6 @@ services:
       HELMET_WEB_MAX_MB: "${HELMET_WEB_MAX_MB:-12}"
       HELMET_WORKER_TIMEOUT: "${HELMET_WORKER_TIMEOUT:-60}"
       HELMET_DEMO_IMAGE: "${HELMET_DEMO_IMAGE:-/opt/helmet/demo.jpg}"
-      URBAN_MODE: "${URBAN_MODE:-synthetic}"
-      URBAN_CITY: "${URBAN_CITY:-Ho Chi Minh City}"
-      URBAN_TIMEZONE: "${URBAN_TIMEZONE:-Asia/Ho_Chi_Minh}"
-      URBAN_THRESHOLD: "${URBAN_THRESHOLD:-35}"
-      URBAN_COOLDOWN_HOURS: "${URBAN_COOLDOWN_HOURS:-6}"
-      URBAN_FRESHNESS_MINUTES: "${URBAN_FRESHNESS_MINUTES:-90}"
-      URBAN_FORECAST_FRESHNESS_MINUTES: "${URBAN_FORECAST_FRESHNESS_MINUTES:-90}"
-      URBAN_RULE_VERSION: "${URBAN_RULE_VERSION:-pm25-two-consecutive-v1}"
     volumes:
       - app_storage:/var/www/html/storage
     depends_on:

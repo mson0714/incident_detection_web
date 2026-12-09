@@ -7,6 +7,7 @@ const source = ref(null);
 const frame = ref('');
 const receivedAt = ref('');
 const state = ref('resolving');
+const sourceGone = ref(false);
 const paused = ref(false);
 const streamUrl = ref('');
 const embedUrl = ref('');
@@ -89,11 +90,8 @@ async function playStream() {
     const onPlaying = () => { if (!disposed && current === generation) state.value = 'live'; };
     element.onplaying = onPlaying;
     element.onerror = () => { if (!disposed && current === generation) state.value = 'stream_offline'; };
-    if (element.canPlayType('application/vnd.apple.mpegurl')) {
-        element.src = url;
-        element.play().catch(() => {});
-        return;
-    }
+    // hls.js first: recent Chromium advertises native HLS but its demuxer rejects these Wowza streams
+    // (DEMUXER_ERROR_COULD_NOT_PARSE). Native playback stays as the fallback for Safari-like browsers without MSE.
     let Hls;
     try {
         ({ default: Hls } = await import('hls.js'));
@@ -103,7 +101,12 @@ async function playStream() {
     }
     if (disposed || current !== generation) return;
     if (!Hls.isSupported()) {
-        state.value = 'unsupported';
+        if (element.canPlayType('application/vnd.apple.mpegurl')) {
+            element.src = url;
+            element.play().catch(() => {});
+        } else {
+            state.value = 'unsupported';
+        }
         return;
     }
     // Public Wowza origins answer slowly from Vietnam (several seconds per playlist), so the defaults (10 s) time out.
@@ -139,6 +142,7 @@ async function resolve() {
     embedUrl.value = '';
     hlsForAi.value = { loading: false, url: '', error: '', copied: false };
     state.value = 'resolving';
+    sourceGone.value = false;
     const controller = new AbortController();
     request = controller;
     const timeout = setTimeout(() => controller.abort(), 12000);
@@ -146,7 +150,8 @@ async function resolve() {
         const response = await fetch(`/api/cctv/${encodeURIComponent(props.camera.id)}/playback`, {
             signal: controller.signal, headers: { Accept: 'application/json' },
         });
-        if (!response.ok) throw new Error('Source unavailable');
+        // 502: the catalog page no longer exists upstream (the camera was removed or its address changed).
+        if (!response.ok) { sourceGone.value = response.status === 502; throw new Error('Source unavailable'); }
         const payload = await response.json();
         if (disposed || request !== controller) return;
         source.value = payload.data;
@@ -243,7 +248,8 @@ onBeforeUnmount(() => {
             <div v-else class="camera-placeholder">
                 <span class="camera-mark">CCTV / {{ camera.id }}</span>
                 <p v-if="state === 'offline'">Camera có thể tạm ngừng hoặc nguồn ảnh không truy cập được.</p>
-                <p v-else-if="state === 'unsupported'">Camera này chưa có liên kết được hỗ trợ. Bạn vẫn có thể xem trên trang nguồn.</p>
+                <p v-else-if="state === 'unsupported'">Nguồn không cho nhúng ảnh hay video của camera này. Bấm "Trang nguồn" để xem trực tiếp trên OpenCCTV.</p>
+                <p v-else-if="state === 'error' && sourceGone">Trang của camera này không còn trên nguồn công khai (đã gỡ hoặc đổi địa chỉ). Hãy chọn camera khác.</p>
                 <p v-else-if="state === 'error'">Nguồn phản hồi lỗi hoặc quá thời gian chờ. Hãy thử lại.</p>
                 <p v-else>Đang kết nối {{ camera.name }}…</p>
             </div>

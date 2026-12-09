@@ -14,6 +14,9 @@ class CctvController extends Controller
     /** Public HLS origins the catalog may point at. Anything else is dropped at load time. */
     public const HLS_HOSTS = ['video.deldot.gov', '61e0c5d388c2e.streamlock.net'];
 
+    /** Catalog regions that belong to Vietnam; every other region is an international public stream. */
+    public const VIETNAM_REGIONS = ['Bình Dương', 'Hà Nội', 'TP. Hồ Chí Minh'];
+
     public function index(Request $request)
     {
         $validated = $request->validate([
@@ -22,6 +25,7 @@ class CctvController extends Controller
             'q' => 'nullable|string|max:120',
             'region' => 'nullable|string|max:80',
             'feed' => 'nullable|in:video,snapshot',
+            'scope' => 'nullable|in:vn,intl',
         ]);
 
         $rows = $this->catalog();
@@ -29,14 +33,18 @@ class CctvController extends Controller
         $query = Str::lower(Str::ascii(trim((string) ($validated['q'] ?? '')), 'vi'));
         $region = trim((string) ($validated['region'] ?? ''));
         $feed = (string) ($validated['feed'] ?? '');
-        $filtered = array_values(array_filter($rows, function (array $row) use ($query, $region, $feed): bool {
+        $scope = (string) ($validated['scope'] ?? '');
+        $inScope = fn (array $row): bool => $scope === ''
+            || (in_array($row['region'], self::VIETNAM_REGIONS, true) === ($scope === 'vn'));
+        $filtered = array_values(array_filter($rows, function (array $row) use ($query, $region, $feed, $inScope): bool {
             $haystack = Str::lower(Str::ascii($row['name'].' '.$row['region'].' '.$row['id'].' '.$row['source'], 'vi'));
-            return ($query === '' || str_contains($haystack, $query))
+            return $inScope($row)
+                && ($query === '' || str_contains($haystack, $query))
                 && ($region === '' || $row['region'] === $region)
                 && ($feed === '' || $row['feed'] === $feed);
         }));
 
-        $regions = array_values(array_unique(array_column($rows, 'region')));
+        $regions = array_values(array_unique(array_column(array_filter($rows, $inScope), 'region')));
         sort($regions);
         $page = (int) ($validated['page'] ?? 1);
         $perPage = (int) ($validated['per_page'] ?? 24);
@@ -50,6 +58,7 @@ class CctvController extends Controller
                 'total' => $total,
                 'catalog_total' => count($rows),
                 'video_total' => count(array_filter($rows, fn (array $row) => $row['feed'] === 'video')),
+                'vietnam_total' => count(array_filter($rows, fn (array $row) => in_array($row['region'], self::VIETNAM_REGIONS, true))),
                 'current_page' => $page,
                 'last_page' => $lastPage,
                 'per_page' => $perPage,

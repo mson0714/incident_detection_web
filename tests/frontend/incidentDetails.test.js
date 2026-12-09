@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { eventTypes } from '../../resources/js/lib/monitoring.js';
 import { createIncidentFixtures, filterIncidents, incidentProfiles, incidentTypeFromView, reviewStates } from '../../resources/js/lib/incidentDetails.js';
 
-test('only disconnected modules have optional demo records', () => {
+test('only Accident and Flood have mock records', () => {
     const ids = [];
     for (const type of eventTypes) {
         const records = createIncidentFixtures(type.id);

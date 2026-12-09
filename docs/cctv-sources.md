@@ -3,7 +3,7 @@
 Catalog này phục vụ **nghiên cứu học tập về giao thông, ngập đường và thị giác máy tính**. Nó chỉ liệt kê các trang camera giao thông/thời tiết được công khai trên Internet; không phải cam kết rằng mọi feed đều đang online, liên tục hoặc được phép tải tự động.
 
 > **Tình trạng catalog:** kiểm tra ngày `2026-10-04`.
-> **Tệp máy đọc:** [`docs/data/opencctv-vietnam-traffic.csv`](data/opencctv-vietnam-traffic.csv) — `1.283` URL camera duy nhất từ danh mục OpenCCTV (`1.284` listing trên `81` trang phân trang; một listing bị lặp).
+> **Tệp máy đọc:** [`docs/data/opencctv-vietnam-traffic.csv`](data/opencctv-vietnam-traffic.csv) — `553` URL camera còn trang nguồn (kiểm tra ngày 09/12/2026; bản gốc 1.283, 730 trang đã bị OpenCCTV gỡ) duy nhất từ danh mục OpenCCTV (`1.284` listing trên `81` trang phân trang; một listing bị lặp).
 
 Cập nhật lại catalog (chỉ lấy **URL trang công khai**, không tải frame) với:
 
@@ -61,8 +61,8 @@ platform,name,page_url,catalog_url,access,feed_type
 
 Một số đường dẫn mẫu:
 
-- [11B Nguyễn Bỉnh Khiêm, TP.HCM](https://opencctv.org/cameras/vietnam/ho-chi-minh-city/11b-nguyen-binh-khiem-209690)
-- [255 Hoàng Văn Thụ, TP.HCM](https://opencctv.org/cameras/vietnam/ho-chi-minh-city/255-hoang-van-thu-210152)
+- [Hậu Giang - Nguyễn Văn Lượng, Phường 11, TP.HCM](https://opencctv.org/cameras/vietnam/ho-chi-minh-city/phuong-11/phuong-11-hau-giang-nguyen-van-luong-356491)
+- [Phường 12, TP.HCM](https://opencctv.org/cameras/vietnam/ho-chi-minh-city/phuong-12/phuong-12-354074)
 - [An Bình, Bình Dương](https://opencctv.org/cameras/vietnam/binh-duong-province/an-binh-ward/an-binh-ward-353925)
 - [Danh mục trang 2](https://opencctv.org/cameras/vietnam/category/traffic?page=2)
 

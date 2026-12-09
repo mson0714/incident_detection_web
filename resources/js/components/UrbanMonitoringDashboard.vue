@@ -3,10 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { redlightHealth } from '../lib/redlight';
 import { helmetHealth } from '../lib/helmet';
 import { useUrbanResource } from '../composables/useUrbanResource';
-import { formatDate } from '../lib/urban';
 import CctvLiveViewer from './CctvLiveViewer.vue';
 import CameraOverviewMap from './CameraOverviewMap.vue';
-import { eventTypes, overviewCameras } from '../lib/monitoring';
+import { eventTypes, formatDate, iconPaths as paths, isEventFeed, overviewCameras } from '../lib/monitoring';
 
 const props = defineProps({ canOperate: Boolean });
 defineEmits(['open-cctv', 'open-incident']);
@@ -15,8 +14,9 @@ const camera = ref(overviewCameras[0]);
 const expanded = ref(null);
 const redlightReady = ref(null);
 const helmetReady = ref(null);
-const redlightFeed = useUrbanResource('/api/v1/red-light/events', data => Number.isInteger(data?.count) && Array.isArray(data.events));
-const helmetFeed = useUrbanResource('/api/v1/helmet/events', data => Number.isInteger(data?.count) && Array.isArray(data.events));
+const redlightFeed = useUrbanResource('/api/v1/red-light/events', isEventFeed);
+const helmetFeed = useUrbanResource('/api/v1/helmet/events', isEventFeed);
+const accidentFeed = useUrbanResource('/api/v1/accident/events', isEventFeed);
 let refreshTimer;
 onMounted(() => {
     redlightHealth().then(h => { redlightReady.value = h.ready === true; }).catch(() => { redlightReady.value = false; });
@@ -24,29 +24,50 @@ onMounted(() => {
         helmetHealth().then(h => { helmetReady.value = h.ready === true; }).catch(() => { helmetReady.value = false; });
         redlightFeed.load();
         helmetFeed.load();
+        accidentFeed.load();
         refreshTimer = setInterval(() => {
             if (!redlightFeed.state.loading) redlightFeed.load(undefined, { clear: redlightFeed.state.error });
             if (!helmetFeed.state.loading) helmetFeed.load(undefined, { clear: helmetFeed.state.error });
+            if (!accidentFeed.state.loading) accidentFeed.load(undefined, { clear: accidentFeed.state.error });
         }, 15000);
     }
 });
 onBeforeUnmount(() => clearInterval(refreshTimer));
-const events = computed(() => [...(redlightFeed.state.data?.events ?? []), ...(helmetFeed.state.data?.events ?? [])]
-    .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at)).slice(0, 20));
-const feedsReady = computed(() => Boolean(redlightFeed.state.data && helmetFeed.state.data));
-const feedError = computed(() => redlightFeed.state.error || helmetFeed.state.error);
+const events = computed(() => [...(redlightFeed.state.data?.events ?? []), ...(helmetFeed.state.data?.events ?? []), ...(accidentFeed.state.data?.events ?? [])]
+    .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at)).slice(0, 8));
+const feedsReady = computed(() => Boolean(redlightFeed.state.data && helmetFeed.state.data && accidentFeed.state.data));
+const feedError = computed(() => redlightFeed.state.error || helmetFeed.state.error || accidentFeed.state.error);
 const connectedCount = computed(() => Number(redlightReady.value === true) + Number(helmetReady.value === true));
-const statusNames = { suspected: 'Chờ xác minh', confirmed: 'Đã xác nhận', false_positive: 'Báo nhầm' };
-function eventCount(type) {
-    if (type === 'redlight') return redlightFeed.state.error ? '—' : (redlightFeed.state.data?.count ?? '—');
-    if (type === 'helmet') return helmetFeed.state.error ? '—' : (helmetFeed.state.data?.count ?? '—');
-    return '—';
+const cameraCount = overviewCameras.length;
+const statusNames = { suspected: 'Nghi vấn', confirmed: 'Đã xác nhận', false_positive: 'Báo nhầm' };
+const feeds = { accident: accidentFeed, redlight: redlightFeed, helmet: helmetFeed };
+const eventNames = { traffic_accident: 'Tai nạn', no_helmet: 'No Helmet', red_light_violation: 'Red Light' };
+const eventColors = { traffic_accident: '#ff756f', no_helmet: '#f4a261', red_light_violation: '#e8cd74' };
+const sourceNames = { sample: 'Clip mẫu', upload: 'Clip tải lên', live: 'Camera trực tiếp' };
+// Counts come from the server (last 24 h and awaiting review); a type with no feed has no number to show.
+function feedValue(type, key) {
+    const feed = feeds[type];
+    if (!feed || feed.state.error) return '—';
+    return feed.state.data?.[key] ?? '—';
 }
+const eventCount = (type) => feedValue(type, 'count_24h');
+function metricUnit(type) {
+    if (!feeds[type]) return 'Chưa kết nối';
+    return props.canOperate ? 'sự kiện trong 24 giờ' : 'Nội bộ';
+}
+function pendingText(type) {
+    if (!feeds[type] || !props.canOperate) return 'Chưa có dữ liệu';
+    const pending = feedValue(type, 'pending');
+    return pending === '—' ? '—' : `${pending} đang chờ xác minh`;
+}
+const policyText = (type) => type.alert === 'popup' ? 'Popup cảnh báo' : 'Chỉ lưu lịch sử';
 function serviceReady(type) {
     return type === 'redlight' ? redlightReady.value : type === 'helmet' ? helmetReady.value : null;
 }
 function serviceText(type) {
     const ready = serviceReady(type);
+    // Accident has no worker to ping: it is "ready" once the event API answers; the model posts into it.
+    if (type === 'accident') return !props.canOperate ? 'Nội bộ' : accidentFeed.state.error ? 'API lỗi' : accidentFeed.state.data ? 'Nhận sự kiện qua API' : 'Đang kiểm tra';
     if (!['redlight', 'helmet'].includes(type)) return 'Chờ kết nối';
     if (type === 'helmet' && !props.canOperate) return 'Nội bộ';
     return ready === null ? 'Đang kiểm tra' : ready ? 'Worker sẵn sàng' : 'Chưa sẵn sàng';
@@ -55,25 +76,20 @@ function selectCamera(id) {
     camera.value = overviewCameras.find((item) => item.id === id) ?? overviewCameras[0];
     view.value = 'camera';
 }
-const paths = {
-    accident: 'M12 3 2 21h20L12 3Zm0 6v5m0 3v1',
-    helmet: 'M4 14a8 8 0 0 1 16 0v3H4v-3Zm8-8v8M3 17h18M7 20h10',
-    traffic: 'M8 2h8v20H8zM11 6h2m-2 6h2m-2 6h2M4 5l4 3m8 0 4-3M4 12l4 3m8 0 4-3',
-    water: 'M3 16c3-4 3 4 6 0s3 4 6 0 3 4 6 0M3 21c3-4 3 4 6 0s3 4 6 0 3 4 6 0M12 2s-4 5-4 7a4 4 0 0 0 8 0c0-2-4-7-4-7Z',
-};
 </script>
 
 <template>
     <div class="monitoring">
-        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Kho vận hành lưu ứng viên Red Light từ clip và No Helmet từ ảnh. Mọi kết quả cần người xem lại.</span></div>
+        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Kho vận hành lưu ứng viên Tai nạn, Red Light (clip) và No Helmet (ảnh). Mọi kết quả cần người xem lại.</span></div>
 
         <section aria-label="Tổng quan sự kiện">
             <div class="section-label"><span class="eyebrow">Tổng quan sự kiện</span></div>
             <div class="event-metrics">
                 <button v-for="(type, index) in eventTypes" :key="type.id" class="event-metric" :style="{ '--event-color': type.color, '--reveal-order': index }" :aria-label="`Xem chi tiết ${type.label}`" @click="$emit('open-incident', type.id)">
                     <span class="metric-top"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="paths[type.icon]" /></svg></span><span class="metric-tag">{{ type.label }}</span><span class="metric-arrow" aria-hidden="true">↗</span></span>
-                    <span class="metric-number">{{ eventCount(type.id) }}<span>{{ ['redlight', 'helmet'].includes(type.id) ? (canOperate ? 'hồ sơ cần xác minh' : 'Nội bộ') : 'Chưa kết nối' }}</span></span>
+                    <span class="metric-number">{{ eventCount(type.id) }}<span>{{ metricUnit(type.id) }}</span></span>
                     <span class="metric-desc">{{ type.description }}</span>
+                    <span class="metric-foot"><span>{{ pendingText(type.id) }}</span><span class="metric-policy" :class="type.alert">{{ policyText(type) }}</span></span>
                 </button>
             </div>
         </section>
@@ -118,26 +134,32 @@ const paths = {
 
         <div class="monitoring-bottom">
             <section class="monitor-panel recent-events" aria-labelledby="recent-events-title">
-                <header class="monitor-panel-head"><div><span class="section-number">03 / EVENT LOG</span><h2 id="recent-events-title">Luồng cảnh báo giao thông</h2></div><span class="demo-label">KHO XÁC MINH</span></header>
+                <header class="monitor-panel-head"><div><span class="section-number">03 / EVENT LOG</span><h2 id="recent-events-title">Sự kiện gần đây</h2></div><span class="demo-label">KHO XÁC MINH</span></header>
                 <p v-if="!canOperate" class="event-empty"><a href="/van-hanh/canh-bao">Đăng nhập vận hành</a> để xem hồ sơ từ clip.</p>
-                <p v-else-if="feedError" class="event-empty" role="alert">Không tải đủ kho cảnh báo. <button @click="redlightFeed.load(undefined, { clear: true }); helmetFeed.load(undefined, { clear: true })">Thử lại</button></p>
+                <p v-else-if="feedError" class="event-empty" role="alert">Không tải đủ kho cảnh báo. <button @click="redlightFeed.load(undefined, { clear: true }); helmetFeed.load(undefined, { clear: true }); accidentFeed.load(undefined, { clear: true })">Thử lại</button></p>
                 <p v-else-if="!feedsReady" class="event-empty" role="status">Đang tải hồ sơ…</p>
-                <p v-else-if="!events.length" class="event-empty">Chưa có hồ sơ Red Light hoặc No Helmet.</p>
+                <p v-else-if="!events.length" class="event-empty">Chưa có hồ sơ sự kiện nào.</p>
                 <ul v-else class="monitor-event-list">
-                    <li v-for="event in events" :key="event.id" :style="{ '--event-color': event.event_type === 'no_helmet' ? '#f4a261' : '#e8cd74' }">
+                    <li v-for="event in events" :key="event.id" :style="{ '--event-color': eventColors[event.event_type] ?? '#e8cd74' }">
                         <button :aria-expanded="expanded === event.id" :aria-controls="`detail-${event.id}`" @click="expanded = expanded === event.id ? null : event.id">
-                            <i aria-hidden="true"></i><span class="event-name">{{ event.event_type === 'no_helmet' ? 'No Helmet' : 'Red Light' }} · {{ statusNames[event.status] }}<small>{{ event.camera }}</small></span><span class="event-camera">{{ event.camera }}</span><time :datetime="event.created_at">{{ formatDate(event.created_at) }}</time><span class="event-chevron" aria-hidden="true">{{ expanded === event.id ? '−' : '+' }}</span>
+                            <i aria-hidden="true"></i><span class="event-name">{{ eventNames[event.event_type] ?? event.event_type }}<small>{{ event.camera }}</small></span><span class="event-camera">{{ event.camera }}</span><span class="event-status" :class="event.status">{{ statusNames[event.status] ?? event.status }}</span><time :datetime="event.created_at">{{ formatDate(event.created_at) }}</time><span class="event-chevron" aria-hidden="true">{{ expanded === event.id ? '−' : '+' }}</span>
                         </button>
-                        <div v-if="expanded === event.id" :id="`detail-${event.id}`" class="event-explanation">{{ event.source_kind === 'sample' ? (event.event_type === 'no_helmet' ? 'Ảnh demo' : 'Clip mẫu') : (event.event_type === 'no_helmet' ? 'Ảnh tải lên' : 'Clip tải lên') }}<template v-if="event.event_type !== 'no_helmet'"> · {{ event.video_time_ms / 1000 }} giây trong clip</template> · <a :href="'/van-hanh/canh-bao/' + event.id">Mở hồ sơ xác minh</a></div>
+                        <div v-if="expanded === event.id" :id="`detail-${event.id}`" class="event-explanation">{{ event.event_type === 'no_helmet' ? (event.source_kind === 'sample' ? 'Ảnh demo' : 'Ảnh tải lên') : (sourceNames[event.source_kind] ?? event.source_kind) }}<template v-if="event.event_type !== 'no_helmet'"> · {{ event.video_time_ms / 1000 }} giây trong clip</template> · <a :href="'/van-hanh/canh-bao/' + event.id">Mở hồ sơ xác minh</a></div>
                     </li>
                 </ul>
-                <footer v-if="canOperate" class="event-footer">Giờ lưu hồ sơ (Việt Nam) · <a href="/van-hanh/canh-bao">Xem toàn bộ hồ sơ</a></footer>
+                <footer v-if="canOperate" class="event-footer">8 sự kiện mới nhất · giờ Việt Nam · <a href="/van-hanh/canh-bao">Xem toàn bộ lịch sử</a></footer>
             </section>
 
             <section class="monitor-panel system-status" aria-labelledby="system-status-title">
-                <header class="monitor-panel-head"><div><span class="section-number">04 / AI SERVICES</span><h2 id="system-status-title">Trạng thái hệ thống</h2></div><span class="service-count">{{ connectedCount }}/4</span></header>
+                <header class="monitor-panel-head"><div><span class="section-number">04 / CAMERA &amp; AI</span><h2 id="system-status-title">Camera &amp; mô hình</h2></div><span class="service-count">{{ connectedCount }}/4</span></header>
+                <dl class="camera-kpis">
+                    <div><dt>Camera quan sát</dt><dd>{{ cameraCount }}</dd></div>
+                    <div><dt>Trực tuyến</dt><dd class="unknown">—</dd></div>
+                    <div><dt>Mất tín hiệu</dt><dd class="unknown">—</dd></div>
+                </dl>
+                <p class="camera-kpi-note">Chưa có kiểm tra tín hiệu từng camera nên không hiển thị số trực tuyến / mất tín hiệu.</p>
                 <ul class="service-list"><li v-for="type in eventTypes" :key="type.id" @click="$emit('open-incident', type.id)"><span><b class="service-index">{{ type.id.slice(0, 3).toUpperCase() }}</b>{{ type.model }}</span><span class="service-state" :class="{ online: serviceReady(type.id) === true }">{{ serviceText(type.id) }}<i aria-hidden="true"></i></span></li></ul>
-                <div class="system-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg><span>Luồng chuẩn: CCTV → AI inference → cảnh báo → xác minh → nhật ký điều hành.<br>Chưa hiển thị trạng thái online giả.</span></div>
+                <div class="system-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg><span>Luồng chuẩn: CCTV → AI inference → cảnh báo → xác minh → nhật ký điều hành.<br>Chỉ Tai nạn và Ngập lụt hiện popup; Vượt đèn đỏ và Mũ bảo hiểm lưu lịch sử.</span></div>
             </section>
         </div>
         <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Red Light + No Helmet · kho xác minh nội bộ</span></footer>
@@ -168,6 +190,9 @@ const paths = {
 .metric-number { display: flex; align-items: baseline; gap: 10px; font: 600 clamp(38px, 3.6vw, 48px)/1 var(--font); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .metric-number > span { color: var(--muted); font: 400 13px var(--font); letter-spacing: 0; }
 .metric-desc { font-size: 14.5px; font-weight: 500; }
+.metric-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 13px; }
+.metric-policy { padding: 2px 10px; border: 1px solid var(--line-hi); border-radius: 999px; color: var(--muted); font: 500 12px/1.5 var(--mono); letter-spacing: .04em; white-space: nowrap; }
+.metric-policy.popup { border-color: color-mix(in srgb, var(--red) 50%, transparent); background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
 
 .monitor-panel { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(180deg, rgba(17, 26, 43, .78), rgba(10, 16, 28, .92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 24px 48px -36px rgba(0, 0, 0, .9); }
 .monitor-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
@@ -228,17 +253,26 @@ const paths = {
 .monitor-event-list, .service-list { margin: 0; padding: 0 22px; list-style: none; }
 .monitor-event-list li { border-bottom: 1px solid var(--line); }
 .monitor-event-list li:last-child { border-bottom: 0; }
-.monitor-event-list li > button { display: grid; grid-template-columns: 10px minmax(0, 1fr) minmax(80px,1fr) 11ch 16px; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 0; border: 0; background: none; color: var(--ink); text-align: left; transition: color .25s; }
+.monitor-event-list li > button { display: grid; grid-template-columns: 10px minmax(0, 1fr) minmax(70px, .8fr) auto 11ch 16px; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 12px 0; border: 0; background: none; color: var(--ink); text-align: left; transition: color .25s; }
 .monitor-event-list li > button:hover { color: var(--event-color); }
 .monitor-event-list i { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--event-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--event-color) 18%, transparent); }
 .event-name { font-size: 14.5px; font-weight: 600; }
 .event-name small { display: none; }
 .event-camera, .monitor-event-list time { color: var(--ink-dim); font: 500 13px/1.4 var(--mono); }
+.event-status { padding: 2px 10px; border-radius: 999px; background: rgba(230, 237, 246, .08); color: var(--ink-dim); font-size: 12px; white-space: nowrap; }
+.event-status.suspected { background: color-mix(in srgb, var(--ember) 14%, transparent); color: var(--ember); }
+.event-status.confirmed { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); }
 .event-chevron { color: var(--muted); font-size: 18px; }
 .event-explanation { margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(230, 237, 246, .04); color: var(--ink-dim); font-size: 13.5px; line-height: 1.7; }
 .event-footer { padding: 13px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 
 .service-count { color: var(--muted); font: 500 15px/1 var(--mono); }
+.camera-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 16px 22px 0; }
+.camera-kpis > div { min-width: 0; }
+.camera-kpis dt { color: var(--muted); font-size: 12.5px; }
+.camera-kpis dd { margin: 4px 0 0; font: 600 26px/1.1 var(--font); font-variant-numeric: tabular-nums; }
+.camera-kpis dd.unknown { color: var(--muted); }
+.camera-kpi-note { margin: 10px 0 4px; padding: 0 22px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 .service-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 500; cursor: pointer; transition: color .25s; }
 .service-list li:last-child { border-bottom: 0; }
 .service-list li:hover { color: var(--ember); }
@@ -285,8 +319,10 @@ const paths = {
   .camera-directory { grid-template-columns: minmax(0, 1fr); padding: 14px; }
   .monitor-event-list, .service-list { padding: 0 16px; }
   .event-filter-bar { padding: 12px 16px; }
-  .monitor-event-list li > button { grid-template-columns: 10px minmax(0, 1fr) 11ch 16px; gap: 10px; }
+  .monitor-event-list li > button { grid-template-columns: 10px minmax(0, 1fr) auto 11ch 16px; gap: 10px; }
   .event-camera { display: none; }
+  .camera-kpis { padding-inline: 16px; }
+  .camera-kpi-note { padding-inline: 16px; }
   .event-name small { display: block; margin-top: 3px; color: var(--muted); font: 400 12px var(--mono); }
   .event-footer, .system-note { padding-inline: 16px; }
   .monitoring-footer { flex-wrap: wrap; }

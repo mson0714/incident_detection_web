@@ -1,8 +1,9 @@
-export function catalogUrl(query = '', region = '', page = 1, feed = '') {
+export function catalogUrl(query = '', region = '', page = 1, feed = '', scope = '') {
     const params = new URLSearchParams({ page: String(page), per_page: '24' });
     if (query.trim()) params.set('q', query.trim());
     if (region) params.set('region', region);
     if (feed === 'video' || feed === 'snapshot') params.set('feed', feed);
+    if (scope === 'vn' || scope === 'intl') params.set('scope', scope);
     return `/api/cctv?${params}`;
 }
 

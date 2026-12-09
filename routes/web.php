@@ -54,6 +54,11 @@ Route::prefix('api/v1/red-light')->middleware($operators)->controller(RedlightCo
     Route::get('runs/{run}/evidence/{index}', 'evidence')->whereUuid('run')->whereNumber('index');
 });
 
+Route::prefix('api/v1/accident')->middleware($operators)->controller(\App\Http\Controllers\AccidentController::class)->group(function () {
+    Route::get('events', 'events');
+    Route::post('events/{event}/seen', 'seen')->where('event', '[a-f0-9]{64}');
+});
+
 Route::prefix('api/v1/helmet')->controller(HelmetController::class)->group(function () use ($operators) {
     Route::get('health', 'health')->middleware('throttle:60,1');
     Route::get('sample', 'sample');

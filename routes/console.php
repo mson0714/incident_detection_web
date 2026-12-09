@@ -5,12 +5,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use App\Models\User;
-use Database\Seeders\UrbanDemoSeeder;
-
-Artisan::command('urban:demo', function () {
-    (new UrbanDemoSeeder())->run();
-    $this->info('Synthetic urban demo loaded. No existing readings or forecasts were overwritten.');
-})->purpose('Load additive synthetic urban demo data');
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

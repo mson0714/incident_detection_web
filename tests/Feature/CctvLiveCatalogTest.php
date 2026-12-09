@@ -57,7 +57,7 @@ class CctvLiveCatalogTest extends TestCase
     {
         $response = $this->getJson('/api/cctv')->assertOk();
         $meta = $response->json('meta');
-        $this->assertSame(1283 + 766, $meta['catalog_total']);
+        $this->assertSame(553 + 766, $meta['catalog_total']);
         $this->assertSame(766, $meta['video_total']);
         $first = $response->json('data.0');
         $this->assertSame('video', $first['feed']);
@@ -68,7 +68,7 @@ class CctvLiveCatalogTest extends TestCase
         $this->assertContains('TP. Hồ Chí Minh', $response->json('regions'));
 
         $this->getJson('/api/cctv?feed=video&per_page=48')->assertOk()->assertJsonPath('meta.total', 766);
-        $this->getJson('/api/cctv?feed=snapshot')->assertOk()->assertJsonPath('meta.total', 1283)->assertJsonPath('data.0.source', 'OpenCCTV');
+        $this->getJson('/api/cctv?feed=snapshot')->assertOk()->assertJsonPath('meta.total', 553)->assertJsonPath('data.0.source', 'OpenCCTV');
         $this->getJson('/api/cctv?feed=tape')->assertUnprocessable();
         $this->getJson('/api/cctv?q=seattle')->assertOk()->assertJsonPath('data.0.source', 'Seattle SDOT');
         $seattle = $this->getJson('/api/cctv?q=CMR-0322')->assertOk()->json('data.0');
@@ -103,7 +103,7 @@ class CctvLiveCatalogTest extends TestCase
     public function test_missing_or_invalid_live_catalog_only_hides_live_cameras(): void
     {
         config(['cctv.live_catalog_path' => base_path('does-not-exist-live.csv')]);
-        $this->getJson('/api/cctv')->assertOk()->assertJsonPath('meta.video_total', 0)->assertJsonPath('meta.catalog_total', 1283);
+        $this->getJson('/api/cctv')->assertOk()->assertJsonPath('meta.video_total', 0)->assertJsonPath('meta.catalog_total', 553);
 
         $this->catalog = tmpfile();
         fwrite($this->catalog, "name,page_url\nx,https://example.com/\n");

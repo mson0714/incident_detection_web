@@ -8,7 +8,7 @@ test('view links stay under the dashboard and only CCTV gets a path of its own',
     assert.equal(viewHref('cctv'), '/dashboard/cctv');
     assert.equal(viewHref('overview'), '/dashboard#overview');
     assert.equal(viewHref('incident-redlight'), '/dashboard#incident-redlight');
-    for (const view of [...dashboardViews, ...incidentViews, 'station']) {
+    for (const view of [...dashboardViews, ...incidentViews]) {
         assert.ok(viewHref(view).startsWith(DASHBOARD_BASE), view);
     }
 });

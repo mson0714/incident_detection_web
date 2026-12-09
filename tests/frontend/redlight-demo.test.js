@@ -24,6 +24,8 @@ test('redlight detail ships verified normal and violation scenarios with matchin
     }
     assert.match(consoleComponent, /defineExpose\(\{ runSample \}\)/);
     assert.match(consoleComponent, /queuedSample/);
-    assert.match(incidentDetail, /@run-sample="runRedlightSample"/);
+    // Red Light shows only the prebuilt demo set: no rerun button, no live console on this page.
+    assert.match(incidentDetail, /<RedlightVideoGallery v-if="typeId === 'redlight'" \/>/);
+    assert.doesNotMatch(incidentDetail, /runRedlightSample|RedlightLive|RedlightConsole/);
     assert.match(component, /không phải phép đo độ chính xác tổng quát/);
 });
