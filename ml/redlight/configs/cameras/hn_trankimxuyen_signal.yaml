@@ -1,0 +1,20 @@
+# Real Hanoi intersection (Tran Kim Xuyen - Vu Pham Ham), 1808x1016 cropped 16:9.
+# Stop line traced directly on the painted white stop bar below the zebra crosswalk.
+camera_id: hn-trankimxuyen-signal
+name: "Hà Nội · Trần Kim Xuyến – Vũ Phạm Hàm (đèn thật + biển số)"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: through
+    stop_line: [[0.005, 0.875], [0.495, 0.945]]
+    before_point: [0.180, 0.985]
+    approach_polygon: [[0.002, 0.995], [0.005, 0.800], [0.560, 0.855], [0.480, 0.995]]
+    light_roi: [0.735, 0.190, 0.792, 0.405]
+light:
+  hsv_fallback: true
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

@@ -1,0 +1,395 @@
+﻿source,id,name,lat,lon,hls_url
+Seattle SDOT,CMR-0112,Fauntleroy Way SW & SW Cloverdale St,47.526783365445,-122.392755787503,https://61e0c5d388c2e.streamlock.net:443/live/Fauntleroy_SW_Cloverdale_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0322,24th Ave NW & NW Market St,47.6686786935195,-122.387576485923,https://61e0c5d388c2e.streamlock.net:443/live/24_NW_Market_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0093,California Ave SW & SW Alaska St,47.5611064685211,-122.38677811046,https://61e0c5d388c2e.streamlock.net:443/live/California_SW_Alaska_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0252,California Ave SW & SW Hanford St,47.5756262519552,-122.386760647909,https://61e0c5d388c2e.streamlock.net:443/live/California_SW_Hanford_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0251,California Ave SW & SW Admiral Way,47.5811953428481,-122.386545754984,https://61e0c5d388c2e.streamlock.net:443/live/California_SW_Admiral_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0038,42nd Ave SW & SW Alaska St,47.5611008743324,-122.385457082191,https://61e0c5d388c2e.streamlock.net:443/live/42_SW_Alaska.stream/playlist.m3u8
+Seattle SDOT,CMR-0250,41st Ave SW & SW Admiral Way ,47.5811758573888,-122.383888739442,https://61e0c5d388c2e.streamlock.net:443/live/41_SW_Admiral.stream/playlist.m3u8
+Seattle SDOT,CMR-0113,Fauntleroy Way SW & SW Alaska St,47.5611250678466,-122.38148149011,https://61e0c5d388c2e.streamlock.net:443/live/Fauntleroy_SW_Alaska_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0324,35th Ave SW & SW Roxbury St,47.5174878695499,-122.376884588643,https://61e0c5d388c2e.streamlock.net:443/live/35_SW_Roxbury_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0008,15th Ave NW & NW 85th St,47.6906091088433,-122.376806120068,https://61e0c5d388c2e.streamlock.net:443/live/15_NW_85_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0297,Alaskan Way W & W Galer Flyover,47.6316725069073,-122.376778066227,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_W_Galer_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0325,35th Ave SW & SW Barton St,47.5210700150219,-122.376761491833,https://61e0c5d388c2e.streamlock.net:443/live/35_SW_Barton_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0007,15th Ave NW & NW 65th St NS,47.6763573642042,-122.376758804153,https://61e0c5d388c2e.streamlock.net:443/live/15_NW_65_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0326,35th Ave SW & SW Holden St,47.5337424126265,-122.376618643878,https://61e0c5d388c2e.streamlock.net:443/live/35_SW_Holden_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0323,35th Ave SW & SW Morgan St,47.5446825743866,-122.376445041825,https://61e0c5d388c2e.streamlock.net:443/live/35_SW_Morgan_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0012,15th Ave W & W Dravus St,47.6485862077929,-122.376378124213,https://61e0c5d388c2e.streamlock.net:443/live/15_W_Dravus_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0013,15th Ave W & W Emerson St,47.6538875432776,-122.37625660604,https://61e0c5d388c2e.streamlock.net:443/live/15_W_Emerson_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0011,15th Ave NW & NW Market St NS,47.6685143331236,-122.376214714437,https://61e0c5d388c2e.streamlock.net:443/live/15_NW_Market_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0298,15th Ave W & W Garfield St,47.633499050602,-122.376195352708,https://61e0c5d388c2e.streamlock.net:443/live/15_W_Garfield_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0032,35th Ave SW @ Fauntleroy Way SW,47.5651238016122,-122.376185419228,https://61e0c5d388c2e.streamlock.net:443/live/35_SW_Fauntleroy_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0390,15th Ave W & W Nickerson St,47.6534713205654,-122.37618053579,https://61e0c5d388c2e.streamlock.net:443/live/15_W_Nickerson.stream/playlist.m3u8
+Seattle SDOT,CMR-0292,15th Ave W & W Armory Way,47.6376608647405,-122.37614275829,https://61e0c5d388c2e.streamlock.net:443/live/15_W_Armory_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0010,15th Ave NW & NW Market St EW,47.6686667436621,-122.375927406696,https://61e0c5d388c2e.streamlock.net:443/live/15_NW_Market_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0006,15th Ave NW & NW 65th St EW,47.6759452313251,-122.375739003366,https://61e0c5d388c2e.streamlock.net:443/live/15_NW_65_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0296,Elliott & Galer Flyover,47.6322524010993,-122.375652198465,https://61e0c5d388c2e.streamlock.net:443/live/Elliott_W_Galer-Flyover_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0009,15th Ave NW & NW Leary Way,47.6636507376882,-122.375301172478,https://61e0c5d388c2e.streamlock.net:443/live/15_NW_Leary_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0144,W Seattle Bridge near SW Charlestown St,47.5700989519474,-122.372998932967,https://61e0c5d388c2e.streamlock.net:443/live/WSea_FwyPullOut_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0230,Harbor Ave SW & S Spokane St,47.5717885856398,-122.370655014365,https://61e0c5d388c2e.streamlock.net:443/live/Harbor_SW_Spokane_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0108,Elliott Ave W & W Mercer Pl,47.6265845211322,-122.368356997257,https://61e0c5d388c2e.streamlock.net:443/live/Elliott_W_Mercer_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0253,Leary Way NW & NW 43rd St,47.6589442548554,-122.364716102887,https://61e0c5d388c2e.streamlock.net:443/live/Leary_NW_43_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0353,Delridge Wy SW & SW Oregon St,47.5629079277274,-122.363348503852,https://61e0c5d388c2e.streamlock.net:443/live/Delridge_SW_Oregon_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0351,Delridge Way SW & SW Genesee St,47.5647360201816,-122.363336658341,https://61e0c5d388c2e.streamlock.net:443/live/Delridge_SW_Genesee.stream/playlist.m3u8
+Seattle SDOT,CMR-0355,Delridge_SW_Juneau_NEC,47.550108543595,-122.36300300316,https://61e0c5d388c2e.streamlock.net:443/live/Delridge_SW_Juneau_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0330,Chelan Ave SW & SW Spokane St,47.5716943380993,-122.361400180918,https://61e0c5d388c2e.streamlock.net:443/live/Chelan_SW_Spokane.stream/playlist.m3u8
+Seattle SDOT,CMR-0352,Delridge Wy SW & SW Orchard St,47.5379548167829,-122.361096517181,https://61e0c5d388c2e.streamlock.net:443/live/Delridge_SW_Orchard_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0145,Western Ave & Elliott St,47.6206637082587,-122.360928384914,https://61e0c5d388c2e.streamlock.net:443/live/Western_Elliott.stream/playlist.m3u8
+Seattle SDOT,CMR-0357,Delridge Wy SW & SW Thistle St,47.5282847621822,-122.360467235659,https://61e0c5d388c2e.streamlock.net:443/live/Delridge_SW_Thistle_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0356,Delridge Wy SW & SW Holden St,47.53371658833,-122.360449279927,https://61e0c5d388c2e.streamlock.net:443/live/Delridge_SW_Holden_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0331,Chelan Ave SW & W Marginal Way 2,47.57216039243,-122.360093149994,https://61e0c5d388c2e.streamlock.net:443/live/Chelan_SW_WMarg_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0354,Delridge Wy SW & SW Henderson St,47.5228673449722,-122.360091485168,https://61e0c5d388c2e.streamlock.net:443/live/Delridge_SW_Henderson_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0094,Chelan Ave SW & W Marginal Way 1,47.5719553516524,-122.360048337557,https://61e0c5d388c2e.streamlock.net:443/live/Chelan_SW_WMarg_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0377,Queen Anne Ave N & Thomas St SWC,47.6208963060644,-122.35682756479,https://61e0c5d388c2e.streamlock.net:443/live/QAnne_N_Thomas_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0376,Queen Anne Ave N & Thomas St NWC,47.6208963060644,-122.35682756479,https://61e0c5d388c2e.streamlock.net:443/live/QAnne_N_Thomas_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0135,Queen Anne Ave N & Mercer St,47.6245829742264,-122.3567092204,https://61e0c5d388c2e.streamlock.net:443/live/QAnne_N_Mercer_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0234,Queen Anne Ave N & Roy St,47.6254541598365,-122.356702702375,https://61e0c5d388c2e.streamlock.net:443/live/QAnne_N_Roy_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0143,W Seattle Bridge @ Delridge Way Exit,47.5710898158208,-122.356156743638,https://61e0c5d388c2e.streamlock.net:443/live/WSB_Delridge.stream/playlist.m3u8
+Seattle SDOT,CMR-0247,Greenwood Ave N & N 130th St,47.72323366965,-122.355546709909,https://61e0c5d388c2e.streamlock.net:443/live/Greenwood_N_130.stream/playlist.m3u8
+Seattle SDOT,CMR-0246,Greenwood Ave N & N 125th St,47.719601359593,-122.355538539101,https://61e0c5d388c2e.streamlock.net:443/live/Greenwood_N_125_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0245,Greenwood Ave N & N 117th St,47.7141587837849,-122.355515915087,https://61e0c5d388c2e.streamlock.net:443/live/Greenwood_N_117_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0017,1st Ave & Denny Way,47.6186020668845,-122.355453142208,https://61e0c5d388c2e.streamlock.net:443/live/1_N_Denny_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0206,Greenwood Ave N & N 105th St,47.7050835418972,-122.355452745492,https://61e0c5d388c2e.streamlock.net:443/live/Greenwood_N_105_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0374,1st Ave N & Thomas St NWC,47.6209987693128,-122.355435054182,https://61e0c5d388c2e.streamlock.net:443/live/1_N_Thomas_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0375,1st Ave N & Thomas St SEC,47.6209987693128,-122.355435054182,https://61e0c5d388c2e.streamlock.net:443/live/1_N_Thomas_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0440,Greenwood Ave N & N 130th St 2 - EW,47.7232267087989,-122.355187628724,https://61e0c5d388c2e.streamlock.net:443/live/Greenwood_N_130_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0327,16th Ave SW & SW Roxbury St,47.5173603817861,-122.35516490084,https://61e0c5d388c2e.streamlock.net:443/live/16_SW_Roxbury.stream/playlist.m3u8
+Seattle SDOT,CMR-0106,Elliott Ave & Broad St,47.61558794207,-122.354224267395,https://61e0c5d388c2e.streamlock.net:443/live/Elliott_Broad_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0328,15th Ave SW & SW Roxbury St,47.5173427445262,-122.354025651656,https://61e0c5d388c2e.streamlock.net:443/live/15_SW_Roxbury.stream/playlist.m3u8
+Seattle SDOT,CMR-0372,Phinney Ave N & N 46th St,47.6621198381839,-122.353997508755,https://61e0c5d388c2e.streamlock.net:443/live/Phinney_N_46_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0182,Western Ave & Broad St,47.616253040259,-122.353365602137,https://61e0c5d388c2e.streamlock.net:443/live/Western_Broad_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0171,1st Ave & Broad St,47.6169183398305,-122.352506539988,https://61e0c5d388c2e.streamlock.net:443/live/1_Broad.stream/playlist.m3u8
+Seattle SDOT,CMR-0332,3rd Ave & Denny Way,47.6185864002427,-122.351360069042,https://61e0c5d388c2e.streamlock.net:443/live/3_N_Denny_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0109,Evanston Ave N & N 36th St,47.6514848607212,-122.35135641689,https://61e0c5d388c2e.streamlock.net:443/live/Evanston_N_36_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0261,Alaskan Way & Wall St,47.6128137525168,-122.351186003136,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Wall.stream/playlist.m3u8
+Seattle SDOT,CMR-0241,2nd Ave & Clay St,47.617018707768,-122.350690506999,https://61e0c5d388c2e.streamlock.net:443/live/2_Clay_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0114,Fremont Ave N & N 36th St,47.6513488094457,-122.349934452108,https://61e0c5d388c2e.streamlock.net:443/live/Fremont_N_36_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0445,4th Ave N & Dexter Ave N 2,47.646193796626,-122.349856493721,https://61e0c5d388c2e.streamlock.net:443/live/4_N_Dexter_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0041,4th Ave N & Dexter Ave N,47.646193796626,-122.349856493721,https://61e0c5d388c2e.streamlock.net:443/live/4_N_Dexter_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0254,Fremont Ave N & N 34th St EW,47.6495897292667,-122.349747448411,https://61e0c5d388c2e.streamlock.net:443/live/Fremont_N_34_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0392,Fremont Ave N & N 34th St NS,47.6495897292667,-122.349747448411,https://61e0c5d388c2e.streamlock.net:443/live/Fremont_N_34_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0186,Western Ave & Wall St,47.6140312188602,-122.349606083888,https://61e0c5d388c2e.streamlock.net:443/live/Western_Wall_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0167,1st Ave & Wall St EW,47.6144518473082,-122.349061792772,https://61e0c5d388c2e.streamlock.net:443/live/1_Wall_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0096,4th Ave N & Denny Way,47.6185762662733,-122.348925203631,https://61e0c5d388c2e.streamlock.net:443/live/4_Denny_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0385,Broad St & John St,47.6197630267785,-122.348841942793,https://61e0c5d388c2e.streamlock.net:443/live/Broad_John_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0168,1st Ave & Wall St NS,47.6146958050757,-122.348746106957,https://61e0c5d388c2e.streamlock.net:443/live/1_Wall_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0381,Linden Ave N & N 46th St,47.6621294836106,-122.348579462242,https://61e0c5d388c2e.streamlock.net:443/live/Linden_N_46.stream/playlist.m3u8
+Seattle SDOT,CMR-0001,11th Ave SW & SW Spokane St,47.5715901179234,-122.348506574616,https://61e0c5d388c2e.streamlock.net:443/live/11_SW_Spokane_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0142,W Seattle Bridge Mid-Span,47.5710759860018,-122.347959679078,https://61e0c5d388c2e.streamlock.net:443/live/WSB_Midspan_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0329,11th Ave SW & SW Spokane St NS,47.5714551759012,-122.347644207132,https://61e0c5d388c2e.streamlock.net:443/live/11_SW_Spokane_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0443,5th Ave & Denny Way,47.6185717485004,-122.347619627926,https://61e0c5d388c2e.streamlock.net:443/live/5_Denny.stream/playlist.m3u8
+Seattle SDOT,CMR-0051,5th Ave N & Broad St,47.6207155872686,-122.3476028745,https://61e0c5d388c2e.streamlock.net:443/live/5_Broad_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0162,5th Ave & Mercer St EW,47.6245614784178,-122.347571019883,https://61e0c5d388c2e.streamlock.net:443/live/5_Mercer_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0163,5th Ave N & Mercer St NS,47.6247566191928,-122.347569616775,https://61e0c5d388c2e.streamlock.net:443/live/5_Mercer_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0391,Aurora Ave N & N 36th St,47.6512371580523,-122.347312158603,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_36.stream/playlist.m3u8
+Seattle SDOT,CMR-0383,Highland Park Way SW & SW Holden St NWC,47.5341250611577,-122.34718483025,https://61e0c5d388c2e.streamlock.net:443/live/Highland_SW_Holden_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0384,Highland Park Way SW & SW Holden St NEC,47.5341250611577,-122.34718483025,https://61e0c5d388c2e.streamlock.net:443/live/Highland_SW_Holden_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0077,Aurora Ave N & N 46th St,47.6621454421964,-122.347149389976,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_46.stream/playlist.m3u8
+Seattle SDOT,CMR-0169,3rd Ave & Wall St,47.6160460616869,-122.347025066088,https://61e0c5d388c2e.streamlock.net:443/live/3_Wall_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0185,2nd Ave & Battery St,47.6148088370479,-122.346953575925,https://61e0c5d388c2e.streamlock.net:443/live/2_Battery_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0073,Aurora Ave N & N 130th St EW,47.7232154241878,-122.346797387064,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_130_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0432,Bridge Way N & N 38th St,47.6525967094524,-122.346662362445,https://61e0c5d388c2e.streamlock.net:443/live/Bridge_N_38.stream/playlist.m3u8
+Seattle SDOT,CMR-0358,Elliott Ave & Elliott Way,47.6116112098381,-122.346522454575,https://61e0c5d388c2e.streamlock.net:443/live/Elliott_Ave_Elliott_Wy_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0078,Linden Ave N & N 85th St,47.6905682904906,-122.346387043107,https://61e0c5d388c2e.streamlock.net:443/live/Linden_N_85.stream/playlist.m3u8
+Seattle SDOT,CMR-0371,Green Lake Way N & N 46th St,47.6620117625794,-122.346363328343,https://61e0c5d388c2e.streamlock.net:443/live/Green_Lake_N_46_S-Gore.stream/playlist.m3u8
+Seattle SDOT,CMR-0220,Taylor Ave & Mercer St,47.6245580486943,-122.346266263023,https://61e0c5d388c2e.streamlock.net:443/live/Taylor_N_Mercer_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0040,4th Ave & Battery St,47.6160826827247,-122.345142968976,https://61e0c5d388c2e.streamlock.net:443/live/4_Battery_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0076,Aurora Ave N & N 145th St NS,47.7334976926491,-122.345090029483,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_145_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0161,15th Ave NE & NE 45th St,47.6220647432819,-122.345031226465,https://61e0c5d388c2e.streamlock.net:443/live/6_N_Harrison.stream/playlist.m3u8
+Seattle SDOT,CMR-0075,Aurora Ave N & N 145th St EW,47.7341284866798,-122.34502431498,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_145_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0380,6th Ave N & Denny Way,47.6185594259438,-122.344968875777,https://61e0c5d388c2e.streamlock.net:443/live/6_N_Denny_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0074,Aurora Ave N & N 130th St NS,47.7224831559741,-122.344968857967,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_130_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0072,Aurora Ave N & N 117th Pl,47.7147767546112,-122.34485254875,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_117_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0071,Aurora Ave N & N 105th St EW,47.7050512140763,-122.34469412927,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_105_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0402,Aurora Ave N & N 85th St EW,47.6905550879616,-122.344685774294,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_85_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0070,Aurora Ave N & N 103rd St,47.7032405990933,-122.344672598783,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_103_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0080,Aurora Ave N & N 90th St,47.6941856706384,-122.344564970113,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_90_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0079,Aurora Ave N & N 87th St NS,47.6920117912931,-122.344539138585,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_87_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0401,Aurora Ave N & N 85th St NS,47.6905601581427,-122.344518824529,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_85_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0431,Aurora Ave N & N 80th St,47.6869391086026,-122.344518418455,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_80.stream/playlist.m3u8
+Seattle SDOT,CMR-0048,5th Ave & Battery St West Side,47.6166422189457,-122.344487071898,https://61e0c5d388c2e.streamlock.net:443/live/5_Battery_West.stream/playlist.m3u8
+Seattle SDOT,CMR-0082,Aurora Ave N & N Winona St,47.6827723734034,-122.34448441424,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_Winona.stream/playlist.m3u8
+Seattle SDOT,CMR-0056,6th Ave & Wall St,47.6180216947241,-122.344451716526,https://61e0c5d388c2e.streamlock.net:443/live/6_Wall_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0264,2nd Ave & Blanchard St,47.6132712237851,-122.344353398467,https://61e0c5d388c2e.streamlock.net:443/live/2_Blanchard_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0047,5th Ave & Battery St East Side,47.6169825381726,-122.344142250126,https://61e0c5d388c2e.streamlock.net:443/live/5_Battery_East.stream/playlist.m3u8
+Seattle SDOT,CMR-0476,7th Ave N & Thomas St,47.6209170119076,-122.3436867135,https://61e0c5d388c2e.streamlock.net:443/live/7_N_Thomas_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0236,Aurora Ave N & Harrison St,47.6220608326902,-122.343675015812,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_Harrison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0365,7th Ave N & Denny Way 1,47.6185610623416,-122.343644599302,https://61e0c5d388c2e.streamlock.net:443/live/7_Denny_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0366,7th Ave N & Denny Way 2,47.6185610623416,-122.343644599302,https://61e0c5d388c2e.streamlock.net:443/live/7_Denny_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0081,Aurora Ave N & Ward St,47.6280195225655,-122.343544140635,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_Ward.stream/playlist.m3u8
+Seattle SDOT,CMR-0068,Aurora Ave N & Howe St,47.6357534454735,-122.343482563802,https://61e0c5d388c2e.streamlock.net:443/live/Aurora_N_Howe_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0240,2nd Ave & Lenora St,47.6125019023828,-122.343052604096,https://61e0c5d388c2e.streamlock.net:443/live/2_Lenora_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0444,Alaskan Way & Elliott Way,47.6087236573733,-122.342892468618,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Elliott_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0434,Dexter Ave N & Denny Way - 2,47.6185501653,-122.342401852188,https://61e0c5d388c2e.streamlock.net:443/live/Dexter_N_Denny_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0098,Dexter Ave & Denny Way,47.6185501653,-122.342401852188,https://61e0c5d388c2e.streamlock.net:443/live/Dexter_N_Denny_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0211,Dexter Ave N & Mercer St,47.6245497273624,-122.342349600654,https://61e0c5d388c2e.streamlock.net:443/live/Dexter_N_Mercer.stream/playlist.m3u8
+Seattle SDOT,CMR-0338,W Marginal Way SW & Highland Pk Way SW - NEC,47.5403529965411,-122.342181431038,https://61e0c5d388c2e.streamlock.net:443/live/W_Marg_SW_Highland_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0339,W Marginal Way SW & Highland Pk Way SW - SEC,47.5403529965411,-122.342181431038,https://61e0c5d388c2e.streamlock.net:443/live/W_Marg_SW_Highland_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0239,2nd Ave & Virginia St,47.6117330922638,-122.341752612403,https://61e0c5d388c2e.streamlock.net:443/live/2_Virginia.stream/playlist.m3u8
+Seattle SDOT,CMR-0187,7th Ave & Bell St,47.6173823444784,-122.341394218927,https://61e0c5d388c2e.streamlock.net:443/live/7_Bell.stream/playlist.m3u8
+Seattle SDOT,CMR-0016,1st Ave & Stewart St,47.6102747139617,-122.341343432833,https://61e0c5d388c2e.streamlock.net:443/live/1_Stewart_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0413,Westlake Ave N & Highland Dr,47.6297029610002,-122.341044509462,https://61e0c5d388c2e.streamlock.net:443/live/Westlake_N_Highland.stream/playlist.m3u8
+Seattle SDOT,CMR-0389,Alaskan Way & Union St,47.6070521413282,-122.341020145146,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Union.stream/playlist.m3u8
+Seattle SDOT,CMR-0475,Westlake Ave N & Galer St,47.6325667042019,-122.340871365969,https://61e0c5d388c2e.streamlock.net:443/live/Westlake_N_Galer.stream/playlist.m3u8
+Seattle SDOT,CMR-0477,Westlake Ave N & Ward St,47.6286594704797,-122.340735366703,https://61e0c5d388c2e.streamlock.net:443/live/Westlake_N_Ward.stream/playlist.m3u8
+Seattle SDOT,CMR-0030,2nd Ave & Stewart St,47.6109639495209,-122.340452138678,https://61e0c5d388c2e.streamlock.net:443/live/2_Stewart_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0115,Greenlake Way N & N 50th St,47.665034446401,-122.340207471558,https://61e0c5d388c2e.streamlock.net:443/live/Green_Lake_N_50.stream/playlist.m3u8
+Seattle SDOT,CMR-0174,4th Ave & Virginia St,47.6130625956446,-122.340032897312,https://61e0c5d388c2e.streamlock.net:443/live/4_Virginia.stream/playlist.m3u8
+Seattle SDOT,CMR-0446,E Marginal Way S & S Walker St,47.5839075535504,-122.340000440865,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Walker.stream/playlist.m3u8
+Seattle SDOT,CMR-0100,E Marginal Way S & S Hanford St,47.575579772593,-122.339990401689,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Hanford_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0266,9th Ave N & Thomas St,47.6208789314884,-122.339768872858,https://61e0c5d388c2e.streamlock.net:443/live/9_N_Thomas_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0154,9th Ave N & Mercer St,47.6246868623836,-122.339741460748,https://61e0c5d388c2e.streamlock.net:443/live/9_N_Mercer.stream/playlist.m3u8
+Seattle SDOT,CMR-0203,9th Ave N & Roy St,47.6253931828303,-122.339735088475,https://61e0c5d388c2e.streamlock.net:443/live/9_Roy.stream/playlist.m3u8
+Seattle SDOT,CMR-0474,E Marginal Way S & S Spokane St 2,47.5717003272892,-122.339680068171,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Spokane_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0233,E Marginal Way S & S Spokane St,47.5717003272892,-122.339680068171,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Spokane_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0170,6th Ave & Lenora St,47.6151601586213,-122.339614348656,https://61e0c5d388c2e.streamlock.net:443/live/6_Lenora_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0034,3rd Ave & Stewart st,47.6116291358755,-122.339591913529,https://61e0c5d388c2e.streamlock.net:443/live/3_Stewart_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0102,E Marginal Way S & S Idaho St,47.5644997971235,-122.339439176042,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Idaho_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0447,E Marginal Wy S & S Alaska St,47.5602787002118,-122.339415369002,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Alaska.stream/playlist.m3u8
+Seattle SDOT,CMR-0066,SR 99 @ S Lander St,47.5799412206267,-122.339339033066,https://61e0c5d388c2e.streamlock.net:443/live/SR-99_S_Lander.stream/playlist.m3u8
+Seattle SDOT,CMR-0101,E Marginal Way S @ Hudson St,47.5574125251765,-122.339110501153,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Hudson_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0178,1st Ave & Union St,47.6078281622825,-122.339105334457,https://61e0c5d388c2e.streamlock.net:443/live/1_Union_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0302,2nd Ave & Pike St NS,47.6092677059871,-122.338887741432,https://61e0c5d388c2e.streamlock.net:443/live/2_Pike_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0303,2nd Ave & Pike St EW,47.6092677059871,-122.338887741432,https://61e0c5d388c2e.streamlock.net:443/live/2_Pike_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0361,Alaskan Way & Spring St,47.6046242717135,-122.338812486999,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Spring.stream/playlist.m3u8
+Seattle SDOT,CMR-0228,N 105th St & N Northgate Way,47.705095075481,-122.338647885626,https://61e0c5d388c2e.streamlock.net:443/live/Northgate_N_105_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0146,Westlake Ave & Valley St,47.6257957699474,-122.338634549835,https://61e0c5d388c2e.streamlock.net:443/live/Westlake_Valley.stream/playlist.m3u8
+Seattle SDOT,CMR-0039,4th Ave & Olive St,47.6121815409986,-122.338542649755,https://61e0c5d388c2e.streamlock.net:443/live/4_Olive_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0267,Westlake Ave & Denny Way EW,47.6185342697586,-122.33848456777,https://61e0c5d388c2e.streamlock.net:443/live/Westlake_Denny_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0184,Westlake Ave & Denny Way NS,47.6185342697586,-122.33848456777,https://61e0c5d388c2e.streamlock.net:443/live/Westlake_Denny_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0260,Westlake Ave N & Harrison St,47.6220412361757,-122.338455706271,https://61e0c5d388c2e.streamlock.net:443/live/Westlake_N_Harrison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0153,Alaskan Way & Madison St,47.6038437053681,-122.338244292739,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Madison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0179,Western Ave & Spring St,47.604943458416,-122.338001053859,https://61e0c5d388c2e.streamlock.net:443/live/Western_Spring.stream/playlist.m3u8
+Seattle SDOT,CMR-0204,Alaskan Way & Marion St,47.6031344747268,-122.337599637516,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Marion_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0257,4th Ave & Pine St,47.6112073735434,-122.337591981161,https://61e0c5d388c2e.streamlock.net:443/live/4_Pine.stream/playlist.m3u8
+Seattle SDOT,CMR-0217,1st Ave & Seneca St,47.6061252409558,-122.337536434472,https://61e0c5d388c2e.streamlock.net:443/live/1_Seneca.stream/playlist.m3u8
+Seattle SDOT,CMR-0173,7th Ave & Virginia St,47.6150567522376,-122.337454236311,https://61e0c5d388c2e.streamlock.net:443/live/7_Virginia_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0158,Alaskan Way S & S Atlantic St,47.5903192144579,-122.337417197342,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_S_Atlantic.stream/playlist.m3u8
+Seattle SDOT,CMR-0046,5th Ave & Olive Way,47.612665348032,-122.337393603937,https://61e0c5d388c2e.streamlock.net:443/live/5_Olive.stream/playlist.m3u8
+Seattle SDOT,CMR-0404,Denny Way & Terry Ave,47.6185381283363,-122.337186869613,https://61e0c5d388c2e.streamlock.net:443/live/Terry_Denny_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0202,Terry Ave N & Mercer St,47.6246851329908,-122.337130441839,https://61e0c5d388c2e.streamlock.net:443/live/Terry_N_Mercer_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0069,2nd Ave & University St,47.6073466574039,-122.337128258561,https://61e0c5d388c2e.streamlock.net:443/live/2_University_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0336,2nd Ave SW & Highland Pk Way SW EW,47.5398126595915,-122.33711134292,https://61e0c5d388c2e.streamlock.net:443/live/2_SW_Highland_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0337,2nd Ave SW & Highland Pk Way SW NS,47.5398126595915,-122.33711134292,https://61e0c5d388c2e.streamlock.net:443/live/2_SW_Highland_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0157,SR 99 & S Atlantic St,47.5903691184799,-122.33710323374,https://61e0c5d388c2e.streamlock.net:443/live/SR-99_S_Atlantic.stream/playlist.m3u8
+Seattle SDOT,CMR-0321,6th Ave & Stewart St,47.6136223330538,-122.337014615259,https://61e0c5d388c2e.streamlock.net:443/live/6_Stewart_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0176,5th Ave & Pine St EW,47.6114658290736,-122.336975614705,https://61e0c5d388c2e.streamlock.net:443/live/5_Pine_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0379,Alaskan Way & Columbia St,47.6024170894644,-122.336955785373,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Columbia_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0304,3rd Ave & Union St,47.6087562253458,-122.33688460298,https://61e0c5d388c2e.streamlock.net:443/live/3_Union_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0065,Alaskan Way & Yesler Way,47.6017175473119,-122.336582137648,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_Yesler_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0223,5th Ave & Pine St NS,47.6116720104976,-122.336483965792,https://61e0c5d388c2e.streamlock.net:443/live/5_Pine_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0359,Wallingford Ave N & N 45th St,47.6613878130325,-122.336352602559,https://61e0c5d388c2e.streamlock.net:443/live/Wallingford_N_45_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0256,1st Ave & Madison St,47.6046950472866,-122.336238432647,https://61e0c5d388c2e.streamlock.net:443/live/1_Madison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0035,3rd Ave & University St,47.6077631776922,-122.335975793525,https://61e0c5d388c2e.streamlock.net:443/live/3_University_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0350,Alaskan Way S & S Jackson St,47.5992092624218,-122.335906697763,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_S_Jackson.stream/playlist.m3u8
+Seattle SDOT,CMR-0333,Alaskan Way S & S King St,47.598296737552,-122.335906444366,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_S_King.stream/playlist.m3u8
+Seattle SDOT,CMR-0415,2nd Ave & Spring St,47.60588105361,-122.335771135375,https://61e0c5d388c2e.streamlock.net:443/live/2_Spring.stream/playlist.m3u8
+Seattle SDOT,CMR-0309,5th Ave & Pike St,47.6106779035925,-122.335574024807,https://61e0c5d388c2e.streamlock.net:443/live/5_Pike_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0294,Alaskan Way S & S Dearborn St,47.5964794288196,-122.335535063331,https://61e0c5d388c2e.streamlock.net:443/live/Alaskan_S_Dearborn_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0293,Colorado Ave S & S Royal Brougham Way,47.5923991743515,-122.335492231722,https://61e0c5d388c2e.streamlock.net:443/live/Colorado_S_RoyalB_S_Portal.stream/playlist.m3u8
+Seattle SDOT,CMR-0055,6th Ave & Pine St,47.612136459449,-122.335373136225,https://61e0c5d388c2e.streamlock.net:443/live/6_Pine_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0191,3rd Ave & Seneca St,47.6070848406071,-122.335325699028,https://61e0c5d388c2e.streamlock.net:443/live/3_Seneca_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0305,3rd Ave & Spring St,47.606337355113,-122.334671526294,https://61e0c5d388c2e.streamlock.net:443/live/3_Spring_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0255,5th Ave & Union St,47.6096854215821,-122.334665597111,https://61e0c5d388c2e.streamlock.net:443/live/5_Union_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0396,Fairview Ave N & Mercer St E,47.624673308672,-122.334588521667,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_Mercer_4.stream/playlist.m3u8
+Seattle SDOT,CMR-0218,2nd Ave & Marion St,47.6044464653489,-122.334477234653,https://61e0c5d388c2e.streamlock.net:443/live/2_Marion_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0175,9th Ave & Stewart St,47.6156164804957,-122.334436320215,https://61e0c5d388c2e.streamlock.net:443/live/9_Stewart_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0110,Fairview Ave N & Mercer St EW,47.6248024236705,-122.334376740373,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_Mercer_5.stream/playlist.m3u8
+Seattle SDOT,CMR-0259,Fairview Ave N & Republican St,47.6231624143414,-122.334279165576,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_N_Republican_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0399,Fairview Ave & Denny Way,47.6185172890584,-122.334254881063,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_Denny_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0398,Fairview Ave & Denny Way EW,47.6185172890584,-122.334254881063,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_Denny_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0317,Fairview Ave & Boren Ave,47.6178515173377,-122.334251098447,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_Boren_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0397,Fairview Ave N & Mercer St NS,47.6244870838631,-122.33422094018,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_Mercer_3.stream/playlist.m3u8
+Seattle SDOT,CMR-0243,1st Ave S & S Hudson St,47.5574124436288,-122.334213717238,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Hudson_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0334,1st Ave S & S Lander St,47.5798111393189,-122.334200813449,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Lander_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0020,1st Ave S & S Atlantic St,47.5903121649965,-122.334195452719,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Atlantic_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0159,1st Ave S & Spokane Viaduct,47.5715738165183,-122.334194746373,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Spokane_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0022,1st Ave S & S Royal Brougham Way,47.5923957178117,-122.334194504823,https://61e0c5d388c2e.streamlock.net:443/live/1_S_RoyalB_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0231,1st Ave S & S Spokane St NS,47.5713925754356,-122.334193716241,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Spokane_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0021,1st Ave S & S Holgate St,47.5861085739595,-122.334192270697,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Holgate.stream/playlist.m3u8
+Seattle SDOT,CMR-0362,1st Ave S & S Dearborn St,47.5965078224714,-122.334189771519,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Dearborn.stream/playlist.m3u8
+Seattle SDOT,CMR-0189,1st Ave S & Jackson St,47.5992048296114,-122.334188031112,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Jackson.stream/playlist.m3u8
+Seattle SDOT,CMR-0363,1st Ave S & S Charles St,47.5956766876158,-122.334186918148,https://61e0c5d388c2e.streamlock.net:443/live/1_S_Charles.stream/playlist.m3u8
+Seattle SDOT,CMR-0310,1st Ave & Yesler Way,47.6017223394586,-122.334178594358,https://61e0c5d388c2e.streamlock.net:443/live/1_Yesler_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0111,Fairview Ave N @ Valley St,47.6259655718535,-122.334172139026,https://61e0c5d388c2e.streamlock.net:443/live/Fairview_Valley_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0019,1st Ave S & E Marginal Way S,47.5480054375079,-122.334167922253,https://61e0c5d388c2e.streamlock.net:443/live/1_S_EMarg_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0059,8th Ave & Olive Way,47.614065301159,-122.334039794124,https://61e0c5d388c2e.streamlock.net:443/live/8_Olive.stream/playlist.m3u8
+Seattle SDOT,CMR-0229,Meridian Ave N & N Northgate Way,47.7086630675308,-122.333993043483,https://61e0c5d388c2e.streamlock.net:443/live/Meridian_N_Northgate.stream/playlist.m3u8
+Seattle SDOT,CMR-0058,7th Ave & Pike St,47.6116063503658,-122.333353806917,https://61e0c5d388c2e.streamlock.net:443/live/7_Pike_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-T01,Occidental Ave S & S King St,47.5982709139038,-122.333256911629,https://61e0c5d388c2e.streamlock.net:443/live/SDOT_Portable_1.stream/playlist.m3u8
+Seattle SDOT,CMR-T08,Occidental Ave S & S Charles St,47.5955063179865,-122.333251777063,https://61e0c5d388c2e.streamlock.net:443/live/SDOT_Portable_8.stream/playlist.m3u8
+Seattle SDOT,CMR-0180,4th Ave & Madison St,47.606087858217,-122.332909103454,https://61e0c5d388c2e.streamlock.net:443/live/4_Madison.stream/playlist.m3u8
+Seattle SDOT,CMR-0033,3rd Ave & Columbia St,47.604197121512,-122.332714378922,https://61e0c5d388c2e.streamlock.net:443/live/3_Columbia_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0265,2nd Ave & James St,47.602305601934,-122.332519439459,https://61e0c5d388c2e.streamlock.net:443/live/2_James_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0291,5th Ave & Spring St,47.6072663106152,-122.332451280888,https://61e0c5d388c2e.streamlock.net:443/live/5_Spring_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0370,8th Ave & Pike St,47.6120797745892,-122.3322650982,https://61e0c5d388c2e.streamlock.net:443/live/8_Pike_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0172,9th Ave & Pine St,47.6135279315064,-122.332041866438,https://61e0c5d388c2e.streamlock.net:443/live/9_Pine_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0426,2nd Ave & Yesler Way,47.601718423812,-122.331992973062,https://61e0c5d388c2e.streamlock.net:443/live/2_Yesler.stream/playlist.m3u8
+Seattle SDOT,CMR-0188,6th Ave & Seneca St,47.6084855855552,-122.331987231112,https://61e0c5d388c2e.streamlock.net:443/live/6_Seneca_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0382,Terry Ave & Olive Way,47.6150049340734,-122.331808678572,https://61e0c5d388c2e.streamlock.net:443/live/Terry_Olive_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0181,5th Ave & Madison St EW,47.6065527464837,-122.331798122603,https://61e0c5d388c2e.streamlock.net:443/live/5_Madison_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0050,5th Ave & Madison St NS,47.6065527464837,-122.331798122603,https://61e0c5d388c2e.streamlock.net:443/live/5_Madison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0425,2nd Ave S & S Jackson St,47.5992252290871,-122.331578112488,https://61e0c5d388c2e.streamlock.net:443/live/2_S_Jackson.stream/playlist.m3u8
+Seattle SDOT,CMR-0335,Lander St & S Overpass,47.5798122664167,-122.331472861581,https://61e0c5d388c2e.streamlock.net:443/live/S_Lander_OP.stream/playlist.m3u8
+Seattle SDOT,CMR-0087,Boren Ave & Howell St,47.6161869023676,-122.331404364452,https://61e0c5d388c2e.streamlock.net:443/live/Boren_Howell_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0373,6th Ave & Spring St,47.6077330883652,-122.331339170817,https://61e0c5d388c2e.streamlock.net:443/live/6_Spring_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0103,E Marginal Way S & S Michigan St,47.5448814252887,-122.331306047744,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_Michigan_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0192,4th Ave & Cherry St EW,47.603825431736,-122.33124065872,https://61e0c5d388c2e.streamlock.net:443/live/4_Cherry_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0194,5th Ave & Marion St,47.6058391641282,-122.331146080994,https://61e0c5d388c2e.streamlock.net:443/live/5_Marion_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0097,Denny Way & Yale St / Stewart St,47.6182737638499,-122.330999409799,https://61e0c5d388c2e.streamlock.net:443/live/Stewart_Denny_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0156,4th Ave & Cherry St NS,47.6039484412318,-122.330952062311,https://61e0c5d388c2e.streamlock.net:443/live/4_Cherry_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0316,Howell St & Minor Ave,47.6168404663881,-122.330558853363,https://61e0c5d388c2e.streamlock.net:443/live/Minor_Howell_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0308,4th Ave & James St,47.6032864539419,-122.330363923486,https://61e0c5d388c2e.streamlock.net:443/live/4_James_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0320,2nd Ave Ext S & S Main St,47.5999913152798,-122.330342446612,https://61e0c5d388c2e.streamlock.net:443/live/2_Ext_Main_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0036,3rd Ave & Yesler Way,47.6017161570993,-122.33026479276,https://61e0c5d388c2e.streamlock.net:443/live/3_Yesler_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-T03,Madison St & 7th Ave,47.6075043344138,-122.329591139685,https://61e0c5d388c2e.streamlock.net:443/live/SDOT_Portable_3.stream/playlist.m3u8
+Seattle SDOT,CMR-0044,4th Ave S & Michigan St,47.5453368968119,-122.329588213185,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Michigan_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0049,5th Ave & James St,47.6036975168436,-122.329187042833,https://61e0c5d388c2e.streamlock.net:443/live/5_James.stream/playlist.m3u8
+Seattle SDOT,CMR-0449,Eastlake Ave E & Republican St,47.6231289480769,-122.329159992398,https://61e0c5d388c2e.streamlock.net:443/live/Eastlake_E_Republican.stream/playlist.m3u8
+Seattle SDOT,CMR-0448,Eastlake Ave E & Lakeview Blvd E,47.6242702381271,-122.32915893885,https://61e0c5d388c2e.streamlock.net:443/live/Eastlake_E_Lakeview.stream/playlist.m3u8
+Seattle SDOT,CMR-0104,Eastlake Ave E & E Stewart St,47.6197150514667,-122.32913505821,https://61e0c5d388c2e.streamlock.net:443/live/Eastlake_E_Stewart_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0314,4th Ave S & S Royal Brougham Way,47.592394408521,-122.329121876072,https://61e0c5d388c2e.streamlock.net:443/live/4_S_RoyalB_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0160,4th Ave S & Spokane Viaduct,47.5715761413729,-122.329103756928,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Spokane_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0232,4th Ave S & S Spokane St NS,47.5714208663501,-122.329077496688,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Spokane_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0262,4th Ave S & S Holgate St,47.586170117905,-122.329062263223,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Holgate_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0045,4th Ave S @ I-90 TD,47.5942957960303,-122.329056211749,https://61e0c5d388c2e.streamlock.net:443/live/4_S_I-90.stream/playlist.m3u8
+Seattle SDOT,CMR-0042,4th Ave S & S Atlantic St,47.5903107588987,-122.329050162546,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Atlantic_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0043,4th Ave S & S Jackson St,47.5991968904192,-122.328967514224,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Jackson.stream/playlist.m3u8
+Seattle SDOT,CMR-0311,4th Ave S & S Washington St,47.6008754414699,-122.328962556781,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Washington_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0427,4th Ave S & S Weller St,47.5976010613694,-122.328961251749,https://61e0c5d388c2e.streamlock.net:443/live/4_S_Weller.stream/playlist.m3u8
+Seattle SDOT,CMR-T05,1st Ave NE & NE 130th St,47.7231714862526,-122.328928631446,https://61e0c5d388c2e.streamlock.net:443/live/SDOT_Portable_5.stream/playlist.m3u8
+Seattle SDOT,CMR-0312,Boren Ave & Pike St,47.6134658210624,-122.328913101247,https://61e0c5d388c2e.streamlock.net:443/live/Boren_Pike_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0318,6th Ave & Cherry St,47.6048763681953,-122.328733504322,https://61e0c5d388c2e.streamlock.net:443/live/6_Cherry.stream/playlist.m3u8
+Seattle SDOT,CMR-0018,1st Ave NE & NE Northgate Way,47.7086287210764,-122.32863426516,https://61e0c5d388c2e.streamlock.net:443/live/1_NE_Northgate.stream/playlist.m3u8
+Seattle SDOT,CMR-0409,8th Ave & Madison St,47.6079438617518,-122.328452955502,https://61e0c5d388c2e.streamlock.net:443/live/8_Madison.stream/playlist.m3u8
+Seattle SDOT,CMR-0053,5th Ave S/S Dearborn St/Seattle Blvd S,47.595794048079,-122.327683359293,https://61e0c5d388c2e.streamlock.net:443/live/5_S_Dearborn.stream/playlist.m3u8
+Seattle SDOT,CMR-0428,5th Ave S & S Jackson St,47.5992625601249,-122.327664584652,https://61e0c5d388c2e.streamlock.net:443/live/5_S_Jackson.stream/playlist.m3u8
+Seattle SDOT,CMR-0258,5th Ave S & S Washington St,47.6008733303239,-122.327659715466,https://61e0c5d388c2e.streamlock.net:443/live/5_S_Washington_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0429,5th Ave S & S Royal Brougham Way,47.592399731231,-122.32740263773,https://61e0c5d388c2e.streamlock.net:443/live/5_S_RoyalB.stream/playlist.m3u8
+Seattle SDOT,CMR-0319,7th Ave & James St,47.6046251801379,-122.32697031433,https://61e0c5d388c2e.streamlock.net:443/live/7_James_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0089,Boren Ave & Seneca St,47.6107654358673,-122.326444271777,https://61e0c5d388c2e.streamlock.net:443/live/Boren_Seneca_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0244,6th Ave S & S Michigan St,47.5462500030823,-122.326153219037,https://61e0c5d388c2e.streamlock.net:443/live/6_S_Michigan_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0057,6th Ave S & S Spokane St,47.5713810393612,-122.325959659239,https://61e0c5d388c2e.streamlock.net:443/live/6_S_Spokane_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0116,Latona Ave NE & NE 50th St,47.6649531437704,-122.325619609701,https://61e0c5d388c2e.streamlock.net:443/live/Latona_NE_50.stream/playlist.m3u8
+Seattle SDOT,CMR-0378,Boren Ave & Madison St NS,47.60933797305,-122.32513907637,https://61e0c5d388c2e.streamlock.net:443/live/Boren_Madison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0088,Boren Ave & Madison St EW,47.60933797305,-122.32513907637,https://61e0c5d388c2e.streamlock.net:443/live/Boren_Madison_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0306,S Jackson St & Maynard Ave S,47.5991907580923,-122.325055208023,https://61e0c5d388c2e.streamlock.net:443/live/Maynard_S_Jackson_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0060,9th Ave & James St,47.6055546986336,-122.324749251699,https://61e0c5d388c2e.streamlock.net:443/live/9_James_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0134,5th Ave NE & NE Northgate Way EW,47.7086021690831,-122.324517229029,https://61e0c5d388c2e.streamlock.net:443/live/5_NE_Northgate_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-T07,5th Ave NE & NE 130th St,47.7231364361792,-122.323577183148,https://61e0c5d388c2e.streamlock.net:443/live/SDOT_Portable_7.stream/playlist.m3u8
+Seattle SDOT,CMR-0226,5th Ave NE & Northgate Way 2,47.708594134357,-122.323275452683,https://61e0c5d388c2e.streamlock.net:443/live/5_NE_Northgate2.stream/playlist.m3u8
+Seattle SDOT,CMR-0052,5th Ave NE & NE Northgate Way NS,47.7077063605972,-122.323249663425,https://61e0c5d388c2e.streamlock.net:443/live/5_NE_Northgate_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0061,Airport Way S & S Industrial Way,47.564885610065,-122.322774162253,https://61e0c5d388c2e.streamlock.net:443/live/Airport_S_Industrial_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0105,Harvard Ave E & Eastlake Ave E,47.6505191737242,-122.322094464445,https://61e0c5d388c2e.streamlock.net:443/live/Eastlake_E_Harvard_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0400,7th Ave NE & NE 50th St,47.6649588163689,-122.321726897776,https://61e0c5d388c2e.streamlock.net:443/live/7_NE_50.stream/playlist.m3u8
+Seattle SDOT,CMR-0095,Corson Ave S & S Bailey St / S Michigan St,47.5475029552911,-122.321438928243,https://61e0c5d388c2e.streamlock.net:443/live/Corson_S_Bailey_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0062,Airport Way S & S Lander St,47.5798078132385,-122.321397755729,https://61e0c5d388c2e.streamlock.net:443/live/Airport_S_Lander_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0471,Airport Way S & S Holgate St - Fixed,47.5861054380567,-122.32136658351,https://61e0c5d388c2e.streamlock.net:443/live/Airport_S_Holgate.stream/playlist.m3u8
+Seattle SDOT,CMR-0386,Eastlake Ave E & Fuhrman Ave E,47.6515916896329,-122.321280832109,https://61e0c5d388c2e.streamlock.net:443/live/Eastlake_Fuhrman.stream/playlist.m3u8
+Seattle SDOT,CMR-0349,Airport Way S & S Lucile St,47.5533968880399,-122.32107501634,https://61e0c5d388c2e.streamlock.net:443/live/Airport_S_Lucile.stream/playlist.m3u8
+Seattle SDOT,CMR-0092,Broadway & E Roy St,47.6250492040136,-122.320892987778,https://61e0c5d388c2e.streamlock.net:443/live/Broadway_E_Roy_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0313,Broadway & E John St,47.619907747612,-122.320872891674,https://61e0c5d388c2e.streamlock.net:443/live/Broadway_E_John_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0416,Broadway & Madison St EW,47.6111536219956,-122.320806066186,https://61e0c5d388c2e.streamlock.net:443/live/Broadway_E_Madison_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0417,Broadway & Madison St NS,47.6111536219956,-122.320806066186,https://61e0c5d388c2e.streamlock.net:443/live/Broadway_E_Madison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0091,Broadway & E Pike St NS,47.613779257072,-122.320775573091,https://61e0c5d388c2e.streamlock.net:443/live/Broadway_E_Pike_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0307,Broadway & James St,47.6072184199276,-122.320752363658,https://61e0c5d388c2e.streamlock.net:443/live/Broadway_E_James_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0393,7th Ave NE & NE 45th St,47.6613065511545,-122.320742908253,https://61e0c5d388c2e.streamlock.net:443/live/7_NE_45_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0090,Broadway & E Pike St EW,47.6140771083909,-122.320578142307,https://61e0c5d388c2e.streamlock.net:443/live/Broadway_E_Pike_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0249,Carleton Ave S & S Bailey St,47.54733975281,-122.320250231438,https://61e0c5d388c2e.streamlock.net:443/live/Carleton_S_Bailey_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0369,Boren Ave & Yesler Way,47.6017022051659,-122.317823159831,https://61e0c5d388c2e.streamlock.net:443/live/Boren_Yesler_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0388,Airport Way S & S Doris St,47.550131100454,-122.31777157024,https://61e0c5d388c2e.streamlock.net:443/live/Airport_S_Doris.stream/playlist.m3u8
+Seattle SDOT,CMR-0342,Roosevelt Way NE & NE 45th St NWC,47.6613868457585,-122.317690834128,https://61e0c5d388c2e.streamlock.net:443/live/Roosevelt_NE_45_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0341,Roosevelt Way NE & NE 45th St SEC,47.6612228425959,-122.317563542284,https://61e0c5d388c2e.streamlock.net:443/live/Roosevelt_NE_45_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0139,Roosevelt Ave NE & NE 75th St,47.6831111830869,-122.317489507278,https://61e0c5d388c2e.streamlock.net:443/live/Roosevelt_NE_75.stream/playlist.m3u8
+Seattle SDOT,CMR-0193,12th Ave S & S Jackson St,47.5991890635057,-122.317222846502,https://61e0c5d388c2e.streamlock.net:443/live/12_S_Jackson.stream/playlist.m3u8
+Seattle SDOT,CMR-0002,12th Ave S & Boren Ave S,47.6008528594506,-122.316965103789,https://61e0c5d388c2e.streamlock.net:443/live/12_S_Boren.stream/playlist.m3u8
+Seattle SDOT,CMR-0418,12th Ave & E Madison St NS,47.6129857947534,-122.316737668371,https://61e0c5d388c2e.streamlock.net:443/live/12_E_Madison_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0410,12th Ave & E Madison St EW,47.6129857947534,-122.316737668371,https://61e0c5d388c2e.streamlock.net:443/live/12_E_Madison_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0225,12th Ave NE & NE 50th St,47.6649173423808,-122.315238736955,https://61e0c5d388c2e.streamlock.net:443/live/12_NE_50.stream/playlist.m3u8
+Seattle SDOT,CMR-0003,14th Ave S & S Cloverdale St,47.5264329899026,-122.31501862852,https://61e0c5d388c2e.streamlock.net:443/live/14_S_Cloverdale.stream/playlist.m3u8
+Seattle SDOT,CMR-0407,Columbian Way & S Spokane St,47.5716290131105,-122.314527601836,https://61e0c5d388c2e.streamlock.net:443/live/Columbian_Spokane.stream/playlist.m3u8
+Seattle SDOT,CMR-0345,Brooklyn Ave NE & NE 45th St,47.6612930603268,-122.314242289979,https://61e0c5d388c2e.streamlock.net:443/live/Brooklyn_NE_45_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0004,14th Ave S & S Jackson St,47.5992367401292,-122.314174340809,https://61e0c5d388c2e.streamlock.net:443/live/14_S_Jackson.stream/playlist.m3u8
+Seattle SDOT,CMR-0420,Lake City Way NE & NE 80th St,47.6867017586708,-122.313301855141,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_80.stream/playlist.m3u8
+Seattle SDOT,CMR-0099,E Marginal Way S & 16th Ave S,47.5342672543368,-122.31319753214,https://61e0c5d388c2e.streamlock.net:443/live/EMarg_S_16_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0005,14th Ave NE & NE 75th St,47.6830594119807,-122.313171390387,https://61e0c5d388c2e.streamlock.net:443/live/14_NE_75.stream/playlist.m3u8
+Seattle SDOT,CMR-0343,University Way NE & NE 43rd St SEC,47.6598080111402,-122.313153463861,https://61e0c5d388c2e.streamlock.net:443/live/University_NE_43_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0214,15th Ave NE & NE Pacific St,47.6529759648743,-122.312464144313,https://61e0c5d388c2e.streamlock.net:443/live/15_NE_Pacific.stream/playlist.m3u8
+Seattle SDOT,CMR-0227,15th Ave NE & NE Northgate Way,47.7085284071896,-122.312430359882,https://61e0c5d388c2e.streamlock.net:443/live/15_NE_Northgate_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0215,15th Ave NE & NE Campus Pkwy,47.6562056506076,-122.312126423703,https://61e0c5d388c2e.streamlock.net:443/live/15_NE_Campus.stream/playlist.m3u8
+Seattle SDOT,CMR-0118,15th Ave NE & NE 80th St,47.6866249590887,-122.312069743646,https://61e0c5d388c2e.streamlock.net:443/live/15_NE_80.stream/playlist.m3u8
+Seattle SDOT,CMR-0216,15th Ave NE & NE 45th St,47.6612619540965,-122.311993309104,https://61e0c5d388c2e.streamlock.net:443/live/15_NE_45.stream/playlist.m3u8
+Seattle SDOT,CMR-0136,Rainier Ave S & S Dearborn St,47.595873882117,-122.311529602467,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Dearborn_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0411,16th Ave E & E Madison St,47.6150445597966,-122.311459488251,https://61e0c5d388c2e.streamlock.net:443/live/16_E_Madison.stream/playlist.m3u8
+Seattle SDOT,CMR-0437,Lake City Way NE & NE 82nd St,47.6885040553482,-122.310756832723,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_82.stream/playlist.m3u8
+Seattle SDOT,CMR-0348,17th Ave NE & NE Pacific St PED,47.6520770383477,-122.310657107482,https://61e0c5d388c2e.streamlock.net:443/live/17_NE_Pacific.stream/playlist.m3u8
+Seattle SDOT,CMR-0015,18th Ave NE & NE 65th St,47.6757805303696,-122.308714404261,https://61e0c5d388c2e.streamlock.net:443/live/18_NE_65_SEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0412,19th Ave & E Madison St,47.6167499903152,-122.30742190704,https://61e0c5d388c2e.streamlock.net:443/live/19_E_Madison.stream/playlist.m3u8
+Seattle SDOT,CMR-0344,20th Ave NE & NE 45th St,47.6612634656807,-122.306519063061,https://61e0c5d388c2e.streamlock.net:443/live/20_NE_45_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0279,Rainier Ave S & S Massachusetts St,47.5884106020803,-122.305827396076,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Massachusetts_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0421,Lake City Way NE & NE 95th St,47.6975767855011,-122.305480006694,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_95.stream/playlist.m3u8
+Seattle SDOT,CMR-0408,Montlake Blvd E & SR 520 WB Ramp,47.6447241274448,-122.304615615983,https://61e0c5d388c2e.streamlock.net:443/live/Montlake_SR520_WB-Ramp.stream/playlist.m3u8
+Seattle SDOT,CMR-0403,Montlake Blvd E & E Shelby St,47.6464332627208,-122.304613706292,https://61e0c5d388c2e.streamlock.net:443/live/Montlake_E_Shelby_SWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0132,Montlake Blvd NE & NE Pacific St SWC,47.6490287279731,-122.304601684567,https://61e0c5d388c2e.streamlock.net:443/live/Montlake_NE_Pacific_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0346,Montlake Blvd E & E Hamlin St,47.6456396279682,-122.304582797683,https://61e0c5d388c2e.streamlock.net:443/live/Montlake_E_Hamlin_NEC.stream/playlist.m3u8
+Seattle SDOT,CMR-0131,Montlake Blvd NE & NE Pacific St NWC,47.6492906104523,-122.304577609173,https://61e0c5d388c2e.streamlock.net:443/live/Montlake_NE_Pacific_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0129,Montlake Blvd NE & NE Lake Washington Blvd,47.6440137875325,-122.304148251618,https://61e0c5d388c2e.streamlock.net:443/live/Montlake_E_LakeWash_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0394,23rd Ave E & E Madison St EW,47.6184201499922,-122.303650196027,https://61e0c5d388c2e.streamlock.net:443/live/23_E_Madison_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0213,Rainier Ave S & S Hill St,47.5845418647111,-122.302909504046,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Hill_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0024,23rd Ave E & E Cherry St NS,47.6082657222401,-122.302768189568,https://61e0c5d388c2e.streamlock.net:443/live/23_E_Cherry_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0263,23rd Ave & E Union St NS,47.6129414136427,-122.302710373442,https://61e0c5d388c2e.streamlock.net:443/live/23_Union.stream/playlist.m3u8
+Seattle SDOT,CMR-0301,23rd Ave S & S Massachusetts St NS,47.5883746532875,-122.3025936465,https://61e0c5d388c2e.streamlock.net:443/live/23_S_Massachusetts_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0395,23rd Ave E & E Madison St NS,47.6191707774785,-122.30254741158,https://61e0c5d388c2e.streamlock.net:443/live/23_E_Madison_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0023,23rd Ave E & E Cherry St EW,47.60800838394,-122.302510541101,https://61e0c5d388c2e.streamlock.net:443/live/23_E_Cherry_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0300,23rd Ave S & S Judkins St,47.5918931226422,-122.302500166511,https://61e0c5d388c2e.streamlock.net:443/live/23_S_Judkins_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0242,23rd Ave & E Alder St,47.604326961302,-122.302427170314,https://61e0c5d388c2e.streamlock.net:443/live/23_Alder_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0028,23rd Ave S & S Jackson St NS,47.5995592091369,-122.302234233208,https://61e0c5d388c2e.streamlock.net:443/live/23_S_Jackson_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0299,23rd Ave S & S Dearborn St,47.5955706966396,-122.302222006208,https://61e0c5d388c2e.streamlock.net:443/live/23_S_Dearborn_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0360,23rd Ave S & S I-90 Lid,47.590656911421,-122.302147530427,https://61e0c5d388c2e.streamlock.net:443/live/23_S_I-90_NWC.stream/playlist.m3u8
+Seattle SDOT,CMR-0027,23rd Ave S & S Jackson St,47.5992839362328,-122.30182258981,https://61e0c5d388c2e.streamlock.net:443/live/23_S_Jackson_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-T04,24th Ave E & Boyer Ave E,47.6352238558654,-122.301490952821,https://61e0c5d388c2e.streamlock.net:443/live/SDOT_Portable_4.stream/playlist.m3u8
+Seattle SDOT,CMR-0130,Montlake Blvd NE & 25th Ave NE,47.6590590452522,-122.301149172458,https://61e0c5d388c2e.streamlock.net:443/live/Montlake_NE_25_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0029,25th Ave NE & NE 66th St,47.6757742208191,-122.300651546798,https://61e0c5d388c2e.streamlock.net:443/live/25_NE_66_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0424,Lake City Way NE & NE Northgate Way,47.7104401934922,-122.300465915237,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_Northgate.stream/playlist.m3u8
+Seattle SDOT,CMR-0064,Airport Way S & King County Airport,47.534480567524,-122.298849939383,https://61e0c5d388c2e.streamlock.net:443/live/Airport_S_Othello_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0280,Rainier Ave S & S McClellan St,47.5783500445387,-122.298150713097,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_McClellan_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0406,MLK Jr Way S & S Massachusetts St,47.588313059759,-122.298031427925,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Massachusetts.stream/playlist.m3u8
+Seattle SDOT,CMR-0124,Rainier Ave S at MLK Way S,47.5775258479254,-122.297522144819,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_MLK_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0270,MLK Jr Way S & S Jackson St,47.5992328403028,-122.297414682213,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Jackson_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0269,MLK Jr Way & E Yesler Way,47.6016561533033,-122.296767841218,https://61e0c5d388c2e.streamlock.net:443/live/MLK_E_Yesler_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0271,MLK Jr Way S & S Dakota St,47.5662923414744,-122.296688931258,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Dakota_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0436,Rainier Ave S  & MLK Jr Way S  - 3,47.5763935154815,-122.296644457398,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_MLK_3.stream/playlist.m3u8
+Seattle SDOT,CMR-0387,MLK Jr Way E & E Madison St,47.6233125726605,-122.296426108524,https://61e0c5d388c2e.streamlock.net:443/live/MLK_E_Madison.stream/playlist.m3u8
+Seattle SDOT,CMR-0268,MLK Jr Way & E Cherry St,47.6079966244096,-122.296254306729,https://61e0c5d388c2e.streamlock.net:443/live/MLK_E_Cherry_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0123,MLK Way S at Rainier Ave S,47.577536625821,-122.296190659935,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_MLK_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0405,MLK Jr Way S & S McClellan St,47.5783469807358,-122.296184789259,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_McClellan.stream/playlist.m3u8
+Seattle SDOT,CMR-0119,Lake City Way & NE 125th St 2,47.7191325524873,-122.295319709727,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_125_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0281,Rainier Ave S & S Walden St,47.5729186050248,-122.294005642248,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Walden_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0120,Lake City Way NE & NE 125th St 1,47.7192715260021,-122.293968084623,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_125_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0126,MLK Way S & S Alaska St NS,47.5608084474838,-122.293240252334,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Alaska_2.stream/playlist.m3u8
+Seattle SDOT,CMR-0031,32nd Ave NE & NE 65th St,47.6758633974811,-122.29298523241,https://61e0c5d388c2e.streamlock.net:443/live/32_NE_65_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0133,NE 45th St & Union Bay,47.6612433063045,-122.29286352236,https://61e0c5d388c2e.streamlock.net:443/live/UnionBay_NE_45_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0125,MLK Way S & S Alaska St EW,47.5607938199765,-122.292579516207,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Alaska_1.stream/playlist.m3u8
+Seattle SDOT,CMR-0423,Lake City Way NE & NE 145th St,47.7337243997107,-122.292429931413,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_145.stream/playlist.m3u8
+Seattle SDOT,CMR-0422,Lake City Way NE & NE 135th St,47.7264771386342,-122.292287636939,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_135.stream/playlist.m3u8
+Seattle SDOT,CMR-0121,Lake City Way & NE 137th St,47.7282882740876,-122.292250178049,https://61e0c5d388c2e.streamlock.net:443/live/LCW_NE_137.stream/playlist.m3u8
+Seattle SDOT,CMR-0282,Rainier Ave S & S Charlestown St,47.5697706142502,-122.290698864857,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Charlestown_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0283,Rainier Ave S & S Genesee St,47.5640950386063,-122.288185946316,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Genesee_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0063,Airport Way S & S Norfolk St,47.5136075966867,-122.288112064107,https://61e0c5d388c2e.streamlock.net:443/live/Airport_S_Norfolk_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0272,MLK Jr Way S & S Orcas St,47.5512302715191,-122.288095734492,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Orcas_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0284,Rainier Ave S & S Alaska St,47.560747677192,-122.287026759308,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Alaska_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0273,MLK Jr Way S & S Graham St,47.5460584126582,-122.285452019525,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Graham_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0138,Rainier Ave S & S Hudson St,47.5570411201773,-122.284629529032,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Hudson_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0128,MLK Way S & S Othello St NS,47.5371848895509,-122.281168319882,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Othello_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0127,MLK Way & S Othello St EW,47.5370490060105,-122.280735285514,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Othello_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0274,MLK Jr Way S & S Cloverdale St,47.5261172507256,-122.279013422719,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Cloverdale_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0275,MLK Jr Way S & S Henderson St,47.5232707076439,-122.278982484521,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Henderson.stream/playlist.m3u8
+Seattle SDOT,CMR-0276,MLK Jr Way S & S Norfolk St,47.5134293101433,-122.278671356082,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Norfolk_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0285,Rainier Ave S & S Orcas St,47.5511760252476,-122.277664109778,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Orcas_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0286,Rainier Ave S & S Graham St,47.546026624252,-122.275988663552,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Graham_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0287,Rainier Ave S & S Othello St,47.5369578783704,-122.270274016104,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Othello_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0288,Rainier Ave S & S Rose St,47.529130115378,-122.269987052353,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Rose_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0137,Rainier Ave S & S Henderson St,47.5233072686686,-122.269986039045,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_Henderson_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0289,Rainier Ave S & 51st Ave S,47.5201471616782,-122.269718990555,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_51_EW.stream/playlist.m3u8
+Seattle SDOT,CMR-0277,MLK Jr Way S & S Juniper St,47.4960975154944,-122.269075350074,https://61e0c5d388c2e.streamlock.net:443/live/MLK_S_Juniper_NS.stream/playlist.m3u8
+Seattle SDOT,CMR-0290,Rainier Ave S & 57th Ave S,47.5202643966723,-122.26158231719,https://61e0c5d388c2e.streamlock.net:443/live/Rainier_S_57_NS.stream/playlist.m3u8

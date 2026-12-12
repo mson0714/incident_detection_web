@@ -1,4 +1,6 @@
-"""Operator-only image adapter for the DATN helmet_detection pipeline."""
+"""Operator-only image adapter for the AirScope helmet detection pipeline."""
+from __future__ import annotations
+
 import base64
 import hashlib
 import hmac
@@ -11,16 +13,36 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from PIL import Image
 
-from helmet_detection import ROOT
-from helmet_detection.calibration import load_profiles
-from helmet_detection.inference import load_model, predict_image, predict_image_tiled
-from helmet_detection.utils import sha256
+from . import PACKAGE_ROOT, WEB_ROOT
+from .calibration import load_profiles
+from .inference import load_model, predict_image, predict_image_tiled
+from .runtime import sha256
 
-_CANDIDATE_WEIGHTS = ROOT / "runs/helmet/small_heads_crop_v1/fit/weights/best.pt"
-DEFAULT_WEIGHTS = _CANDIDATE_WEIGHTS if _CANDIDATE_WEIGHTS.is_file() else ROOT / "runs/helmet/elevated_80_cpu_20261118/weights/best.pt"
-if not DEFAULT_WEIGHTS.is_file():
-    DEFAULT_WEIGHTS = ROOT / "runs/helmet/baseline_cpu/weights/best.pt"
-WEIGHTS = Path(os.getenv("HELMET_WEIGHTS_PATH", DEFAULT_WEIGHTS))
+SIBLING_ROOT = WEB_ROOT.parent / "helmet_ai"
+
+
+def _resolve_default_weights() -> Path:
+    candidates = (
+        WEB_ROOT / "ml" / "models" / "helmet" / "best.pt",
+        SIBLING_ROOT / "runs" / "helmet" / "small_heads_crop_v1" / "fit" / "weights" / "best.pt",
+        SIBLING_ROOT / "runs" / "helmet" / "elevated_80_cpu_20261118" / "weights" / "best.pt",
+        SIBLING_ROOT / "runs" / "helmet" / "baseline_cpu" / "weights" / "best.pt",
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return candidates[0]
+
+
+def _resolve_profiles_path() -> Path:
+    bundled = PACKAGE_ROOT / "configs" / "inference_profiles.json"
+    if bundled.is_file():
+        return bundled
+    return SIBLING_ROOT / "configs" / "inference_profiles.json"
+
+
+DEFAULT_WEIGHTS = _resolve_default_weights()
+WEIGHTS = Path(os.getenv("HELMET_WEIGHTS_PATH") or DEFAULT_WEIGHTS)
 TOKEN = os.getenv("HELMET_API_TOKEN", "")
 MAX_BYTES = max(1, int(os.getenv("HELMET_MAX_UPLOAD_MB", "12"))) * 1024 * 1024
 MAX_IMAGE_PIXELS = 20_000_000
@@ -36,35 +58,49 @@ def authorize(authorization: str = Header(default="")):
 @lru_cache(maxsize=1)
 def runtime():
     digest = sha256(WEIGHTS)
-    model = load_model(WEIGHTS)  # upstream checks exact head classes
-    settings = {"imgsz": 640, "iou": .7, "conf": .20}
+    model = load_model(WEIGHTS)  # checks exact two-class head
+    settings = {"imgsz": 640, "iou": 0.7, "conf": 0.20}
     profile = "candidate_conf_0.20"
     if digest == "512e221f252144b25deb94ae5f3c33321e0a0fb2d8a6ca9813f66c01d8bb14f9":
-        settings = {"imgsz": 640, "iou": .7, "class_conf": {0: .20, 1: .24}}
+        settings = {"imgsz": 640, "iou": 0.7, "class_conf": {0: 0.20, 1: 0.24}}
         profile = "edge_full_640_no_helmet_0.24"
         if os.getenv("HELMET_PROFILE") == "precision_review":
-            settings["class_conf"][1] = .60
+            settings["class_conf"][1] = 0.60
             profile = "precision_review"
     if (digest == "4bd2207c170398f239e2bc98df23cc2c52492c086b497330930c58d955767dba"
             and os.getenv("HELMET_PROFILE") == "small_heads"):
         # .244 is the reported all-class F1 peak at 640, not calibrated at 960.
-        settings = {"imgsz": 960, "iou": .7, "conf": .244, "augment": True}
+        settings = {"imgsz": 960, "iou": 0.7, "conf": 0.244, "augment": True}
         profile = "elevated_960_tta_conf_0.244"
     if digest == "0f17d527283b39a6b96a38f1ec6a6ada7b4beef528a605fb791eb7b8c7cbacfa":
         profile = os.getenv("HELMET_PROFILE", "balanced")
-        row = load_profiles(ROOT / "configs/inference_profiles.json", digest)[profile]
-        settings = dict(imgsz=row["imgsz"], iou=row["iou"], augment=row["augment"],
-                        class_conf={int(k): v for k, v in row["class_conf"].items()})
+        row = load_profiles(_resolve_profiles_path(), digest)[profile]
+        settings = dict(
+            imgsz=row["imgsz"],
+            iou=row["iou"],
+            augment=row["augment"],
+            class_conf={int(k): v for k, v in row["class_conf"].items()},
+        )
     if digest == "242d9041cc8b220638b0183f50e999c2534e814c072b1962f46cab162bd3fbcd":
         profile = os.getenv("HELMET_PROFILE", "small_heads_tiles_v2_640")
         if profile == "small_heads_tiles_v2_640":
-            settings = {"imgsz": 640, "iou": .7, "class_conf": {0: .20, 1: .34},
-                        "tile_class_conf": {0: .42, 1: .34}, "tiled": True}
+            settings = {
+                "imgsz": 640,
+                "iou": 0.7,
+                "class_conf": {0: 0.20, 1: 0.34},
+                "tile_class_conf": {0: 0.42, 1: 0.34},
+                "tiled": True,
+            }
         elif profile == "small_heads_tiles_640_0.34":
-            settings = {"imgsz": 640, "iou": .7, "class_conf": {0: .20, 1: .34},
-                        "tile_class_conf": {0: 1.0, 1: .34}, "tiled": True}
+            settings = {
+                "imgsz": 640,
+                "iou": 0.7,
+                "class_conf": {0: 0.20, 1: 0.34},
+                "tile_class_conf": {0: 1.0, 1: 0.34},
+                "tiled": True,
+            }
         elif profile == "small_heads_full_640_0.22":
-            settings = {"imgsz": 640, "iou": .7, "class_conf": {0: .20, 1: .22}, "tiled": False}
+            settings = {"imgsz": 640, "iou": 0.7, "class_conf": {0: 0.20, 1: 0.22}, "tiled": False}
         else:
             raise ValueError(f"Unknown Helmet profile: {profile}")
     return model, digest, profile, settings

@@ -1,0 +1,12 @@
+# NCAM077 | Recorded demo only: Approximate entry before the T-junction; small signal head and distant vehicles.
+camera_id: deldot_ncam077
+name: "Delaware · Centerville Rd / Boxwood Rd"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.70625,0.26667],[0.78,0.26889]]
+    before_point: [0.7475,0.33111]
+    approach_polygon: [[0.6825,0.37556],[0.79625,0.37556],[0.78,0.24889],[0.68875,0.24667]]
+    light_roi: [0.69375,0.16444,0.72,0.21556]
+light:
+  hsv_fallback: false

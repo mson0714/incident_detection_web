@@ -1,0 +1,29 @@
+# Cùng hình học vạch dừng với vntraffic_hanoi_sim.yaml, nhưng đèn được ĐỌC THẬT bằng model đèn từ ROI cụm 4 đèn đỏ nhỏ (~12 px)
+# ở rìa phải khung (khoảng pixel 1700,300 -> 1920,400 trên khung 1920x1080; pipeline cắt phần lẻ khi đổi toạ độ chuẩn hoá nên thực tế dùng 1699,300 -> 1920,400),
+# cụm này đỏ suốt clip 17 s (trợ lý AI đọc từ khung hình, chưa có người kiểm lại; xem configs/demo/video_light_rois.yaml).
+# CẢNH BÁO: với cụm đèn nhỏ ~12 px, dịch ROI vài pixel đã đổi mạnh kết quả đọc đèn của model (docs/BAO_CAO.md mục 5.2.3), nên khi đổi ROI phải đo lại.
+# GIẢ ĐỊNH CHƯA KIỂM CHỨNG: cụm đèn này điều khiển cả hai hướng eb/wb. Clip không có nhãn "đèn nào của hướng nào", nên cấu hình này
+# chỉ chứng minh chuỗi đầy đủ (model xe + ByteTrack + model đèn + luật) chạy trên cảnh thật; không dùng để kết luận về một nút giao cụ thể.
+camera_id: vn-hanoi-real-light
+name: "Hà Nội - Quang Trung / Lê Trọng Tấn (đèn đọc thật)"
+active: false
+vehicle_imgsz: 960  # xe nhỏ ở xa; baseline event dùng conf 0.30
+vehicle_conf: 0.30  # baseline event-safe; thử 0.20 riêng cho box recall, rồi đánh giá lại FP
+vehicle_iou: 0.60
+vehicle_tracker: bytetrack.yaml
+approaches:
+  - id: eb
+    stop_line: [[0.5208, 0.5556], [0.5208, 0.9990]]
+    before_point: [0.30, 0.80]
+    light_roi: [0.8854, 0.2778, 1.0, 0.3704]
+  - id: wb
+    stop_line: [[0.6771, 0.5556], [0.6771, 0.9990]]
+    before_point: [0.85, 0.80]
+    light_roi: [0.8854, 0.2778, 1.0, 0.3704]
+rules:
+  red_grace_s: 0.0
+  min_track_frames: 6
+  min_before_frames: 3
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck, bicycle]
+ # Historical evaluation config. No longer offered as an active camera; keep for reproducible Hanoi benchmarks.

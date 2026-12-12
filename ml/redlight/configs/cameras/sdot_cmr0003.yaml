@@ -1,0 +1,12 @@
+# CMR-0003 | Recorded demo only: Stop bar beside the near crosswalk. Signal at the right edge; demo view only.
+camera_id: sdot_cmr0003
+name: "Seattle · 14th Ave S / S Cloverdale St"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.2475,0.8],[0.46,0.48667]]
+    before_point: [0.185,0.5]
+    approach_polygon: [[0.04,0.37778],[0.26125,0.16667],[0.61,0.57778],[0.38125,0.98889],[0.1625,0.83333]]
+    light_roi: [0.96625,0.13778,0.9975,0.23111]
+light:
+  hsv_fallback: false

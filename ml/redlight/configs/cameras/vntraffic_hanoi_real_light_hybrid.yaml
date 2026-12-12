@@ -1,0 +1,29 @@
+# Historical evaluation config. No longer offered as an active camera; keep for reproducible Hanoi benchmarks.
+# Giống vntraffic_hanoi_real_light.yaml nhưng bật light.hsv_fallback: cụm 4 đèn đỏ ~12 px ở rìa phải khung quá nhỏ/mờ nên model đèn (huấn luyện
+# trên đèn lớn hơn) không đọc được ở ngưỡng 0,1 (xem docs/BAO_CAO.md mục 5-6); khi model đèn không thấy đèn nào thì dùng luật màu HSV.
+# Đánh đổi đã đo trên crop test: báo đỏ nhầm tăng từ 1,2% lên 3,1%, nên chỉ bật cho camera có đèn nhỏ như thế này.
+# GIẢ ĐỊNH CHƯA KIỂM CHỨNG như file gốc: cụm đèn này điều khiển cả hai hướng eb/wb. Dùng cho kiểm thử dịch vụ (scripts/smoke_service.py).
+camera_id: vn-hanoi-real-light-hybrid
+name: "Hà Nội - Quang Trung / Lê Trọng Tấn (đèn đọc thật, có dự phòng HSV)"
+active: false
+vehicle_imgsz: 960  # xe nhỏ ở xa; baseline event dùng conf 0.30
+vehicle_conf: 0.30  # baseline event-safe; thử 0.20 riêng cho box recall, rồi đánh giá lại FP
+vehicle_iou: 0.60
+vehicle_tracker: bytetrack.yaml
+approaches:
+  - id: eb
+    stop_line: [[0.5208, 0.5556], [0.5208, 0.9990]]
+    before_point: [0.30, 0.80]
+    light_roi: [0.8854, 0.2778, 1.0, 0.3704]
+  - id: wb
+    stop_line: [[0.6771, 0.5556], [0.6771, 0.9990]]
+    before_point: [0.85, 0.80]
+    light_roi: [0.8854, 0.2778, 1.0, 0.3704]
+rules:
+  red_grace_s: 0.0
+  min_track_frames: 6
+  min_before_frames: 3
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck, bicycle]
+light:
+  hsv_fallback: true

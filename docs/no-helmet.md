@@ -29,14 +29,14 @@ cd D:\DoAnTotNghiep\web
 powershell -NoProfile -File scripts/run-helmet-worker.ps1
 ```
 
-Script ưu tiên `helmet_ai/.venv`, sau đó dùng môi trường của Red Light nếu môi trường đó có đủ PyTorch, Ultralytics, FastAPI và Uvicorn. Có thể chỉ định rõ:
+Script chạy độc lập trực tiếp từ `ml/helmet_detection/` trong repo này (không cần thư mục `../helmet_ai`). Script ưu tiên `.venv` trong `web`, sau đó tới `../helmet_ai/.venv` hoặc `../red_light_ai/.venv`. Có thể chỉ định rõ Python hoặc file trọng số:
 
 ```powershell
 powershell -NoProfile -File scripts/run-helmet-worker.ps1 `
-  -Python D:\DoAnTotNghiep\red_light_ai\.venv\Scripts\python.exe -Device cpu
+  -Python .\.venv\Scripts\python.exe -Device cpu -Weights ml\models\helmet\best.pt
 ```
 
-Checkpoint mặc định là `../helmet_ai/runs/helmet/small_heads_crop_v1/fit/weights/best.pt`, SHA-256 `242d9041cc8b220638b0183f50e999c2534e814c072b1962f46cab162bd3fbcd`. Profile mặc định `small_heads_tiles_v2_640` chạy toàn ảnh và bốn crop chồng lấn cho cả `helmet` lẫn `no_helmet`, rồi gộp box trùng bằng NMS. Ngưỡng crop riêng là `helmet=0.42`, `no_helmet=0.34`; `no_helmet` vẫn giữ ngưỡng bảo thủ vì lớp này tạo hồ sơ cảnh báo. Worker từ chối checkpoint không có đúng hai lớp.
+Thứ tự tự tìm checkpoint mặc định: biến môi trường `HELMET_WEIGHTS_PATH` -> `ml/models/helmet/best.pt` -> `../helmet_ai/runs/helmet/small_heads_crop_v1/fit/weights/best.pt` (SHA-256 `242d9041cc8b220638b0183f50e999c2534e814c072b1962f46cab162bd3fbcd`). Profile mặc định `small_heads_tiles_v2_640` chạy toàn ảnh và bốn crop chồng lấn cho cả `helmet` lẫn `no_helmet`, rồi gộp box trùng bằng NMS. Ngưỡng crop riêng là `helmet=0.42`, `no_helmet=0.34`; `no_helmet` vẫn giữ ngưỡng bảo thủ vì lớp này tạo hồ sơ cảnh báo. Worker từ chối checkpoint không có đúng hai lớp.
 
 Trên validation, bổ sung crop cho `helmet` tăng recall tại operating point từ `811/1226 = 66,2%` lên `844/1226 = 68,8%`. Kiểm tra một lần trên test độc lập tăng từ `749/1080 = 69,4%` lên `815/1080 = 75,5%`, trong khi precision gần như giữ nguyên (`59,4%` so với `59,3%`). Đây là số đo bbox vùng đầu trên dataset, không phải tỷ lệ nhận diện người đi xe máy ngoài thực tế.
 

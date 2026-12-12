@@ -1,0 +1,365 @@
+﻿source,id,name,county,lat,lon,kind,hls_url,status
+DelDOT,KCAM001,DE 1 @ MILFORD NECK ROAD (NORTH OFF),Kent,38.990931,-75.448625,cao tốc/khác,https://video.deldot.gov:443/live/KCAM001.stream/playlist.m3u8,Active
+DelDOT,KCAM002,W NORTH ST @ WEST DOVER CONNECTOR,Kent,39.153462,-75.542016,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM002.stream/playlist.m3u8,Active
+DelDOT,KCAM003,US 13 SB @ WEST DOVER CONNECTOR,Kent,39.124642,-75.532336,cao tốc/khác,https://video.deldot.gov:443/live/KCAM003.stream/playlist.m3u8,Active
+DelDOT,KCAM004,US 13 @ RD 88,Kent,39.180998,-75.529771,cao tốc/khác,https://video.deldot.gov:443/live/KCAM004.stream/playlist.m3u8,Active
+DelDOT,KCAM005,NEW BURTON RD S @ WEST DOVER CONNECTOR,Kent,39.129917,-75.54346,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM005.stream/playlist.m3u8,Active
+DelDOT,KCAM020,US 13 @ HARRINGTON FAIR RD - HARRINGTON,Kent,38.908166,-75.569731,cao tốc/khác,https://video.deldot.gov:443/live/KCAM020.stream/playlist.m3u8,Active
+DelDOT,KCAM021,US 13 @ RD 315 (TOWER HILL RD),Kent,38.89491,-75.571382,cao tốc/khác,https://video.deldot.gov:443/live/KCAM021.stream/playlist.m3u8,Active
+DelDOT,KCAM024,LEIPSIC RD @ PLAZA DR,Kent,39.189323,-75.527593,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM024.stream/playlist.m3u8,Active
+DelDOT,KCAM025,DE 1 @ MAIN TOLL PLAZA,Kent,39.18481,-75.515299,cao tốc/khác,https://video.deldot.gov:443/live/KCAM025.stream/playlist.m3u8,Active
+DelDOT,KCAM027,US 13 @ SCARBOROUGH RD,Kent,39.200015,-75.556265,cao tốc/khác,https://video.deldot.gov:443/live/KCAM027.stream/playlist.m3u8,Active
+DelDOT,KCAM028,US 13 @ TOWNSEND BLVD,Kent,39.174683,-75.522474,cao tốc/khác,https://video.deldot.gov:443/live/KCAM028.stream/playlist.m3u8,Active
+DelDOT,KCAM029,US 13 @ WHITE OAK RD,Kent,39.168512,-75.516881,cao tốc/khác,https://video.deldot.gov:443/live/KCAM029.stream/playlist.m3u8,Active
+DelDOT,KCAM030,US 13 @ DIVISION ST,Kent,39.163336,-75.515593,cao tốc/khác,https://video.deldot.gov:443/live/KCAM030.stream/playlist.m3u8,Active
+DelDOT,KCAM031,DE 8 @ SAULSBURY RD,Kent,39.159117,-75.542656,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM031.stream/playlist.m3u8,Active
+DelDOT,KCAM032,US 13 @ BAY RD,Kent,39.158657,-75.51146,cao tốc/khác,https://video.deldot.gov:443/live/KCAM032.stream/playlist.m3u8,Active
+DelDOT,KCAM086,US 13 @ DOVER DOWNS (ENT),Kent,39.1866,-75.5364,cao tốc/khác,https://video.deldot.gov:443/live/KCAM086.stream/playlist.m3u8,Active
+DelDOT,KCAM090,DE 1 @ TOLL RAMP E (S. SMYRNA),Kent,39.281918,-75.59127,cao tốc/khác,https://video.deldot.gov:443/live/KCAM090.stream/playlist.m3u8,Unavailable
+DelDOT,KCAM091,US 13 @ DE 300,Kent,39.306505,-75.607302,cao tốc/khác,https://video.deldot.gov:443/live/KCAM091.stream/playlist.m3u8,Active
+DelDOT,KCAM092,DE 1 @ THOMPSONVILLE RD,Kent,38.957405,-75.427714,cao tốc/khác,https://video.deldot.gov:443/live/KCAM092.stream/playlist.m3u8,Active
+DelDOT,KCAM102,US 13 SB @ DE 14,Kent,38.923876,-75.567883,cao tốc/khác,https://video.deldot.gov:443/live/KCAM102.stream/playlist.m3u8,Active
+DelDOT,KCAM103,US 13 @ DE 14,Kent,38.923848,-75.566335,cao tốc/khác,https://video.deldot.gov:443/live/KCAM103.stream/playlist.m3u8,Active
+DelDOT,KCAM109,DE 1 @ SCARBOROUGH RD,Kent,39.206545,-75.544608,cao tốc/khác,https://video.deldot.gov:443/live/KCAM109.stream/playlist.m3u8,Active
+DelDOT,KCAM110,BAY RD @ PUNCHEON RUN,Kent,39.145994,-75.500362,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM110.stream/playlist.m3u8,Active
+DelDOT,KCAM111,DE 1 @ BOWERS BEACH RD (RD 18),Kent,39.04152,-75.45568,cao tốc/khác,https://video.deldot.gov:443/live/KCAM111.stream/playlist.m3u8,Active
+DelDOT,KCAM124,US 13 @ PUNCHEON RUN RAMP,Kent,39.139356,-75.522207,cao tốc/khác,https://video.deldot.gov:443/live/KCAM124.stream/playlist.m3u8,Active
+DelDOT,KCAM125,US 13 @ DE 10,Kent,39.113145,-75.537258,cao tốc/khác,https://video.deldot.gov:443/live/KCAM125.stream/playlist.m3u8,Active
+DelDOT,KCAM126,BAY RD @ DE 10,Kent,39.1311,-75.4923,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM126.stream/playlist.m3u8,Active
+DelDOT,KCAM127,DE 1 @ DE 9 INTERCHANGE,Kent,39.106816,-75.454974,cao tốc/khác,https://video.deldot.gov:443/live/KCAM127.stream/playlist.m3u8,Active
+DelDOT,KCAM128,DE 1 @ N FREDERICA INTERCHANGE,Kent,39.014672,-75.461172,cao tốc/khác,https://video.deldot.gov:443/live/KCAM128.stream/playlist.m3u8,Active
+DelDOT,KCAM129,DE 8 @ DE 44,Kent,39.153863,-75.649249,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM129.stream/playlist.m3u8,Active
+DelDOT,KCAM147,DE 300 @ CARTER RD,Kent,39.293933,-75.622372,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM147.stream/playlist.m3u8,Active
+DelDOT,KCAM159,DE 1 @ TRAP SHOOTERS RD,Kent,39.084873,-75.457562,cao tốc/khác,https://video.deldot.gov:443/live/KCAM159.stream/playlist.m3u8,Active
+DelDOT,KCAM161,CLAPHAM RD @ BUFFALO RD,Kent,39.051762,-75.459917,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM161.stream/playlist.m3u8,Active
+DelDOT,KCAM162,US 13 @ JEFFERIC BLVD,Kent,39.177945,-75.526017,cao tốc/khác,https://video.deldot.gov:443/live/KCAM162.stream/playlist.m3u8,Active
+DelDOT,KCAM163,BAY RD @ BOWERS BEACH RD,Kent,39.041558,-75.457299,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM163.stream/playlist.m3u8,Active
+DelDOT,KCAM168,EAST CAMDEN BYPASS @ DE 10,Kent,39.112646,-75.534827,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM168.stream/playlist.m3u8,Active
+DelDOT,KCAM169,US 13 @ JACKSON DITCH RD,Kent,38.933804,-75.566067,cao tốc/khác,https://video.deldot.gov:443/live/KCAM169.stream/playlist.m3u8,Active
+DelDOT,KCAM170,US 13 @ DSP HQ (K335),Kent,39.192841,-75.545698,cao tốc/khác,https://video.deldot.gov:443/live/KCAM170.stream/playlist.m3u8,Active
+DelDOT,KCAM171,US 113 @ DE 14,Kent,38.915799,-75.443168,cao tốc/khác,https://video.deldot.gov:443/live/KCAM171.stream/playlist.m3u8,Active
+DelDOT,KCAM172,KENTON RD @ GREENTREE DR,Kent,39.160827,-75.55737,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM172.stream/playlist.m3u8,Active
+DelDOT,KCAM173,SAULSBURY RD @ WALKER RD,Kent,39.169308,-75.546557,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM173.stream/playlist.m3u8,Active
+DelDOT,KCAM174,US 13 @ RD 30,Kent,39.071463,-75.553631,cao tốc/khác,https://video.deldot.gov:443/live/KCAM174.stream/playlist.m3u8,Active
+DelDOT,KCAM175,US 13 @ JEROME DR,Kent,39.217514,-75.573387,cao tốc/khác,https://video.deldot.gov:443/live/KCAM175.stream/playlist.m3u8,Active
+DelDOT,KCAM176,US 13 @ CARTER RD,Kent,39.278566,-75.59241,cao tốc/khác,https://video.deldot.gov:443/live/KCAM176.stream/playlist.m3u8,Active
+DelDOT,KCAM177,US 13 @ DE 12,Kent,39.006534,-75.56889,cao tốc/khác,https://video.deldot.gov:443/live/KCAM177.stream/playlist.m3u8,Active
+DelDOT,KCAM178,US 13 @ BIG WOODS RD,Kent,39.264149,-75.586329,cao tốc/khác,https://video.deldot.gov:443/live/KCAM178.stream/playlist.m3u8,Active
+DelDOT,KCAM179,US 13 @ BELMONT AVE,Kent,39.291462,-75.596444,cao tốc/khác,https://video.deldot.gov:443/live/KCAM179.stream/playlist.m3u8,Active
+DelDOT,KCAM180,US 13 @ DOVER MALL,Kent,39.191366,-75.543163,cao tốc/khác,https://video.deldot.gov:443/live/KCAM180.stream/playlist.m3u8,Active
+DelDOT,KCAM181,BAY RD @ BLUE HEN MALL S. ENT,Kent,39.15012,-75.503508,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM181.stream/playlist.m3u8,Active
+DelDOT,KCAM183,DE 8 @ KENTON RD,Kent,39.159143,-75.557408,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM183.stream/playlist.m3u8,Active
+DelDOT,KCAM184,KENTON RD @ WALKER RD,Kent,39.166179,-75.560744,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM184.stream/playlist.m3u8,Active
+DelDOT,KCAM185,S LITTLE CREEK RD @ E DOVER ELEM,Kent,39.157053,-75.503649,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM185.stream/playlist.m3u8,Active
+DelDOT,KCAM186,DE 8 @ CHESTNUT GROVE RD / NAULT RD,Kent,39.155837,-75.612542,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM186.stream/playlist.m3u8,Active
+DelDOT,KCAM187,DE 1 BUSINESS (N REHOBOTH @ NO,Kent,38.917994,-75.418297,cao tốc/khác,https://video.deldot.gov:443/live/KCAM187.stream/playlist.m3u8,Active
+DelDOT,KCAM188,US 13 @ WEST CENTER DR,Kent,39.170565,-75.518271,cao tốc/khác,https://video.deldot.gov:443/live/KCAM188.stream/playlist.m3u8,Active
+DelDOT,KCAM189,DE 8 @ HEATHERFIELD WAY,Kent,39.158408,-75.566542,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM189.stream/playlist.m3u8,Active
+DelDOT,KCAM190,US 13 @ FARMINGTON FIRE SIGNAL,Kent,38.870458,-75.575017,cao tốc/khác,https://video.deldot.gov:443/live/KCAM190.stream/playlist.m3u8,Active
+DelDOT,KCAM191,US 113 @ AIRPORT RD / NW 10TH,Kent,38.92771,-75.43307,cao tốc/khác,https://video.deldot.gov:443/live/KCAM191.stream/playlist.m3u8,Active
+DelDOT,KCAM192,DE 15 (MCKEE RD) @ COLLEGE RD,Kent,39.176283,-75.553342,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/KCAM192.stream/playlist.m3u8,Active
+DelDOT,KCAM195,DE 1 SB @ PRIOR TO THOMPSONVILLE RD,Kent,38.970714,-75.434619,cao tốc/khác,https://video.deldot.gov:443/live/KCAM195.stream/playlist.m3u8,Active
+DelDOT,KCAM203,US 13 @ CENTRE DR,Kent,39.17178,-75.519506,cao tốc/khác,https://video.deldot.gov:443/live/KCAM203.stream/playlist.m3u8,Active
+DelDOT,KCAM204,US 113 (DUPONT BLVD) @ BUCCANEER ST,Kent,38.929557,-75.431687,cao tốc/khác,https://video.deldot.gov:443/live/KCAM204.stream/playlist.m3u8,Active
+DelDOT,KCAM206,DE 1 @ Old Lebanon Rd,Kent,39.122096,-75.479125,cao tốc/khác,https://video.deldot.gov:443/live/KCAM206.stream/playlist.m3u8,Active
+DelDOT,KCAM207,US 13 @ HICKORY RIDGE RD,Kent,39.249263,-75.587385,cao tốc/khác,https://video.deldot.gov:443/live/KCAM207.stream/playlist.m3u8,Active
+DelDOT,NCAM001,I 95 @ DE 141 (ON RAMP),New Castle,39.700253,-75.60295,cao tốc/khác,https://video.deldot.gov:443/live/NCAM001.stream/playlist.m3u8,Active
+DelDOT,NCAM002,DE 1 NB RAMP @ FASHION BLVD,New Castle,39.672962,-75.651032,cao tốc/khác,https://video.deldot.gov:443/live/NCAM002.stream/playlist.m3u8,Active
+DelDOT,NCAM005,DE 1 @ RAMP B1 TO I 95 NB,New Castle,39.683682,-75.654481,cao tốc/khác,https://video.deldot.gov:443/live/NCAM005.stream/playlist.m3u8,Active
+DelDOT,NCAM006,I 95 @ DE 273,New Castle,39.671952,-75.675288,cao tốc/khác,https://video.deldot.gov:443/live/NCAM006.stream/playlist.m3u8,Active
+DelDOT,NCAM008,I 95 @ SOUTH OF DE 141,New Castle,39.696957,-75.615329,cao tốc/khác,https://video.deldot.gov:443/live/NCAM008.stream/playlist.m3u8,Active
+DelDOT,NCAM015,DE 7 @ DE 72,New Castle,39.750525,-75.702943,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM015.stream/playlist.m3u8,Active
+DelDOT,NCAM016,US 40 @ DE 1 SB RAMP,New Castle,39.635502,-75.654559,cao tốc/khác,https://video.deldot.gov:443/live/NCAM016.stream/playlist.m3u8,Active
+DelDOT,NCAM017,US 40 @ DE 896,New Castle,39.605802,-75.741832,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM017.stream/playlist.m3u8,Active
+DelDOT,NCAM018,US 13 @ DE 896 (BOYDS CORNER),New Castle,39.499757,-75.649024,cao tốc/khác,https://video.deldot.gov:443/live/NCAM018.stream/playlist.m3u8,Active
+DelDOT,NCAM019,US 13 @ US 40,New Castle,39.653743,-75.617641,cao tốc/khác,https://video.deldot.gov:443/live/NCAM019.stream/playlist.m3u8,Active
+DelDOT,NCAM022,US 13 @ PINE TREE RD,New Castle,39.406927,-75.661988,cao tốc/khác,https://video.deldot.gov:443/live/NCAM022.stream/playlist.m3u8,Active
+DelDOT,NCAM023,US 40 @ DE 72,New Castle,39.608383,-75.715758,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM023.stream/playlist.m3u8,Active
+DelDOT,NCAM034,DE 273 @ DE 1 SB OFF RAMP,New Castle,39.661268,-75.653104,cao tốc/khác,https://video.deldot.gov:443/live/NCAM034.stream/playlist.m3u8,Active
+DelDOT,NCAM035,DE 273 @ CHAPMAN RD / EAGLE RUN RD,New Castle,39.668527,-75.670852,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM035.stream/playlist.m3u8,Active
+DelDOT,NCAM036,DE 273 @ HARMONY RD,New Castle,39.675123,-75.680185,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM036.stream/playlist.m3u8,Active
+DelDOT,NCAM037,DE 273 @ DE 4 / STANTON-OGLETOWN RD,New Castle,39.679189,-75.694585,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM037.stream/playlist.m3u8,Active
+DelDOT,NCAM039,DE 7 @ DE 4 STANTON,New Castle,39.712187,-75.648171,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM039.stream/playlist.m3u8,Active
+DelDOT,NCAM040,DE 7 @ DE 4 MORGAN,New Castle,39.697116,-75.651218,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM040.stream/playlist.m3u8,Active
+DelDOT,NCAM041,DE 7 @ CHURCHMANS RD,New Castle,39.688998,-75.654988,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM041.stream/playlist.m3u8,Active
+DelDOT,NCAM042,DE 4 @ HARMONY RD,New Castle,39.685305,-75.681961,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM042.stream/playlist.m3u8,Active
+DelDOT,NCAM043,DE 4 @ CHURCHMANS RD (DEL PARK ENT.),New Castle,39.693244,-75.669314,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM043.stream/playlist.m3u8,Active
+DelDOT,NCAM045,DE 2 @ HARMONY RD,New Castle,39.700999,-75.699713,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM045.stream/playlist.m3u8,Active
+DelDOT,NCAM046,CHRISTIANA MALL @ TEMP RING RD,New Castle,39.676947,-75.655407,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM046.stream/playlist.m3u8,Active
+DelDOT,NCAM048,US 202 @ NAAMANS RD,New Castle,39.828616,-75.544773,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM048.stream/playlist.m3u8,Active
+DelDOT,NCAM049,US 202 @ SILVERSIDE RD,New Castle,39.80937,-75.549867,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM049.stream/playlist.m3u8,Active
+DelDOT,NCAM050,US 202 @ MURPHY RD,New Castle,39.785073,-75.5464,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM050.stream/playlist.m3u8,Active
+DelDOT,NCAM051,FOULK RD @ SILVERSIDE RD,New Castle,39.808416,-75.51529,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM051.stream/playlist.m3u8,Active
+DelDOT,NCAM052,DE 92 @ FOULK RD,New Castle,39.824597,-75.501276,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM052.stream/playlist.m3u8,Active
+DelDOT,NCAM053,MARSHALL ST @ JUSTIS ST,New Castle,39.714619,-75.609044,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM053.stream/playlist.m3u8,Active
+DelDOT,NCAM054,I 495 @ 12TH STREET / BRANDYWINE,New Castle,39.735348,-75.521317,cao tốc/khác,https://video.deldot.gov:443/live/NCAM054.stream/playlist.m3u8,Active
+DelDOT,NCAM055,I 495 @ I 495 OFF-RAMP TO TERMINAL AVE,New Castle,39.718569,-75.542489,cao tốc/khác,https://video.deldot.gov:443/live/NCAM055.stream/playlist.m3u8,Active
+DelDOT,NCAM056,GOV PRINTZ BLVD @ EDGEMOOR RD,New Castle,39.754414,-75.499402,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM056.stream/playlist.m3u8,Active
+DelDOT,NCAM057,US 13 @ I-495 RAMP,New Castle,39.8064,-75.4511,cao tốc/khác,https://video.deldot.gov:443/live/NCAM057.stream/playlist.m3u8,Active
+DelDOT,NCAM058,I 95 @ DE 92 (NAAMANS RD),New Castle,39.815739,-75.453729,cao tốc/khác,https://video.deldot.gov:443/live/NCAM058.stream/playlist.m3u8,Active
+DelDOT,NCAM059,I 95 @ US 202,New Castle,39.766975,-75.543028,cao tốc/khác,https://video.deldot.gov:443/live/NCAM059.stream/playlist.m3u8,Active
+DelDOT,NCAM060,DE 141 @ DUPONT EXP STATION,New Castle,39.773312,-75.576367,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM060.stream/playlist.m3u8,Active
+DelDOT,NCAM062,DE 141 @ DE 52 - GREENVILLE,New Castle,39.772637,-75.592228,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM062.stream/playlist.m3u8,Active
+DelDOT,NCAM063,US 13 BUS. @ 12TH ST,New Castle,39.7439,-75.5366,cao tốc/khác,https://video.deldot.gov:443/live/NCAM063.stream/playlist.m3u8,Active
+DelDOT,NCAM064,PHILADELPHIA PIKE @ WASHINGTON ST EXT,New Castle,39.769399,-75.503084,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM064.stream/playlist.m3u8,Active
+DelDOT,NCAM065,US 13 BUS. @ HOLLY OAK RD,New Castle,39.785058,-75.477881,cao tốc/khác,https://video.deldot.gov:443/live/NCAM065.stream/playlist.m3u8,Active
+DelDOT,NCAM066,PHILADELPHIA PIKE @ GOV PRINTZ BLVD,New Castle,39.800926,-75.459907,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM066.stream/playlist.m3u8,Active
+DelDOT,NCAM067,I 495 @ NORTH SLIP RAMPS/YALE AVENUE,New Castle,39.79334,-75.459948,cao tốc/khác,https://video.deldot.gov:443/live/NCAM067.stream/playlist.m3u8,Active
+DelDOT,NCAM068,I 495 @ BELLEVUE RD,New Castle,39.771138,-75.483867,cao tốc/khác,https://video.deldot.gov:443/live/NCAM068.stream/playlist.m3u8,Active
+DelDOT,NCAM069,DE 273 @ LIBRARY AVE,New Castle,39.684499,-75.7368,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM069.stream/playlist.m3u8,Active
+DelDOT,NCAM070,DE 2 @ S COLLEGE AVE,New Castle,39.683009,-75.753659,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM070.stream/playlist.m3u8,Active
+DelDOT,NCAM071,DE 4 @ DE 896,New Castle,39.65851,-75.751795,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM071.stream/playlist.m3u8,Active
+DelDOT,NCAM072,DE 4 @ DE 2,New Castle,39.665543,-75.776058,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM072.stream/playlist.m3u8,Active
+DelDOT,NCAM073,US 13 @ DE 273,New Castle,39.665042,-75.604381,cao tốc/khác,https://video.deldot.gov:443/live/NCAM073.stream/playlist.m3u8,Active
+DelDOT,NCAM074,US 13 @ BOULDEN BLVD,New Castle,39.690091,-75.581047,cao tốc/khác,https://video.deldot.gov:443/live/NCAM074.stream/playlist.m3u8,Active
+DelDOT,NCAM075,I 495 @ US 13 - SOUTHERN INTERCHANGE,New Castle,39.716804,-75.558508,cao tốc/khác,https://video.deldot.gov:443/live/NCAM075.stream/playlist.m3u8,Active
+DelDOT,NCAM076,DE 48 @ DE 141,New Castle,39.758771,-75.604239,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM076.stream/playlist.m3u8,Active
+DelDOT,NCAM077,CENTERVILLE RD @ BOXWOOD RD,New Castle,39.725726,-75.616565,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM077.stream/playlist.m3u8,Active
+DelDOT,NCAM078,I 95 @ MARSH RD,New Castle,39.780113,-75.505984,cao tốc/khác,https://video.deldot.gov:443/live/NCAM078.stream/playlist.m3u8,Active
+DelDOT,NCAM080,I 95 @ I 95 NB OFF-RAMP TO HARVEY RD,New Castle,39.8027,-75.4795,cao tốc/khác,https://video.deldot.gov:443/live/NCAM080.stream/playlist.m3u8,Active
+DelDOT,NCAM087,DE 141 @ KIRKWOOD HWY,New Castle,39.737573,-75.619947,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM087.stream/playlist.m3u8,Active
+DelDOT,NCAM088,DE 141 @ DE 100,New Castle,39.773084,-75.587316,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM088.stream/playlist.m3u8,Active
+DelDOT,NCAM089,"DE 1 @ US 13 (BLACKBIRD, N. OF DE 71 H&H)",New Castle,39.3855,-75.6647,cao tốc/khác,https://video.deldot.gov:443/live/NCAM089.stream/playlist.m3u8,Active
+DelDOT,NCAM096,US 13 @ RD 381,New Castle,39.621247,-75.641291,cao tốc/khác,https://video.deldot.gov:443/live/NCAM096.stream/playlist.m3u8,Active
+DelDOT,NCAM097,DE 1 @ US 13 (SCOTT RUN - SOUTH OF CANAL),New Castle,39.5391,-75.6491,cao tốc/khác,https://video.deldot.gov:443/live/NCAM097.stream/playlist.m3u8,Active
+DelDOT,NCAM100,DE 896 @ RD 15,New Castle,39.511201,-75.711291,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM100.stream/playlist.m3u8,Active
+DelDOT,NCAM104,DE 896 @ DE 71 (NORTH OF CANAL),New Castle,39.560007,-75.737348,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM104.stream/playlist.m3u8,Active
+DelDOT,NCAM105,DE 896 @ BETHEL CHURCH RD (SOUTH OF CANAL),New Castle,39.52925,-75.736606,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM105.stream/playlist.m3u8,Active
+DelDOT,NCAM106,DE 72 @ DE 1 SB OFF RAMP,New Castle,39.580163,-75.662451,cao tốc/khác,https://video.deldot.gov:443/live/NCAM106.stream/playlist.m3u8,Active
+DelDOT,NCAM107,US 13 @ OLD STATE RD,New Castle,39.4221,-75.6577,cao tốc/khác,https://video.deldot.gov:443/live/NCAM107.stream/playlist.m3u8,Active
+DelDOT,NCAM108,DE 299 @ DE 1 NB RMP,New Castle,39.4547,-75.6755,cao tốc/khác,https://video.deldot.gov:443/live/NCAM108.stream/playlist.m3u8,Active
+DelDOT,NCAM113,DE 141 @ DE 34,New Castle,39.747774,-75.610011,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM113.stream/playlist.m3u8,Active
+DelDOT,NCAM114,I 95 @ TOLL PLAZA SB,New Castle,39.644818,-75.763514,cao tốc/khác,https://video.deldot.gov:443/live/NCAM114.stream/playlist.m3u8,Active
+DelDOT,NCAM115,I 95 @ DE 896,New Castle,39.647049,-75.746123,cao tốc/khác,https://video.deldot.gov:443/live/NCAM115.stream/playlist.m3u8,Active
+DelDOT,NCAM116,I 95 @ REST STOP SB,New Castle,39.6632,-75.6906,cao tốc/khác,https://video.deldot.gov:443/live/NCAM116.stream/playlist.m3u8,Active
+DelDOT,NCAM117,I 95 NB @ DE 141,New Castle,39.6984,-75.6011,cao tốc/khác,https://video.deldot.gov:443/live/NCAM117.stream/playlist.m3u8,Active
+DelDOT,NCAM118,I 95 @ I 495 SPLIT,New Castle,39.71306,-75.585859,cao tốc/khác,https://video.deldot.gov:443/live/NCAM118.stream/playlist.m3u8,Active
+DelDOT,NCAM121,DE 299 @ BUNKER HILL RD (MAIN ST),New Castle,39.450239,-75.728758,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM121.stream/playlist.m3u8,Active
+DelDOT,NCAM122,US 301 @ SOUTH OF DE 299 SPLIT - MD LINE WEIGH STATION,New Castle,39.41952,-75.76395,cao tốc/khác,https://video.deldot.gov:443/live/NCAM122.stream/playlist.m3u8,Active
+DelDOT,NCAM123,US 13 @ DE 1 NORTH SMYRNA RAMP,New Castle,39.3299,-75.6251,cao tốc/khác,https://video.deldot.gov:443/live/NCAM123.stream/playlist.m3u8,Active
+DelDOT,NCAM137,I 95 @ I 95 SB OFF-RAMP TO DE 141 SB,New Castle,39.7061,-75.6072,cao tốc/khác,https://video.deldot.gov:443/live/NCAM137.stream/playlist.m3u8,Active
+DelDOT,NCAM138,9TH ST @ ADAMS ST (N),New Castle,39.748306,-75.556882,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM138.stream/playlist.m3u8,Active
+DelDOT,NCAM139,DE 2 @ OTTS CHAPEL RD,New Castle,39.657912,-75.784611,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM139.stream/playlist.m3u8,Active
+DelDOT,NCAM140,DE 896 @ OLD BALTIMORE PIKE,New Castle,39.636049,-75.74351,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM140.stream/playlist.m3u8,Active
+DelDOT,NCAM141,US 301 @ LEVELS RD,New Castle,39.440663,-75.746941,cao tốc/khác,https://video.deldot.gov:443/live/NCAM141.stream/playlist.m3u8,Active
+DelDOT,NCAM142,US 13 @ DUCK CREEK RD,New Castle,39.324932,-75.622215,cao tốc/khác,https://video.deldot.gov:443/live/NCAM142.stream/playlist.m3u8,Active
+DelDOT,NCAM149,DE 7 @ VALLEY RD,New Castle,39.774897,-75.715411,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM149.stream/playlist.m3u8,Active
+DelDOT,NCAM150,DE 141 @ COMMONS BLVD,New Castle,39.693859,-75.599359,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM150.stream/playlist.m3u8,Active
+DelDOT,NCAM152,ELKTON RD @ APPLE RD,New Castle,39.677664,-75.762507,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM152.stream/playlist.m3u8,Active
+DelDOT,NCAM153,MLK BLVD @ S JUSTISON ST / DE 48,New Castle,39.73971,-75.55669,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM153.stream/playlist.m3u8,Active
+DelDOT,NCAM154,MD AVE @ I-95 NB EXIT,New Castle,39.739422,-75.562413,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM154.stream/playlist.m3u8,Active
+DelDOT,NCAM156,DE 1 @ CHRISTIANA MALL RAMP,New Castle,39.675909,-75.65703,cao tốc/khác,https://video.deldot.gov:443/live/NCAM156.stream/playlist.m3u8,Active
+DelDOT,NCAM157,DE 1 @ ROAD 336A,New Castle,39.67422,-75.654869,cao tốc/khác,https://video.deldot.gov:443/live/NCAM157.stream/playlist.m3u8,Active
+DelDOT,NCAM158,I 95 @ DE 7 RAMP WITH I 95 SB,New Castle,39.683873,-75.657903,cao tốc/khác,https://video.deldot.gov:443/live/NCAM158.stream/playlist.m3u8,Active
+DelDOT,NCAM159,US 13 @ I-295,New Castle,39.695063,-75.576952,cao tốc/khác,https://video.deldot.gov:443/live/NCAM159.stream/playlist.m3u8,Active
+DelDOT,NCAM160,DE 273 @ AIRPORT RD,New Castle,39.663148,-75.639352,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM160.stream/playlist.m3u8,Active
+DelDOT,NCAM161,US 202 @ RIGHTER PKWY,New Castle,39.813339,-75.549725,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM161.stream/playlist.m3u8,Active
+DelDOT,NCAM162,DE 2 @ DE 7,New Castle,39.723828,-75.657659,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM162.stream/playlist.m3u8,Active
+DelDOT,NCAM163,DE 1 @ NORTH OF SCHOOL BELL BR,New Castle,39.648724,-75.649881,cao tốc/khác,https://video.deldot.gov:443/live/NCAM163.stream/playlist.m3u8,Active
+DelDOT,NCAM164,DE 2 @ DELAWARE PARK DR,New Castle,39.71386,-75.67508,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM164.stream/playlist.m3u8,Active
+DelDOT,NCAM165,US 301 SB RAMP @ LEVELS RD,New Castle,39.44591,-75.753155,cao tốc/khác,https://video.deldot.gov:443/live/NCAM165.stream/playlist.m3u8,Active
+DelDOT,NCAM166,DE 72 @ OLD BALTIMORE PIKE,New Castle,39.642422,-75.729861,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM166.stream/playlist.m3u8,Active
+DelDOT,NCAM167,DE 52 @ N ADAMS ST (CITY OF WILM),New Castle,39.75109,-75.554682,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM167.stream/playlist.m3u8,Active
+DelDOT,NCAM168,E 4TH ST @ N WALNUT ST (CITY OF WILM),New Castle,39.739313,-75.548559,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM168.stream/playlist.m3u8,Active
+DelDOT,NCAM169,I 95 SB @ AT DE 141 OFF RAMP,New Castle,39.705713,-75.601223,cao tốc/khác,https://video.deldot.gov:443/live/NCAM169.stream/playlist.m3u8,Active
+DelDOT,NCAM170,US 301 NB @ DE 896 (BOYDS CORNER RD),New Castle,39.506322,-75.692754,cao tốc/khác,https://video.deldot.gov:443/live/NCAM170.stream/playlist.m3u8,Active
+DelDOT,NCAM171,US 301 @ JAMISONS CORNER RD,New Castle,39.524414,-75.6796,cao tốc/khác,https://video.deldot.gov:443/live/NCAM171.stream/playlist.m3u8,Active
+DelDOT,NCAM172,US 301 NB @ US 301 OFF RAMP,New Castle,39.528122,-75.651081,cao tốc/khác,https://video.deldot.gov:443/live/NCAM172.stream/playlist.m3u8,Active
+DelDOT,NCAM173,US 301 SB @ RAMP H & G,New Castle,39.473344,-75.733076,cao tốc/khác,https://video.deldot.gov:443/live/NCAM173.stream/playlist.m3u8,Active
+DelDOT,NCAM174,US 301 NB @ N. MIDDLETOWN,New Castle,39.484097,-75.721753,cao tốc/khác,https://video.deldot.gov:443/live/NCAM174.stream/playlist.m3u8,Active
+DelDOT,NCAM175,MALL RD @ W CENTER BLVD,New Castle,39.676151,-75.650386,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM175.stream/playlist.m3u8,Active
+DelDOT,NCAM176,US 40 @ PORTER RD,New Castle,39.618743,-75.694705,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM176.stream/playlist.m3u8,Active
+DelDOT,NCAM177,US 13 NB @ DE 299,New Castle,39.456367,-75.660608,cao tốc/khác,https://video.deldot.gov:443/live/NCAM177.stream/playlist.m3u8,Active
+DelDOT,NCAM178,DE 4 @ DE 72,New Castle,39.661437,-75.735768,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM178.stream/playlist.m3u8,Active
+DelDOT,NCAM179,WALNUT ST @ SOUTH OF A ST,New Castle,39.73282,-75.552533,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM179.stream/playlist.m3u8,Active
+DelDOT,NCAM180,US 13 @ NEW SWEDEN ST,New Castle,39.728324,-75.55623,cao tốc/khác,https://video.deldot.gov:443/live/NCAM180.stream/playlist.m3u8,Active
+DelDOT,NCAM181,DE 896 (BOYDS CORNER RD) @ JAMISONS CORNER RD,New Castle,39.503948,-75.684539,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM181.stream/playlist.m3u8,Active
+DelDOT,NCAM182,DE 72 @ AMERICAN BLVD,New Castle,39.583719,-75.677833,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM182.stream/playlist.m3u8,Active
+DelDOT,NCAM183,E MAIN ST (DE 273) @ THE GREEN,New Castle,39.683092,-75.752368,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM183.stream/playlist.m3u8,Active
+DelDOT,NCAM184,DE 72 @ DE 71,New Castle,39.585318,-75.684719,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM184.stream/playlist.m3u8,Active
+DelDOT,NCAM185,E MAIN ST @ POMEROY LANE (TRAIL),New Castle,39.683737,-75.744309,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM185.stream/playlist.m3u8,Active
+DelDOT,NCAM186,PHILADELPHIA PIKE (US 13) @ TRANSIT CTR DR,New Castle,39.807542,-75.448135,cao tốc/khác,https://video.deldot.gov:443/live/NCAM186.stream/playlist.m3u8,Active
+DelDOT,NCAM187,TRANSIT CENTER DRIVE @ TRANSIT,New Castle,39.80414,-75.447187,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM187.stream/playlist.m3u8,Active
+DelDOT,NCAM188,DE 72 @ PORTER RD,New Castle,39.593346,-75.699159,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM188.stream/playlist.m3u8,Active
+DelDOT,NCAM189,DE 896 @ PORTER RD,New Castle,39.587354,-75.740172,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM189.stream/playlist.m3u8,Active
+DelDOT,NCAM190,DE 2 @ E CLEVELAND AVE/WOODLAWN AVE,New Castle,39.686592,-75.735982,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM190.stream/playlist.m3u8,Active
+DelDOT,NCAM191,DE 299 @ DE 71 (BROAD ST),New Castle,39.44968,-75.716701,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM191.stream/playlist.m3u8,Active
+DelDOT,NCAM192,US 13 SB @ DE 299,New Castle,39.457076,-75.661901,cao tốc/khác,https://video.deldot.gov:443/live/NCAM192.stream/playlist.m3u8,Active
+DelDOT,NCAM193,I 95 @ N of DE 896 INTERCHANGE NB,New Castle,39.649008,-75.730959,cao tốc/khác,https://video.deldot.gov:443/live/NCAM193.stream/playlist.m3u8,Active
+DelDOT,NCAM194,OLD BALTIMORE PIKE @ SALEM CHURCH RD,New Castle,39.648611,-75.697575,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM194.stream/playlist.m3u8,Active
+DelDOT,NCAM195,US 13 @ DE 72,New Castle,39.579432,-75.657589,cao tốc/khác,https://video.deldot.gov:443/live/NCAM195.stream/playlist.m3u8,Active
+DelDOT,NCAM196,DE 4 @ ALBAN DR,New Castle,39.73401,-75.575476,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM196.stream/playlist.m3u8,Active
+DelDOT,NCAM197,LANCASTER AVE @ JACKSON ST,New Castle,39.741866,-75.562526,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM197.stream/playlist.m3u8,Active
+DelDOT,NCAM198,4TH ST @ WASHINGTON ST,New Castle,39.742087,-75.55528,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM198.stream/playlist.m3u8,Active
+DelDOT,NCAM201,2ND ST @ KING ST,New Castle,39.738367,-75.551519,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM201.stream/playlist.m3u8,Active
+DelDOT,NCAM203,DE 299 @ CLEAVER FARM RD,New Castle,39.450289,-75.701938,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM203.stream/playlist.m3u8,Active
+DelDOT,NCAM204,LANCASTER AVE @ LINCOLN ST,New Castle,39.746399,-75.573359,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM204.stream/playlist.m3u8,Active
+DelDOT,NCAM205,Portable Camera - NCAM205,New Castle,39.748576,-75.552087,cao tốc/khác,https://video.deldot.gov:443/live/NCAM205.stream/playlist.m3u8,Active
+DelDOT,NCAM206,CONCORD AVE @ BAYNARD BLVD,New Castle,39.761325,-75.542321,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM206.stream/playlist.m3u8,Active
+DelDOT,NCAM207,MARKET ST @ CONCORD AVE,New Castle,39.752214,-75.540833,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM207.stream/playlist.m3u8,Active
+DelDOT,NCAM208,4TH ST @ UNION ST,New Castle,39.749246,-75.573084,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM208.stream/playlist.m3u8,Active
+DelDOT,NCAM209,DELAWARE AVE @ JACKSON ST,New Castle,39.751672,-75.555917,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM209.stream/playlist.m3u8,Active
+DelDOT,NCAM210,DE 2 @ POLLY DRUMMOND HILL RD,New Castle,39.698188,-75.709141,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM210.stream/playlist.m3u8,Active
+DelDOT,NCAM211,DE 141 @ DE 273 (FRENCHTOWN RD),New Castle,39.664376,-75.579396,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM211.stream/playlist.m3u8,Active
+DelDOT,NCAM212,KING ST/MARKET ST @ 16TH ST,New Castle,39.749788,-75.544014,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM212.stream/playlist.m3u8,Active
+DelDOT,NCAM213,WALNUT ST @ 11TH ST,New Castle,39.745383,-75.544369,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM213.stream/playlist.m3u8,Active
+DelDOT,NCAM214,KING ST @ 10TH ST,New Castle,39.745269,-75.546949,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM214.stream/playlist.m3u8,Active
+DelDOT,NCAM215,I 95 NB @ NORTH ADAMS ST,New Castle,39.752089,-75.553418,cao tốc/khác,https://video.deldot.gov:443/live/NCAM215.stream/playlist.m3u8,Active
+DelDOT,NCAM216,I 95 SB @ 4TH ST OVERPASS,New Castle,39.744458,-75.560187,cao tốc/khác,https://video.deldot.gov:443/live/NCAM216.stream/playlist.m3u8,Active
+DelDOT,NCAM217,MARKET ST @ CHRISTINA CROSSING,New Castle,39.733073,-75.556083,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM217.stream/playlist.m3u8,Active
+DelDOT,NCAM218,BAYNARD BLVD @ 16TH ST / WAS,New Castle,39.753354,-75.547643,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM218.stream/playlist.m3u8,Active
+DelDOT,NCAM219,HEALD ST @ CHRISTINA AVE,New Castle,39.733508,-75.540739,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM219.stream/playlist.m3u8,Active
+DelDOT,NCAM221,12TH ST @ MARKET ST,New Castle,39.747307,-75.546675,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM221.stream/playlist.m3u8,Active
+DelDOT,NCAM222,PENNSYLVANIA AVE @ GREENHILL AVE,New Castle,39.760041,-75.574865,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM222.stream/playlist.m3u8,Active
+DelDOT,NCAM223,PENNSYLVANIA AVE @ N RODNEY ST,New Castle,39.754062,-75.561805,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM223.stream/playlist.m3u8,Active
+DelDOT,NCAM224,LANCASTER AVE @ S DUPONT RD,New Castle,39.751993,-75.587055,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM224.stream/playlist.m3u8,Active
+DelDOT,NCAM225,DE 52 @ DE 100,New Castle,39.769729,-75.588024,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM225.stream/playlist.m3u8,Active
+DelDOT,NCAM226,DE 2 @ DE 100,New Castle,39.739103,-75.589332,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM226.stream/playlist.m3u8,Active
+DelDOT,NCAM227,AUGUSTINE CUTOFF @ 18TH ST,New Castle,39.761706,-75.553477,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM227.stream/playlist.m3u8,Active
+DelDOT,NCAM228,OLD CAPITOL TRAIL @ NEWPORT GAP PIKE,New Castle,39.73198,-75.626188,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM228.stream/playlist.m3u8,Active
+DelDOT,NCAM229,CENTERVILLE RD @ OLD CAPITOL TRAIL,New Castle,39.735854,-75.622557,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM229.stream/playlist.m3u8,Active
+DelDOT,NCAM230,CENTERVILLE RD @ GREENBANK RD,New Castle,39.738092,-75.622706,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM230.stream/playlist.m3u8,Active
+DelDOT,NCAM236,DE 34 (FAULKLAND RD) @ DE 100,New Castle,39.749181,-75.589723,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM236.stream/playlist.m3u8,Active
+DelDOT,NCAM243,CASHO MILL RD @ SOUTH OF CSX TRACKS,New Castle,39.674874,-75.773317,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM243.stream/playlist.m3u8,Active
+DelDOT,NCAM244,CASHO MILL RD @ NORTH OF CSX TRACKS,New Castle,39.676187,-75.774218,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM244.stream/playlist.m3u8,Active
+DelDOT,NCAM247,FOULK RD @ BRANDYWINE HS,New Castle,39.800381,-75.522722,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM247.stream/playlist.m3u8,Active
+DelDOT,NCAM249,POLE BRIDGE RD @ DE 1 NB RAMP,New Castle,39.500819,-75.64472,cao tốc/khác,https://video.deldot.gov:443/live/NCAM249.stream/playlist.m3u8,Active
+DelDOT,NCAM253,SR 896 @ WELSH TRACT ROAD,New Castle,39.651895,-75.749543,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM253.stream/playlist.m3u8,Active
+DelDOT,NCAM255,DE 9 @ CLINTON ST,New Castle,39.573028,-75.594744,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM255.stream/playlist.m3u8,Active
+DelDOT,NCAM256,DE 72 @ DE 9 (RIVER RD) / CLARKS CORNER RD,New Castle,39.580259,-75.629247,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM256.stream/playlist.m3u8,Active
+DelDOT,NCAM258,RAMP FROM SB I-495 AND I-95 @ NB,New Castle,39.702866,-75.589652,cao tốc/khác,https://video.deldot.gov:443/live/NCAM258.stream/playlist.m3u8,Active
+DelDOT,NCAM263,SUMMIT BRIDGE RD @ SUMMIT AVIATION,New Castle,39.523074,-75.717387,cao tốc/khác,https://video.deldot.gov:443/live/NCAM263.stream/playlist.m3u8,Active
+DelDOT,NCAM264,LEVELS RD @ PATRIOT DR,New Castle,39.438453,-75.745639,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM264.stream/playlist.m3u8,Active
+DelDOT,NCAM266,HEALD ST @ ROGERS RD (DE 13A @ ROGERS RD),New Castle,39.718669,-75.5546,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM266.stream/playlist.m3u8,Active
+DelDOT,NCAM267,MARSH RD @ CREST RD,New Castle,39.787768,-75.505982,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM267.stream/playlist.m3u8,Active
+DelDOT,NCAM268,BOYDS CORNER RD @ WEST CENTRAL PARK DR,New Castle,39.502574,-75.677278,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM268.stream/playlist.m3u8,Active
+DelDOT,NCAM269,TELEGRAPH RD @ NORTH OF CSX BR,New Castle,39.71503,-75.658643,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM269.stream/playlist.m3u8,Active
+DelDOT,NCAM270,TELEGRAPH RD @ SOUTH OF CSX BR,New Castle,39.714186,-75.657265,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM270.stream/playlist.m3u8,Active
+DelDOT,NCAM271,DE 41 @ DE 48,New Castle,39.773049,-75.671283,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM271.stream/playlist.m3u8,Active
+DelDOT,NCAM273,DE 71 @ SAINT ANNES CHURCH RD,New Castle,39.435583,-75.71222,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM273.stream/playlist.m3u8,Active
+DelDOT,NCAM274,US 40 @ PLEASANT VALLEY RD,New Castle,39.605024,-75.769146,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM274.stream/playlist.m3u8,Active
+DelDOT,NCAM275,CENTER BLVD S @ CHRISTIANA RET,New Castle,39.675465,-75.649275,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM275.stream/playlist.m3u8,Active
+DelDOT,NCAM276,DE 2 @ MEADOWOOD DRIVE,New Castle,39.707134,-75.684698,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM276.stream/playlist.m3u8,Active
+DelDOT,NCAM278,US 202 @ FAIRFAX BLVD,New Castle,39.791475,-75.546835,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM278.stream/playlist.m3u8,Active
+DelDOT,NCAM281,MILLTOWN RD @ MCKENNANS CHURCH RD,New Castle,39.731137,-75.665774,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM281.stream/playlist.m3u8,Active
+DelDOT,NCAM282,DE 7 @ MILLTOWN RD,New Castle,39.7311,-75.666647,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM282.stream/playlist.m3u8,Active
+DelDOT,NCAM283,DE 273 @ PRANGS LANE,New Castle,39.664945,-75.617779,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM283.stream/playlist.m3u8,Active
+DelDOT,NCAM285,A STREET @ NEW CASTLE AVE,New Castle,39.730211,-75.542754,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM285.stream/playlist.m3u8,Active
+DelDOT,NCAM291,FAULKLAND RD @ OAKHILL RD,New Castle,39.748345,-75.597663,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM291.stream/playlist.m3u8,Active
+DelDOT,NCAM292,DE 9 @ LANDERS LANE / RIVERVIEW DR,New Castle,39.687678,-75.556575,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM292.stream/playlist.m3u8,Active
+DelDOT,NCAM293,N CHAPEL ST @ SOUTH OF CSX BRI,New Castle,39.686291,-75.746181,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM293.stream/playlist.m3u8,Active
+DelDOT,NCAM294,N CHAPEL ST @ NORTH OF CSX BRI,New Castle,39.686714,-75.74672,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM294.stream/playlist.m3u8,Active
+DelDOT,NCAM295,DE 41 @ WITHERS WAY,New Castle,39.777358,-75.676899,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM295.stream/playlist.m3u8,Active
+DelDOT,NCAM302,CHAPMAN RD @ WAKEFIELD,New Castle,39.667437,-75.676752,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM302.stream/playlist.m3u8,Active
+DelDOT,NCAM304,DE 72 @ WYOMING RD,New Castle,39.678243,-75.736077,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM304.stream/playlist.m3u8,Active
+DelDOT,NCAM305,DE 273 @ OLD BALTIMORE PIKE,New Castle,39.662379,-75.664247,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM305.stream/playlist.m3u8,Active
+DelDOT,NCAM306,DE 4 (E. CHESTNUT HILL RD) @ GENDER RD,New Castle,39.665059,-75.71959,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM306.stream/playlist.m3u8,Active
+DelDOT,NCAM307,I 95 NB @ MARYLAND STATE LINE,New Castle,39.638805,-75.786305,cao tốc/khác,https://video.deldot.gov:443/live/NCAM307.stream/playlist.m3u8,Active
+DelDOT,NCAM310,DE 1 NB @ US 40 INTERCHANGE,New Castle,39.637185,-75.65301,cao tốc/khác,https://video.deldot.gov:443/live/NCAM310.stream/playlist.m3u8,Active
+DelDOT,NCAM311,DE 1 NB @ BEAR ROAD ON RAMP,New Castle,39.622569,-75.64691,cao tốc/khác,https://video.deldot.gov:443/live/NCAM311.stream/playlist.m3u8,Active
+DelDOT,NCAM312,I 495 NB @ NORTH OF SPLIT,New Castle,39.715543,-75.573548,cao tốc/khác,https://video.deldot.gov:443/live/NCAM312.stream/playlist.m3u8,Active
+DelDOT,NCAM313,I-95 NB @ PRIOR TO DE 1,New Castle,39.681057,-75.662584,cao tốc/khác,https://video.deldot.gov:443/live/NCAM313.stream/playlist.m3u8,Active
+DelDOT,NCAM314,I 95 NB @ NORTH OF CHURCHMANS RD,New Castle,39.68869,-75.640483,cao tốc/khác,https://video.deldot.gov:443/live/NCAM314.stream/playlist.m3u8,Active
+DelDOT,NCAM315,DE 9 @ CASTLE HILL DR./ BUTTONWOOD AVE,New Castle,39.683791,-75.558147,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM315.stream/playlist.m3u8,Active
+DelDOT,NCAM316,OBP @ HANNA DR,New Castle,39.647442,-75.708094,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM316.stream/playlist.m3u8,Active
+DelDOT,NCAM321,US 13 @ PADDOCK RD,New Castle,39.315847,-75.6149,cao tốc/khác,https://video.deldot.gov:443/live/NCAM321.stream/playlist.m3u8,Active
+DelDOT,NCAM322,BUS. US 13 @ ROLLING RD,New Castle,39.789793,-75.472892,cao tốc/khác,https://video.deldot.gov:443/live/NCAM322.stream/playlist.m3u8,Active
+DelDOT,NCAM323,DE 9 / DE 273 (FERRY CUT OFF) @ DELAWARE ST,New Castle,39.663091,-75.568192,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM323.stream/playlist.m3u8,Active
+DelDOT,NCAM339,DE 2 @ DE 72 (POSSUM PARK RD),New Castle,39.694584,-75.719284,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/NCAM339.stream/playlist.m3u8,Active
+DelDOT,NCAM344,SUMMIT BRIDGE RD @ BROAD ST,New Castle,39.463571,-75.721334,cao tốc/khác,https://video.deldot.gov:443/live/NCAM344.stream/playlist.m3u8,Active
+DelDOT,PCAM4061,DE 1 @ Access Road B,Sussex,38.60199,-75.06296,cao tốc/khác,https://video.deldot.gov:443/live/PCAM4061.stream/playlist.m3u8,Active
+DelDOT,PCAM4066,DE 1 @ MINOS CONAWAY,Sussex,38.756018,-75.195109,cao tốc/khác,https://video.deldot.gov:443/live/PCAM4066.stream/playlist.m3u8,Active
+DelDOT,PCAM4462,US 13 @ BIG OAK / BRENFORD RD,Kent,39.26928,-75.58896,cao tốc/khác,https://video.deldot.gov:443/live/PCAM4462.stream/playlist.m3u8,Active
+DelDOT,SCAM001,DE 1 @ DE 54,Sussex,38.452241,-75.052019,cao tốc/khác,https://video.deldot.gov:443/live/SCAM001.stream/playlist.m3u8,Active
+DelDOT,SCAM002,DE 1 @ DE 26,Sussex,38.538401,-75.059042,cao tốc/khác,https://video.deldot.gov:443/live/SCAM002.stream/playlist.m3u8,Active
+DelDOT,SCAM003,DE 1 @ US 9,Sussex,38.748216,-75.173495,cao tốc/khác,https://video.deldot.gov:443/live/SCAM003.stream/playlist.m3u8,Active
+DelDOT,SCAM004,DE 26 @ DE 17,Sussex,38.550665,-75.131553,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM004.stream/playlist.m3u8,Active
+DelDOT,SCAM009,DE 1 @ DE 1A,Sussex,38.697707,-75.075627,cao tốc/khác,https://video.deldot.gov:443/live/SCAM009.stream/playlist.m3u8,Active
+DelDOT,SCAM010,DE 1 @ DE 1A REHOBOTH,Sussex,38.71252,-75.101443,cao tốc/khác,https://video.deldot.gov:443/live/SCAM010.stream/playlist.m3u8,Active
+DelDOT,SCAM011,DE 1 @ DE 24,Sussex,38.731836,-75.133573,cao tốc/khác,https://video.deldot.gov:443/live/SCAM011.stream/playlist.m3u8,Active
+DelDOT,SCAM012,DE 1 @ RD 268A,Sussex,38.745057,-75.153419,cao tốc/khác,https://video.deldot.gov:443/live/SCAM012.stream/playlist.m3u8,Active
+DelDOT,SCAM013,DE 1 @ TOWERS RD (DEWEY BEACH),Sussex,38.680499,-75.071786,cao tốc/khác,https://video.deldot.gov:443/live/SCAM013.stream/playlist.m3u8,Active
+DelDOT,SCAM014,DE 1 @ CAMELOT,Sussex,38.721908,-75.121808,cao tốc/khác,https://video.deldot.gov:443/live/SCAM014.stream/playlist.m3u8,Active
+DelDOT,SCAM015,SAVANNAH RD @ VILLAGE OF FIVE,Sussex,38.750576,-75.167711,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM015.stream/playlist.m3u8,Active
+DelDOT,SCAM082,US 113 @ US 9,Sussex,38.681511,-75.396088,cao tốc/khác,https://video.deldot.gov:443/live/SCAM082.stream/playlist.m3u8,Active
+DelDOT,SCAM083,HIGH ST @ FRONT ST,Sussex,38.642321,-75.609156,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM083.stream/playlist.m3u8,Active
+DelDOT,SCAM084,US 113 @ DE 24,Sussex,38.585893,-75.295074,cao tốc/khác,https://video.deldot.gov:443/live/SCAM084.stream/playlist.m3u8,Active
+DelDOT,SCAM085,US 113 @ RD 334,Sussex,38.566357,-75.27834,cao tốc/khác,https://video.deldot.gov:443/live/SCAM085.stream/playlist.m3u8,Active
+DelDOT,SCAM093,DE 26 @ RD 357,Sussex,38.544507,-75.091115,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM093.stream/playlist.m3u8,Active
+DelDOT,SCAM094,US 113 @ DE 18,Sussex,38.698272,-75.401177,cao tốc/khác,https://video.deldot.gov:443/live/SCAM094.stream/playlist.m3u8,Active
+DelDOT,SCAM095,US 13 @ DE 404,Sussex,38.723254,-75.59086,cao tốc/khác,https://video.deldot.gov:443/live/SCAM095.stream/playlist.m3u8,Active
+DelDOT,SCAM098,DE 1 @ INDIAN RIVER BRIDGE INLET - NORTH,Sussex,38.6154,-75.0658,cao tốc/khác,https://video.deldot.gov:443/live/SCAM098.stream/playlist.m3u8,Active
+DelDOT,SCAM099,DE 1 @ INDIAN RIVER BRIDGE INLET - SOUTH,Sussex,38.6015,-75.062,cao tốc/khác,https://video.deldot.gov:443/live/SCAM099.stream/playlist.m3u8,Active
+DelDOT,SCAM101,DE 54 @ DE 20,Sussex,38.470154,-75.115791,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM101.stream/playlist.m3u8,Active
+DelDOT,SCAM112,US 13 @ RD 534,Sussex,38.66103,-75.594197,cao tốc/khác,https://video.deldot.gov:443/live/SCAM112.stream/playlist.m3u8,Active
+DelDOT,SCAM130,US 13 @ DE 20 NORTH,Sussex,38.652834,-75.594614,cao tốc/khác,https://video.deldot.gov:443/live/SCAM130.stream/playlist.m3u8,Active
+DelDOT,SCAM133,US 113 @ TOWN CENTER BLVD,Sussex,38.572,-75.2837,cao tốc/khác,https://video.deldot.gov:443/live/SCAM133.stream/playlist.m3u8,Active
+DelDOT,SCAM135,DE 1A @ CHURCH ST,Sussex,38.71358,-75.096618,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM135.stream/playlist.m3u8,Active
+DelDOT,SCAM143,DE 26 @ DE 20,Sussex,38.54807,-75.237918,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM143.stream/playlist.m3u8,Active
+DelDOT,SCAM144,DE 1 @ RD 283,Sussex,38.738121,-75.143136,cao tốc/khác,https://video.deldot.gov:443/live/SCAM144.stream/playlist.m3u8,Active
+DelDOT,SCAM146,DE 1 @ JAMES ST,Sussex,38.465266,-75.051941,cao tốc/khác,https://video.deldot.gov:443/live/SCAM146.stream/playlist.m3u8,Active
+DelDOT,SCAM148,DE 1 @ DE 30,Sussex,38.891291,-75.388098,cao tốc/khác,https://video.deldot.gov:443/live/SCAM148.stream/playlist.m3u8,Active
+DelDOT,SCAM151,DE 26 @ MAIN ST,Sussex,38.546506,-75.243198,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM151.stream/playlist.m3u8,Active
+DelDOT,SCAM155,US 113 @ ARROW SAFETY RD,Sussex,38.671,-75.3857,cao tốc/khác,https://video.deldot.gov:443/live/SCAM155.stream/playlist.m3u8,Active
+DelDOT,SCAM160,DE 26 @ RD 334,Sussex,38.549164,-75.245407,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM160.stream/playlist.m3u8,Active
+DelDOT,SCAM161,PRIMEHOOK RD @ SNOW GOOSE RD,Sussex,38.855187,-75.244138,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM161.stream/playlist.m3u8,Active
+DelDOT,SCAM162,DE 1 @ DE 16,Sussex,38.805083,-75.271939,cao tốc/khác,https://video.deldot.gov:443/live/SCAM162.stream/playlist.m3u8,Active
+DelDOT,SCAM163,US 13 NB @ DE 16,Sussex,38.806135,-75.583963,cao tốc/khác,https://video.deldot.gov:443/live/SCAM163.stream/playlist.m3u8,Active
+DelDOT,SCAM164,US 113 @ FITZGERALD RD/JOHNS,Sussex,38.869326,-75.439703,cao tốc/khác,https://video.deldot.gov:443/live/SCAM164.stream/playlist.m3u8,Active
+DelDOT,SCAM165,US 113 @ DE 26,Sussex,38.541618,-75.257364,cao tốc/khác,https://video.deldot.gov:443/live/SCAM165.stream/playlist.m3u8,Active
+DelDOT,SCAM166,US 113 @ DE 16,Sussex,38.806413,-75.439001,cao tốc/khác,https://video.deldot.gov:443/live/SCAM166.stream/playlist.m3u8,Active
+DelDOT,SCAM168,DE 1 NB @ NE FRONT STREET INTERCHANGE,Sussex,38.926358,-75.4131,cao tốc/khác,https://video.deldot.gov:443/live/SCAM168.stream/playlist.m3u8,Active
+DelDOT,SCAM169,DE 1 @ IRIB SOUTH PYLON TOP,Sussex,38.607766,-75.06355,cao tốc/khác,https://video.deldot.gov:443/live/SCAM169.stream/playlist.m3u8,Active
+DelDOT,SCAM170,DE 1 @ IRIB NORTH PYLON TOP,Sussex,38.608814,-75.063883,cao tốc/khác,https://video.deldot.gov:443/live/SCAM170.stream/playlist.m3u8,Unavailable
+DelDOT,SCAM174,US 9 @ DE 5,Sussex,38.725011,-75.285423,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM174.stream/playlist.m3u8,Active
+DelDOT,SCAM175,DE 24 @ BEEBE ROAD,Sussex,38.727181,-75.138921,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM175.stream/playlist.m3u8,Active
+DelDOT,SCAM176,DE 24 @ REHOBOTH MALL,Sussex,38.729573,-75.136095,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM176.stream/playlist.m3u8,Active
+DelDOT,SCAM177,DE 24 @ PLANTATION/WARRINGTON,Sussex,38.723641,-75.142638,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM177.stream/playlist.m3u8,Active
+DelDOT,SCAM178,US 9 @ SAND HILL RD,Sussex,38.699042,-75.368528,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM178.stream/playlist.m3u8,Active
+DelDOT,SCAM179,DE 24 EB @ STATE ST,Sussex,38.591743,-75.291297,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM179.stream/playlist.m3u8,Active
+DelDOT,SCAM180,DE 24 WB @ STATE ST,Sussex,38.591927,-75.291938,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM180.stream/playlist.m3u8,Active
+DelDOT,SCAM181,DE 24 @ DE 5/23 (ROAD 22),Sussex,38.635682,-75.194284,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM181.stream/playlist.m3u8,Active
+DelDOT,SCAM182,US 9 (KINGS HWY) @ CLAY RD,Sussex,38.751993,-75.150068,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM182.stream/playlist.m3u8,Active
+DelDOT,SCAM183,US 9 @ PARK AVE,Sussex,38.706419,-75.34265,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM183.stream/playlist.m3u8,Active
+DelDOT,SCAM184,US 113 @ DEER FOREST RD/E REDD,Sussex,38.739088,-75.424324,cao tốc/khác,https://video.deldot.gov:443/live/SCAM184.stream/playlist.m3u8,Active
+DelDOT,SCAM187,US 9 @ DE 1/US 9/DE 23 CONNECTOR,Sussex,38.747328,-75.176098,cao tốc/khác,https://video.deldot.gov:443/live/SCAM187.stream/playlist.m3u8,Active
+DelDOT,SCAM188,US 13 @ DE 24,Sussex,38.554962,-75.556268,cao tốc/khác,https://video.deldot.gov:443/live/SCAM188.stream/playlist.m3u8,Active
+DelDOT,SCAM189,US 13 @ US 9,Sussex,38.570306,-75.563041,cao tốc/khác,https://video.deldot.gov:443/live/SCAM189.stream/playlist.m3u8,Active
+DelDOT,SCAM190,US 113 @ DE 54,Sussex,38.463278,-75.233983,cao tốc/khác,https://video.deldot.gov:443/live/SCAM190.stream/playlist.m3u8,Active
+DelDOT,SCAM191,US 13 @ DE 54,Sussex,38.455888,-75.557932,cao tốc/khác,https://video.deldot.gov:443/live/SCAM191.stream/playlist.m3u8,Active
+DelDOT,SCAM192,DE 24 @ ROBINSONVILLE RD/ANGOLA RD,Sussex,38.67743,-75.18322,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM192.stream/playlist.m3u8,Active
+DelDOT,SCAM193,DE 24 @ MOUNT JOY RD,Sussex,38.614379,-75.202328,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM193.stream/playlist.m3u8,Active
+DelDOT,SCAM194,DE 24 @ RD 279 (PEDDLERS VILLAGE),Sussex,38.699952,-75.169262,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM194.stream/playlist.m3u8,Active
+DelDOT,SCAM195,DE 24 @ AUTUMN RD,Sussex,38.626692,-75.196379,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM195.stream/playlist.m3u8,Active
+DelDOT,SCAM196,DE 24 @ BEACON MIDDLE SCHOOL,Sussex,38.714494,-75.151335,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM196.stream/playlist.m3u8,Active
+DelDOT,SCAM198,DE 24 @ HOLLYMOUNT RD,Sussex,38.668336,-75.188861,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM198.stream/playlist.m3u8,Active
+DelDOT,SCAM199,DE 1 @ SPRING LAKE DR,Sussex,38.70535,-75.086658,cao tốc/khác,https://video.deldot.gov:443/live/SCAM199.stream/playlist.m3u8,Active
+DelDOT,SCAM200,DE 1 @ BELLEVUE ST,Sussex,38.694367,-75.075185,cao tốc/khác,https://video.deldot.gov:443/live/SCAM200.stream/playlist.m3u8,Active
+DelDOT,SCAM201,US 113 SB @ DE 20 INTERCHANGE,Sussex,38.599962,-75.318478,cao tốc/khác,https://video.deldot.gov:443/live/SCAM201.stream/playlist.m3u8,Active
+DelDOT,SCAM202,DE 54 @ LINCOLN AVE,Sussex,38.456103,-75.071248,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM202.stream/playlist.m3u8,Active
+DelDOT,SCAM203,DE 1 @ READ ST,Sussex,38.691899,-75.074529,cao tốc/khác,https://video.deldot.gov:443/live/SCAM203.stream/playlist.m3u8,Active
+DelDOT,SCAM204,DE 1 @ RD 360,Sussex,38.55559,-75.060266,cao tốc/khác,https://video.deldot.gov:443/live/SCAM204.stream/playlist.m3u8,Active
+DelDOT,SCAM205,DE 24 @ BUS 24/HOLLYVILLE RD,Sussex,38.602748,-75.282386,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM205.stream/playlist.m3u8,Active
+DelDOT,SCAM206,US 113 @ GOVERNOR STOCKLEY RD,Sussex,38.633555,-75.350038,cao tốc/khác,https://video.deldot.gov:443/live/SCAM206.stream/playlist.m3u8,Active
+DelDOT,SCAM207,US 113 @ AVENUE OF HONOR,Sussex,38.618322,-75.335116,cao tốc/khác,https://video.deldot.gov:443/live/SCAM207.stream/playlist.m3u8,Active
+DelDOT,SCAM208,DE 1 @ REHOBOTH MALL,Sussex,38.729788,-75.131065,cao tốc/khác,https://video.deldot.gov:443/live/SCAM208.stream/playlist.m3u8,Active
+DelDOT,SCAM209,US 113 @ MASON DIXON SHOPPING,Sussex,38.459058,-75.233578,cao tốc/khác,https://video.deldot.gov:443/live/SCAM209.stream/playlist.m3u8,Active
+DelDOT,SCAM210,US 113 @ HOSIER ST,Sussex,38.456175,-75.233019,cao tốc/khác,https://video.deldot.gov:443/live/SCAM210.stream/playlist.m3u8,Active
+DelDOT,SCAM211,US 9 @ MINOS CONAWAY RD/LAKEVIEW BLVD,Sussex,38.739222,-75.205792,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM211.stream/playlist.m3u8,Active
+DelDOT,SCAM213,US 9 @ MONROE AVE,Sussex,38.768018,-75.139098,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM213.stream/playlist.m3u8,Active
+DelDOT,SCAM214,DE 1 BUSINESS (S REHOBOTH @ SO,Sussex,38.916672,-75.416895,cao tốc/khác,https://video.deldot.gov:443/live/SCAM214.stream/playlist.m3u8,Active
+DelDOT,SCAM215,US 13 SB @ DE 16,Sussex,38.806175,-75.585208,cao tốc/khác,https://video.deldot.gov:443/live/SCAM215.stream/playlist.m3u8,Active
+DelDOT,SCAM222,DE 16 (BEACH HIGHWAY) @ MULBERRY ST,Sussex,38.787832,-75.318832,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM222.stream/playlist.m3u8,Active
+DelDOT,SCAM226,US 9 @ NASSAU COMMONS BLVD,Sussex,38.74392,-75.186202,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM226.stream/playlist.m3u8,Active
+DelDOT,SCAM227,MAIN STREET @ IRON BRANCH RD,Sussex,38.553804,-75.249307,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM227.stream/playlist.m3u8,Active
+DelDOT,SCAM228,SAVANNAH RD (BUS. US 9) @ WESCOATS RD,Sussex,38.752023,-75.162781,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM228.stream/playlist.m3u8,Active
+DelDOT,SCAM229,DE 1 @ YORK RD/LOGAN ST,Sussex,38.509162,-75.054624,cao tốc/khác,https://video.deldot.gov:443/live/SCAM229.stream/playlist.m3u8,Active
+DelDOT,SCAM230,DE 1 @ LAYTON DR,Sussex,38.515475,-75.055085,cao tốc/khác,https://video.deldot.gov:443/live/SCAM230.stream/playlist.m3u8,Active
+DelDOT,SCAM231,DE 1 @ EVERGREEN RD,Sussex,38.520496,-75.054976,cao tốc/khác,https://video.deldot.gov:443/live/SCAM231.stream/playlist.m3u8,Active
+DelDOT,SCAM233,US 9 (KINGS HWY) @ GILLS NECK,Sussex,38.755437,-75.148264,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM233.stream/playlist.m3u8,Active
+DelDOT,SCAM234,US 113 @ DE 36 (SHAWNEE RD),Sussex,38.901546,-75.44007,cao tốc/khác,https://video.deldot.gov:443/live/SCAM234.stream/playlist.m3u8,Active
+DelDOT,SCAM235,DE 1 SB @ EAGLE CREST RD,Sussex,38.77529,-75.226621,cao tốc/khác,https://video.deldot.gov:443/live/SCAM235.stream/playlist.m3u8,Active
+DelDOT,SCAM236,DE 24 @ PLANTATION LAKES BLVD,Sussex,38.581861,-75.311759,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM236.stream/playlist.m3u8,Active
+DelDOT,SCAM237,DE 26 (GARFIELD PKWY) @ KENT AVE,Sussex,38.538549,-75.061689,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM237.stream/playlist.m3u8,Active
+DelDOT,SCAM243,DE 1 (COASTAL HWY) @ HOLLAND GLADE RD,Sussex,38.716626,-75.110733,cao tốc/khác,https://video.deldot.gov:443/live/SCAM243.stream/playlist.m3u8,Active
+DelDOT,SCAM247,US 9 (SAVANNAH RD) @ FRONT ST,Sussex,38.775368,-75.138072,"giao lộ (có đèn, cần xác nhận bằng mắt)",https://video.deldot.gov:443/live/SCAM247.stream/playlist.m3u8,Active

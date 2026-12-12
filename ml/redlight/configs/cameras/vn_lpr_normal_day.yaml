@@ -1,0 +1,19 @@
+# Close-up overhead rear-angle LPR lane camera (Vietnam daytime negative control, 1488x836).
+# Vehicles stop and wait behind stop line during red phase (0 violations).
+camera_id: vn-lpr-normal-day
+name: "TP.HCM - đối chứng âm dừng đèn đỏ rõ biển số"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: lane-wait
+    stop_line: [[0.250, 0.140], [0.900, 0.140]]
+    before_point: [0.550, 0.720]
+    approach_polygon: [[0.220, 0.990], [0.250, 0.100], [0.920, 0.100], [0.950, 0.990]]
+    light_schedule:
+      - {t_start: 0.0, t_end: 20.0, state: red}
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

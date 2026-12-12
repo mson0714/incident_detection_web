@@ -34,11 +34,11 @@ Mã hồ sơ là SHA-256 của loại sự kiện, SHA-256 nội dung clip, mã 
 
 Mở ba cửa sổ PowerShell, giữ chúng chạy khi dùng trang. Các lệnh dùng môi trường Python và dependencies của web đã có trên máy.
 
-**1. Worker model** (trọng số mặc định: `models/vehicle/best.pt` và `models/light/best.pt`):
+**1. Worker model** (chạy độc lập từ `ml/redlight/` trong repo `web`; tự tìm trọng số tại `ml/models/redlight/vehicle/best.pt` và `ml/models/redlight/light/best.pt`, hoặc thư mục anh em `../red_light_ai/models/`, hoặc qua `REDLIGHT_VEHICLE_MODEL` / `REDLIGHT_LIGHT_MODEL`):
 
 ```powershell
-cd D:\DoAnTotNghiep\red_light_ai
-.\.venv\Scripts\python.exe -m uvicorn redlight.service:app --app-dir src --host 127.0.0.1 --port 8091
+cd D:\DoAnTotNghiep\web
+powershell -NoProfile -File scripts/run-redlight-worker.ps1
 ```
 
 **2. Database và hàng đợi riêng của Red Light:**

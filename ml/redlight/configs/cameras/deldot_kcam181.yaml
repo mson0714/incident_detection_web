@@ -1,0 +1,12 @@
+# KCAM181 | Recorded demo only: Mall-side entry stop bar beside striped crossing. Confirm the phase before operational use.
+camera_id: deldot_kcam181
+name: "Delaware · Bay Rd / Blue Hen Mall"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.68625,0.80222],[0.7575,0.65111]]
+    before_point: [0.8775,0.73111]
+    approach_polygon: [[0.6225,0.78444],[0.72625,0.59556],[0.99625,0.68444],[0.99625,0.94667]]
+    light_roi: [0.28625,0.24889,0.3175,0.32444]
+light:
+  hsv_fallback: false

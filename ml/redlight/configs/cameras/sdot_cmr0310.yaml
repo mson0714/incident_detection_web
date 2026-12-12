@@ -1,0 +1,12 @@
+# CMR-0310 | Recorded demo only: Proxy: near edge of the filmed crosswalk on the outbound lane; partly occluded by pole.
+camera_id: sdot_cmr0310
+name: "Seattle · 1st Ave / Yesler Way"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.38875,0.91778],[0.55625,0.98222]]
+    before_point: [0.44125,0.98889]
+    approach_polygon: [[0.3425,0.99778],[0.57,0.99556],[0.6875,0.60667],[0.52875,0.56]]
+    light_roi: [0.7275,0.34889,0.7625,0.48889]
+light:
+  hsv_fallback: false

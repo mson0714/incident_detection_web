@@ -1,0 +1,13 @@
+# Active demo camera: clear daytime fixed view with a visible stop bar and signal.
+# Source video: data/raw/silva_traffic_eval/video3.mp4 (evaluation-only, not Vietnamese CCTV).
+camera_id: silva-day-through
+name: "Silva - góc ban ngày, hướng đi thẳng"
+active: true
+approaches:
+  - id: through
+    stop_line: [[0.240, 0.561], [0.818, 0.635]]
+    before_point: [0.355, 0.877]
+    approach_polygon: [[0.0,0.780], [0.344,0.510], [0.876,0.565], [0.582,0.995], [0.0,0.995]]
+    light_roi: [0.571, 0.013, 0.610, 0.117]
+light:
+  hsv_fallback: true

@@ -1,0 +1,12 @@
+# Source IDs also exist in the web CCTV catalog. Coordinates are demo references,
+# not verified signal-to-lane associations. Always confirm against the live view.
+NCAM035: {profile: deldot_ncam035}
+KCAM184: {profile: deldot_kcam184}
+NCAM040: {profile: deldot_ncam040}
+CMR-0003: {profile: sdot_cmr0003}
+CMR-0310: {profile: sdot_cmr0310}
+CMR-0322: {points: [[0.55,0.69],[0.84,0.66],[0.76,0.86],[0.62,0.183],[0.66,0.26]]}
+CMR-0087: {points: [[0.49,0.69],[0.68,0.61],[0.70,0.88],[0.442,0.210],[0.471,0.297]]}
+CMR-0056: {points: [[0.365,0.72],[0.554,0.72],[0.47,0.92],[0.465,0.316],[0.503,0.418]]}
+CMR-0031: {points: [[0.50,0.370],[0.63,0.365],[0.58,0.60],[0.550,0.130],[0.585,0.192]]}
+CMR-0279: {points: [[0.64,0.695],[0.818,0.838],[0.66,0.935],[0.754,0.332],[0.799,0.466]]}

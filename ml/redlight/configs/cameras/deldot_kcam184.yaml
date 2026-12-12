@@ -1,0 +1,12 @@
+# KCAM184 | Recorded demo only: Distant junction: estimated stop position, not the pavement seam in the foreground.
+camera_id: deldot_kcam184
+name: "Delaware · Kenton Rd / Walker Rd"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.58625,0.23778],[0.63,0.24]]
+    before_point: [0.59,0.34444]
+    approach_polygon: [[0.53625,0.47778],[0.6025,0.45556],[0.64375,0.20444],[0.58875,0.20444]]
+    light_roi: [0.61625,0.09778,0.63875,0.14444]
+light:
+  hsv_fallback: false
