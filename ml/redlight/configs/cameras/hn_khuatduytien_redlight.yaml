@@ -1,0 +1,20 @@
+# Real Hanoi intersection (Khuat Duy Tien - Nguyen Trai), 1808x1016 cropped 16:9.
+# Stop line placed at the front edge of the stop queue / divider end; light_roi centered on the 3-lens signal.
+camera_id: hn-khuatduytien-redlight
+name: "Hà Nội · Khuất Duy Tiến – Nguyễn Trãi (đèn đỏ thật + biển số)"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: through
+    stop_line: [[0.360, 0.535], [0.765, 0.505]]
+    before_point: [0.450, 0.750]
+    approach_polygon: [[0.100, 0.820], [0.360, 0.465], [0.775, 0.445], [0.680, 0.820]]
+    light_roi: [0.810, 0.098, 0.840, 0.210]
+light:
+  hsv_fallback: true
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

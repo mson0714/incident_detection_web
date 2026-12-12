@@ -1,0 +1,12 @@
+# KCAM031 | Recorded demo only: Painted stop bar on lower-left entry. Signal-to-lane association is provisional.
+camera_id: deldot_kcam031
+name: "Delaware · DE 8 / Saulsbury Rd"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.155,0.68667],[0.22,0.99778]]
+    before_point: [0.0825,0.89556]
+    approach_polygon: [[0,0.78],[0.16,0.67111],[0.3125,0.99556],[0,0.99556]]
+    light_roi: [0.11375,0.46889,0.14375,0.52667]
+light:
+  hsv_fallback: false

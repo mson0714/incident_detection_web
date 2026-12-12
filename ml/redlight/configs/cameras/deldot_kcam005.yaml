@@ -1,0 +1,12 @@
+# KCAM005 | Recorded demo only: Painted stop bar on upper-left approach beside the splitter island; phase association provisional.
+camera_id: deldot_kcam005
+name: "Delaware · West Dover Connector"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.27,0.80667],[0.365,0.77111]]
+    before_point: [0.22125,0.65556]
+    approach_polygon: [[0.14,0.6],[0.2525,0.54444],[0.41125,0.82444],[0.2725,0.88222]]
+    light_roi: [0.86625,0.79778,0.9,0.86889]
+light:
+  hsv_fallback: false

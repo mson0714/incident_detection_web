@@ -1,0 +1,20 @@
+# Close-up elevated rear-angle LPR lane camera (An Giang daytime 1080p).
+# Demonstrates green->red phase transition with razor-sharp Vietnamese motorbike & truck plates.
+camera_id: vn-lpr-angiang-phase
+name: "An Giang - góc cao rõ biển số (chuyển pha Xanh -> Đỏ)"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: lane-main
+    stop_line: [[0.220, 0.440], [0.740, 0.480]]
+    before_point: [0.400, 0.850]
+    approach_polygon: [[0.020, 0.990], [0.220, 0.360], [0.760, 0.400], [0.650, 0.990]]
+    light_schedule:
+      - {t_start: 0.0, t_end: 10.0, state: green}
+      - {t_start: 10.0, t_end: 25.0, state: red}
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

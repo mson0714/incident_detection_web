@@ -1,0 +1,12 @@
+# NCAM040 | Recorded demo only: Distant intersection, reference line estimated at the waiting position.
+camera_id: deldot_ncam040
+name: "Delaware · DE 7 / DE 4 Morgan"
+active: true
+approaches:
+  - id: entry
+    stop_line: [[0.56125,0.22222],[0.62625,0.22444]]
+    before_point: [0.5725,0.28222]
+    approach_polygon: [[0.4425,0.40667],[0.58875,0.40667],[0.64375,0.2],[0.565,0.19778]]
+    light_roi: [0.54875,0.12444,0.57,0.16222]
+light:
+  hsv_fallback: false

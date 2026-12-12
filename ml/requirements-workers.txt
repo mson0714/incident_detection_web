@@ -1,0 +1,18 @@
+# Standalone Python dependencies for AirScope Helmet + Red Light FastAPI workers.
+# Install PyTorch (CPU or matching CUDA wheel) first, for example:
+#   CPU:      pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   CUDA 12.6: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# Then install this file:
+#   pip install -r ml/requirements-workers.txt
+
+ultralytics>=8.3.116
+numpy>=1.26
+opencv-python>=4.9
+Pillow>=10.2
+PyYAML>=6.0
+scipy>=1.11
+lapx>=0.5
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+httpx>=0.27

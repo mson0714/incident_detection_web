@@ -1,0 +1,13 @@
+# Nighttime rear-angle elevated intersection camera with visible stop bar and bright red->green signal.
+# Source video: data/raw/silva_traffic_eval/rlr_occasions.mp4 (t=115..131s, CC BY 4.0)
+camera_id: silva-night-through
+name: "Silva - góc cao phía sau ban đêm"
+active: true
+approaches:
+  - id: through
+    stop_line: [[0.180, 0.650], [0.960, 0.680]]
+    before_point: [0.450, 0.900]
+    approach_polygon: [[0.020, 0.990], [0.180, 0.620], [0.980, 0.650], [0.800, 0.990]]
+    light_roi: [0.685, 0.060, 0.730, 0.175]
+light:
+  hsv_fallback: true

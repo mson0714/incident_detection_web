@@ -1,0 +1,20 @@
+# Real Hanoi intersection (Quang Trung - Chu Van An), 1808x1016 cropped 16:9.
+# Stop line covers ONLY through lanes (left/center), excluding the green right-turn arrow lane on the right.
+camera_id: hn-quangtrung-redlight
+name: "Hà Nội · Quang Trung – Chu Văn An (đèn đỏ thật + biển số)"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: through
+    stop_line: [[0.140, 0.815], [0.640, 0.895]]
+    before_point: [0.350, 0.965]
+    approach_polygon: [[0.080, 0.995], [0.140, 0.720], [0.650, 0.780], [0.640, 0.995]]
+    light_roi: [0.885, 0.175, 0.942, 0.375]
+light:
+  hsv_fallback: true
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

@@ -1,0 +1,20 @@
+# Real Hanoi intersection (Le Duc Tho - Ham Nghi), 1808x1016 cropped 16:9.
+# Stop line aligned along the far edge of the zebra crosswalk before cross-traffic; light_roi centered on 3-lens signal.
+camera_id: hn-leductho-redlight
+name: "Hà Nội · Lê Đức Thọ – Hàm Nghi (đèn đỏ thật + biển số)"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: through
+    stop_line: [[0.230, 0.608], [0.850, 0.598]]
+    before_point: [0.450, 0.840]
+    approach_polygon: [[0.040, 0.960], [0.230, 0.560], [0.865, 0.555], [0.850, 0.960]]
+    light_roi: [0.892, 0.215, 0.928, 0.340]
+light:
+  hsv_fallback: true
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

@@ -1,0 +1,20 @@
+# Close-up overhead rear-angle IR LPR stop-bar camera (Vietnam nighttime 1080p).
+# Stop line aligned directly on painted white stop bar before crosswalk.
+camera_id: vn-lpr-night-ir
+name: "TP.HCM - vạch dừng ban đêm hồng ngoại rõ biển số"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: lane-right
+    stop_line: [[0.440, 0.490], [0.880, 0.490]]
+    before_point: [0.650, 0.880]
+    approach_polygon: [[0.420, 0.990], [0.430, 0.350], [0.900, 0.350], [0.950, 0.990]]
+    light_schedule:
+      - {t_start: 0.0, t_end: 8.0, state: red}
+      - {t_start: 8.0, t_end: 20.0, state: green}
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

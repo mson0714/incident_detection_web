@@ -1,0 +1,20 @@
+# Close-up overhead rear-angle LPR crosswalk camera (Vietnam daytime, 1440x810).
+# Optical FOV focuses on stop bar & license plates; signal phase synced via controller schedule.
+camera_id: vn-lpr-crosswalk-day
+name: "TP.HCM - góc sau vạch bộ hành rõ biển số (ban ngày)"
+active: true
+vehicle_imgsz: 800
+vehicle_conf: 0.35
+approaches:
+  - id: lane-outbound
+    stop_line: [[0.050, 0.230], [0.880, 0.260]]
+    before_point: [0.450, 0.780]
+    approach_polygon: [[0.020, 0.990], [0.050, 0.200], [0.890, 0.230], [0.760, 0.990]]
+    light_schedule:
+      - {t_start: 0.0, t_end: 4.5, state: red}
+      - {t_start: 4.5, t_end: 20.0, state: green}
+rules:
+  min_track_frames: 5
+  min_before_frames: 2
+  cross_margin: 0.004
+  report_classes: [motorcycle, car, bus, truck]

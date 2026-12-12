@@ -1,0 +1,13 @@
+# Clean daytime elevated intersection negative-control camera (0 violations).
+# Source video: data/raw/vntraffic/AICC22-Custom/AICC22-Custom_Original-video.mp4
+camera_id: aicc22-day-normal
+name: "AICC22 - ngã tư ban ngày (đối chứng âm)"
+active: true
+approaches:
+  - id: oncoming
+    stop_line: [[0.495, 0.345], [0.645, 0.365]]
+    before_point: [0.520, 0.220]
+    approach_polygon: [[0.415, 0.140], [0.580, 0.175], [0.665, 0.420], [0.460, 0.400]]
+    light_roi: [0.942, 0.165, 0.972, 0.250]
+light:
+  hsv_fallback: true
