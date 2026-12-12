@@ -26,6 +26,13 @@ yarn-error.log
 /data/
 /ml/models/*
 !/ml/models/.gitkeep
+!/ml/models/helmet/
+!/ml/models/helmet/best.pt
+!/ml/models/redlight/
+!/ml/models/redlight/vehicle/
+!/ml/models/redlight/vehicle/best.pt
+!/ml/models/redlight/light/
+!/ml/models/redlight/light/best.pt
 __pycache__/
 *.pyc
 .venv/
