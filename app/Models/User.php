@@ -35,6 +35,14 @@ class User extends Authenticatable
 
     public const INTERNAL_ROLES = ['operator', 'admin'];
 
+    /** Shown next to the user's name. Operators review and annotate; only admins may delete. */
+    public const ROLE_LABELS = ['operator' => 'Người vận hành', 'admin' => 'Quản trị'];
+
+    public function isAdmin(): bool
+    {
+        return $this->is_active && $this->role === 'admin';
+    }
+
     public function canOperate(): bool
     {
         return $this->is_active && in_array($this->role, self::INTERNAL_ROLES, true);

@@ -18,6 +18,8 @@ Route::redirect('/van-hanh/no-helmet', '/dashboard?clip=1#incident-helmet');
 
 Route::get('/dang-nhap', [OperatorSessionController::class, 'create'])->name('login');
 Route::post('/dang-nhap', [OperatorSessionController::class, 'store'])->middleware('throttle:8,1');
+Route::get('/dang-ky', [\App\Http\Controllers\RegisterController::class, 'create'])->name('register');
+Route::post('/dang-ky', [\App\Http\Controllers\RegisterController::class, 'store'])->middleware('throttle:5,1');
 Route::post('/dang-xuat', [OperatorSessionController::class, 'destroy'])->name('logout');
 
 $operators = ['auth', 'can:operate-redlight', 'cache.headers:private;no_store'];
@@ -33,6 +35,7 @@ Route::prefix('van-hanh')->middleware($operators)->group(function () {
         Route::get('anh', 'evidence')->name('ops.evidence');
         Route::post('xac-minh', 'review')->name('ops.review');
         Route::post('ghi-chu', 'note')->name('ops.note');
+        Route::delete('/', 'destroy')->middleware('can:admin')->name('ops.destroy');
     });
 });
 

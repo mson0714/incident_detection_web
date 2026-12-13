@@ -67,6 +67,13 @@
             </li>
         @empty<li>Chưa có thao tác của người vận hành.</li>@endforelse</ol>
         @include('operations.pager', ['items' => $actions])
+        @can('admin')
+            <h2 class="ops-subheading">Quản trị</h2>
+            <form method="post" action="{{ route('ops.destroy', $event) }}" class="ops-stack" onsubmit="return confirm('Xóa vĩnh viễn hồ sơ này cùng nhật ký xác minh? Không thể hoàn tác.')">@csrf @method('DELETE')
+                <p class="ops-hint">Xóa hồ sơ, nhật ký xử lý và ảnh bằng chứng riêng của sự kiện. Chỉ tài khoản quản trị thấy nút này.</p>
+                <button>Xóa hồ sơ</button>
+            </form>
+        @endcan
     </section>
 </div>
 @endsection

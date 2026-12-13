@@ -65,6 +65,21 @@ class TrafficReviewController extends Controller
         return redirect()->route('ops.show', $event)->with('success', 'Đã lưu kết quả xác minh.');
     }
 
+    /** Admin only (route middleware can:admin): removes the event, its review log and its own evidence image. */
+    public function destroy(TrafficEvent $event)
+    {
+        $path = $event->evidencePath();
+        DB::transaction(function () use ($event) {
+            $event->actions()->delete();
+            $event->delete();
+        });
+        // Red-light clip runs and helmet runs keep one evidence folder per run, shared with other events or reports.
+        if (in_array($event->event_type, ['traffic_accident', 'flood'], true) || str_starts_with($path, 'redlight-live/')) {
+            Storage::disk('local')->delete($path);
+        }
+        return redirect()->route('ops.events')->with('success', 'Đã xóa hồ sơ '.$event->camera.'.');
+    }
+
     public function note(Request $request, TrafficEvent $event)
     {
         $input = $request->validate(['note' => 'required|string|max:1000'], ['note.required' => 'Ghi chú không được để trống.']);

@@ -11,6 +11,7 @@ npm install
 copy .env.example .env              # nếu chưa có .env
 php artisan key:generate
 php artisan migrate
+php artisan db:seed                 # tạo tài khoản quản trị cố định
 npm run build
 ```
 
@@ -36,6 +37,17 @@ Tạo một token: `py -3.12 -c "import secrets; print(secrets.token_hex(32))"`.
 
 Weights đã có trong repo: `ml/models/accident/x3d_tiles_best.pt`, `ml/models/helmet/best.pt`, `ml/models/redlight/{vehicle,light}/best.pt`. Lần đầu bật, worker Tai nạn tải mã X3D (torch.hub) và worker Ngập lụt tải CLIP (HuggingFace): cần mạng.
 
+### Tài khoản
+
+| Vai trò | Cách có | Quyền |
+|---|---|---|
+| Quản trị | `php artisan db:seed` tạo sẵn; email và mật khẩu ở `database/seeders/AdminUserSeeder.php` | mọi quyền của người vận hành, thêm nút "Xóa hồ sơ" trên trang chi tiết cảnh báo |
+| Người vận hành | tự đăng ký tại `/dang-ky` | xem camera, bật model, xem bằng chứng, xác minh (Xác nhận / Báo nhầm), ghi chú; không xóa được |
+
+Tài khoản quản trị cố định chỉ dùng cho máy local và demo; máy nào mở ra ngoài mạng thì đổi mật khẩu.
+
+Video test, ảnh mẫu và kết quả model của các trang chi tiết đã có sẵn trong repo (`public/media`). Lịch sử sự kiện nằm trong MySQL của từng máy: máy mới bắt đầu với kho cảnh báo trống, có sự kiện khi bật model trên camera.
+
 ## 2. Bật web và worker
 
 ```powershell
@@ -56,7 +68,7 @@ Script tự đọc token từ `.env`. Nếu `python` của máy không phải 3.
 **Máy 8 GB RAM chỉ nên bật 1–2 worker cùng lúc.** Demo lần lượt từng model, tắt worker (Ctrl+C) trước khi sang model sau. Thiếu RAM thì worker báo lỗi kiểu "Insufficient memory" hoặc "scan worker failed".
 
 Trước buổi demo:
-- Đăng nhập vận hành tại `/dang-nhap`. Chưa đăng nhập thì không bật được model trên camera và không có popup.
+- Đăng nhập tại `/dang-nhap` (tài khoản quản trị hoặc người vận hành tự đăng ký). Chưa đăng nhập thì không bật được model trên camera và không có popup.
 - Bấm vào trang một lần để trình duyệt cho phát âm báo của popup.
 - Cần mạng để xem camera (Seattle, DelDOT, YouTube). Camera ở Mỹ: buổi tối giờ Việt Nam là ban ngày ở đó.
 
@@ -96,7 +108,7 @@ Trước buổi demo:
 
 ## 9. Lịch sử sự kiện (1 phút)
 
-- Menu "Lịch sử sự kiện" (hoặc link "Lịch sử …" trên trang từng model): hồ sơ của cả 4 model ở chung một kho; lọc theo loại, nguồn, trạng thái; mở hồ sơ để xem bằng chứng và nhật ký xác minh.
+- Menu "Lịch sử sự kiện" (hoặc link "Lịch sử …" trên trang từng model): hồ sơ của cả 4 model ở chung một kho; lọc theo loại, nguồn, trạng thái; mở hồ sơ để xem bằng chứng và nhật ký xác minh. Đăng nhập bằng tài khoản quản trị để thấy nút "Xóa hồ sơ"; người vận hành không có nút này.
 
 ## Câu hỏi thường gặp
 
