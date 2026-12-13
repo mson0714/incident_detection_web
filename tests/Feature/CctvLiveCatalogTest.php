@@ -57,7 +57,7 @@ class CctvLiveCatalogTest extends TestCase
     {
         $response = $this->getJson('/api/cctv')->assertOk();
         $meta = $response->json('meta');
-        $this->assertSame(766, $meta['catalog_total']);
+        $this->assertSame(767, $meta['catalog_total']);
         $first = $response->json('data.0');
         $this->assertSame('video', $first['feed']);
         $this->assertSame('public_live', $first['status']);

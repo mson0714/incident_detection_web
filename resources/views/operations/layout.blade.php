@@ -12,7 +12,7 @@
     <header class="ops-bar"><div>
         <a class="ops-brand" href="/dashboard">AIRSCOPE <span>/ VẬN HÀNH</span></a>
         @can('operate-redlight')
-            <nav><a href="{{ route('ops.events') }}">Kho cảnh báo</a> · <a href="/van-hanh/no-helmet">No Helmet</a> · <a href="{{ route('ops.analyze') }}">Red Light</a></nav>
+            <nav><a href="{{ route('ops.events') }}">Kho cảnh báo</a> · <a href="/dashboard#incident-accident">Tai nạn</a> · <a href="{{ route('ops.analyze') }}">Red Light</a> · <a href="/van-hanh/no-helmet">No Helmet</a> · <a href="/dashboard#incident-flood">Ngập lụt</a></nav>
             <form method="post" action="{{ route('logout') }}">@csrf <span>{{ auth()->user()->name }}</span><button>Đăng xuất</button></form>
         @endcan
     </div></header>

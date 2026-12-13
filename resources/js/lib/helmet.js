@@ -61,3 +61,24 @@ export function helmetEvidenceUrl(id) {
 }
 
 export const helmetSampleUrl = `${api}/sample`;
+
+/** Background detection on an assigned camera (the Helmet worker's live session). */
+export async function helmetLiveStatus() {
+    const response = await fetch(`${api}/live`, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    return (await jsonResponse(response, 'Không đọc được trạng thái worker Helmet.')).data;
+}
+
+export async function startHelmetLive(camera) {
+    const response = await fetch(`${api}/live`, {
+        method: 'POST', body: JSON.stringify({ camera }),
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...csrfHeaders() },
+    });
+    return jsonResponse(response, 'Worker không bật được phát hiện trên camera này.');
+}
+
+export async function stopHelmetLive() {
+    const response = await fetch(`${api}/live`, { method: 'DELETE', headers: { Accept: 'application/json', ...csrfHeaders() } });
+    return jsonResponse(response, 'Không dừng được worker Helmet.');
+}
+
+export const helmetLiveFrameUrl = (tick) => `${api}/live/frame?t=${tick}`;

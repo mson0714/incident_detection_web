@@ -110,6 +110,13 @@ class HelmetController extends Controller
         if ($source === 'sample') {
             $camera = $registeredSample['camera'];
         }
+
+        return $this->record($request, $worker, $health, $path, $name, $camera, $source, $imageHash);
+    }
+
+    private function record(Request $request, HelmetWorker $worker, array $health, string $path, string $name,
+        string $camera, string $source, string $imageHash): JsonResponse
+    {
         $key = [
             'owner' => $this->owner($request),
             'image_sha256' => $imageHash,

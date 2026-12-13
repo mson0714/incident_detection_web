@@ -2,10 +2,10 @@
 @section('title', 'Kho cảnh báo giao thông')
 @section('content')
 <div class="ops-heading"><div>
-    <p class="ops-kicker">RED LIGHT + NO HELMET / KHO XÁC MINH</p>
+    <p class="ops-kicker">TAI NẠN · RED LIGHT · NO HELMET · NGẬP LỤT / KHO XÁC MINH</p>
     <h1>Cảnh báo giao thông</h1>
-    <p>Ứng viên từ clip Red Light và ảnh No Helmet đã phân tích. Mọi kết quả đều cần người vận hành xác minh.</p>
-</div><div><a class="ops-primary" href="{{ route('ops.analyze') }}">Phân tích Red Light</a> <a href="/van-hanh/no-helmet">Phân tích No Helmet</a></div></div>
+    <p>Ứng viên do model gửi về: Tai nạn từ camera trực tiếp, Red Light từ camera hoặc clip, No Helmet từ ảnh. Mọi kết quả đều cần người vận hành xác minh. Ngập lụt chưa có model nên chưa có hồ sơ ở đây.</p>
+</div><div><a class="ops-primary" href="/dashboard#incident-accident">Trang Tai nạn</a> <a href="{{ route('ops.analyze') }}">Phân tích Red Light</a> <a href="/van-hanh/no-helmet">Phân tích No Helmet</a> <a href="/dashboard#incident-flood">Trang Ngập lụt</a></div></div>
 <form class="ops-filters" method="get" action="{{ route('ops.events') }}">
     <label>Loại cảnh báo<select name="type"><option value="">Tất cả loại</option>
         @foreach (\App\Models\TrafficEvent::TYPES as $value => $label)<option value="{{ $value }}" @selected(($filters['type'] ?? '') === $value)>{{ $label }}</option>@endforeach
@@ -13,7 +13,7 @@
     <label>Trạng thái<select name="status"><option value="">Tất cả trạng thái</option>
         @foreach (\App\Models\TrafficEvent::STATUSES as $value => $label)<option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ $label }}</option>@endforeach
     </select></label>
-    <label>Loại nguồn<select name="source"><option value="">Tất cả clip</option>
+    <label>Loại nguồn<select name="source"><option value="">Tất cả nguồn</option>
         @foreach (\App\Models\TrafficEvent::SOURCES as $value => $label)<option value="{{ $value }}" @selected(($filters['source'] ?? '') === $value)>{{ $label }}</option>@endforeach
     </select></label>
     <label>Mã camera<input name="camera" value="{{ $filters['camera'] ?? '' }}" placeholder="Nhập chính xác mã camera" maxlength="200"></label>
@@ -23,11 +23,11 @@
     @forelse ($events as $event)
         <li><a href="{{ route('ops.show', $event) }}">
             <div><strong>{{ \App\Models\TrafficEvent::TYPES[$event->event_type] }} · {{ $event->camera }}</strong><code>{{ $event->worker_event_id }}</code></div>
-            <div><b>{{ $event->event_type === 'no_helmet' ? 'Vùng đầu cần xác minh' : number_format($event->video_time_ms / 1000, 2, ',', '.').' giây trong clip' }}</b><small>{{ $event->sourceLabel() }} · hồ sơ {{ substr($event->id, 0, 10) }}</small></div>
+            <div><b>{{ match ($event->event_type) { 'no_helmet' => 'Vùng đầu cần xác minh', 'traffic_accident' => 'Xác nhận ở giây '.number_format($event->video_time_ms / 1000, 1, ',', '.'), 'flood' => 'Xác nhận ngập ở giây '.number_format($event->video_time_ms / 1000, 0, ',', '.').' từ lúc mở camera', default => number_format($event->video_time_ms / 1000, 2, ',', '.').($event->source_kind === 'live' ? ' giây từ lúc mở camera' : ' giây trong clip') } }}</b><small>{{ $event->sourceLabel() }} · hồ sơ {{ substr($event->id, 0, 10) }}</small></div>
             <span class="ops-status" data-state="{{ $event->status }}">{{ \App\Models\TrafficEvent::STATUSES[$event->status] }}</span>
         </a></li>
     @empty
-        <li class="ops-empty">Không có cảnh báo phù hợp. Hãy đổi bộ lọc hoặc chạy một ảnh/clip mẫu.</li>
+        <li class="ops-empty">Không có cảnh báo phù hợp. Hãy đổi bộ lọc, bật phát hiện trên camera hoặc chạy một ảnh/clip mẫu.</li>
     @endforelse
 </ul>
 @include('operations.pager', ['items' => $events])

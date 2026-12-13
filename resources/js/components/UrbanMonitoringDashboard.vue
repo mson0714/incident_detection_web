@@ -2,6 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { redlightHealth } from '../lib/redlight';
 import { helmetHealth } from '../lib/helmet';
+import { accidentLiveStatus } from '../lib/accidentLive';
+import { floodLiveStatus } from '../lib/floodLive';
+import { assignedCameras, fetchMonitoringCameras, modelLabels } from '../lib/monitoringCameras';
 import { useUrbanResource } from '../composables/useUrbanResource';
 import CctvLiveViewer from './CctvLiveViewer.vue';
 import CameraOverviewMap from './CameraOverviewMap.vue';
@@ -10,39 +13,53 @@ import { eventTypes, formatDate, iconPaths as paths, isEventFeed, overviewCamera
 const props = defineProps({ canOperate: Boolean });
 defineEmits(['open-cctv', 'open-incident']);
 const view = ref('camera');
+const cameras = ref(overviewCameras);
 const camera = ref(overviewCameras[0]);
 const expanded = ref(null);
 const redlightReady = ref(null);
 const helmetReady = ref(null);
+const accidentWorker = ref(null);
 const redlightFeed = useUrbanResource('/api/v1/red-light/events', isEventFeed);
 const helmetFeed = useUrbanResource('/api/v1/helmet/events', isEventFeed);
 const accidentFeed = useUrbanResource('/api/v1/accident/events', isEventFeed);
+const floodFeed = useUrbanResource('/api/v1/flood/events', isEventFeed);
+const floodWorker = ref(null);
 let refreshTimer;
 onMounted(() => {
+    fetchMonitoringCameras().then((data) => {
+        const list = assignedCameras(data);
+        if (!list.length) return;
+        cameras.value = list;
+        camera.value = list.find((item) => item.id === camera.value?.id) ?? list[0];
+    }).catch(() => {});
     redlightHealth().then(h => { redlightReady.value = h.ready === true; }).catch(() => { redlightReady.value = false; });
     if (props.canOperate) {
         helmetHealth().then(h => { helmetReady.value = h.ready === true; }).catch(() => { helmetReady.value = false; });
+        accidentLiveStatus().then(s => { accidentWorker.value = s; }).catch(() => { accidentWorker.value = { available: false }; });
         redlightFeed.load();
         helmetFeed.load();
         accidentFeed.load();
+        floodFeed.load();
+        floodLiveStatus().then(s => { floodWorker.value = s; }).catch(() => { floodWorker.value = { available: false }; });
         refreshTimer = setInterval(() => {
             if (!redlightFeed.state.loading) redlightFeed.load(undefined, { clear: redlightFeed.state.error });
             if (!helmetFeed.state.loading) helmetFeed.load(undefined, { clear: helmetFeed.state.error });
             if (!accidentFeed.state.loading) accidentFeed.load(undefined, { clear: accidentFeed.state.error });
+            if (!floodFeed.state.loading) floodFeed.load(undefined, { clear: floodFeed.state.error });
         }, 15000);
     }
 });
 onBeforeUnmount(() => clearInterval(refreshTimer));
-const events = computed(() => [...(redlightFeed.state.data?.events ?? []), ...(helmetFeed.state.data?.events ?? []), ...(accidentFeed.state.data?.events ?? [])]
+const events = computed(() => [...(redlightFeed.state.data?.events ?? []), ...(helmetFeed.state.data?.events ?? []), ...(accidentFeed.state.data?.events ?? []), ...(floodFeed.state.data?.events ?? [])]
     .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at)).slice(0, 8));
-const feedsReady = computed(() => Boolean(redlightFeed.state.data && helmetFeed.state.data && accidentFeed.state.data));
-const feedError = computed(() => redlightFeed.state.error || helmetFeed.state.error || accidentFeed.state.error);
-const connectedCount = computed(() => Number(redlightReady.value === true) + Number(helmetReady.value === true));
-const cameraCount = overviewCameras.length;
+const feedsReady = computed(() => Boolean(redlightFeed.state.data && helmetFeed.state.data && accidentFeed.state.data && floodFeed.state.data));
+const feedError = computed(() => redlightFeed.state.error || helmetFeed.state.error || accidentFeed.state.error || floodFeed.state.error);
+const connectedCount = computed(() => ['accident', 'redlight', 'helmet', 'flood'].filter((type) => serviceReady(type) === true).length);
+const cameraCount = computed(() => cameras.value.length);
 const statusNames = { suspected: 'Nghi vấn', confirmed: 'Đã xác nhận', false_positive: 'Báo nhầm' };
-const feeds = { accident: accidentFeed, redlight: redlightFeed, helmet: helmetFeed };
-const eventNames = { traffic_accident: 'Tai nạn', no_helmet: 'No Helmet', red_light_violation: 'Red Light' };
-const eventColors = { traffic_accident: '#ff756f', no_helmet: '#f4a261', red_light_violation: '#e8cd74' };
+const feeds = { accident: accidentFeed, redlight: redlightFeed, helmet: helmetFeed, flood: floodFeed };
+const eventNames = { traffic_accident: 'Tai nạn', no_helmet: 'No Helmet', red_light_violation: 'Red Light', flood: 'Ngập lụt' };
+const eventColors = { traffic_accident: '#ff756f', no_helmet: '#f4a261', red_light_violation: '#e8cd74', flood: '#75b9f3' };
 const sourceNames = { sample: 'Clip mẫu', upload: 'Clip tải lên', live: 'Camera trực tiếp' };
 // Counts come from the server (last 24 h and awaiting review); a type with no feed has no number to show.
 function feedValue(type, key) {
@@ -62,25 +79,32 @@ function pendingText(type) {
 }
 const policyText = (type) => type.alert === 'popup' ? 'Popup cảnh báo' : 'Chỉ lưu lịch sử';
 function serviceReady(type) {
+    if (type === 'accident') return accidentWorker.value ? accidentWorker.value.available !== false : null;
+    if (type === 'flood') return floodWorker.value ? floodWorker.value.available !== false : null;
     return type === 'redlight' ? redlightReady.value : type === 'helmet' ? helmetReady.value : null;
 }
 function serviceText(type) {
     const ready = serviceReady(type);
-    // Accident has no worker to ping: it is "ready" once the event API answers; the model posts into it.
-    if (type === 'accident') return !props.canOperate ? 'Nội bộ' : accidentFeed.state.error ? 'API lỗi' : accidentFeed.state.data ? 'Nhận sự kiện qua API' : 'Đang kiểm tra';
+    if (type === 'accident' || type === 'flood') {
+        if (!props.canOperate) return 'Nội bộ';
+        const worker = type === 'flood' ? floodWorker.value : accidentWorker.value;
+        if (!worker) return 'Đang kiểm tra';
+        if (worker.available === false) return 'Worker chưa chạy';
+        return ['starting', 'running'].includes(worker.state) ? `Đang phát hiện · ${worker.camera}` : 'Worker sẵn sàng';
+    }
     if (!['redlight', 'helmet'].includes(type)) return 'Chờ kết nối';
     if (type === 'helmet' && !props.canOperate) return 'Nội bộ';
     return ready === null ? 'Đang kiểm tra' : ready ? 'Worker sẵn sàng' : 'Chưa sẵn sàng';
 }
 function selectCamera(id) {
-    camera.value = overviewCameras.find((item) => item.id === id) ?? overviewCameras[0];
+    camera.value = cameras.value.find((item) => item.id === id) ?? cameras.value[0];
     view.value = 'camera';
 }
 </script>
 
 <template>
     <div class="monitoring">
-        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Kho vận hành lưu ứng viên Tai nạn, Red Light (clip) và No Helmet (ảnh). Mọi kết quả cần người xem lại.</span></div>
+        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Cả 4 model chạy trên camera trực tiếp đã gắn cho từng model; Red Light còn nhận clip, No Helmet nhận ảnh. Mọi kết quả cần người xem lại.</span></div>
 
         <section aria-label="Tổng quan sự kiện">
             <div class="section-label"><span class="eyebrow">Tổng quan sự kiện</span></div>
@@ -95,7 +119,7 @@ function selectCamera(id) {
         </section>
 
         <section class="monitor-panel model-rail" aria-label="Bốn mô hình AI hỗ trợ quản lý đô thị">
-            <header class="monitor-panel-head"><div><span class="section-number">01 / AI CAPABILITY MAP</span><h2>4 mô hình AI · 1 trung tâm điều hành</h2></div><span class="model-rail-status">Red Light · CCTV trực tiếp</span></header>
+            <header class="monitor-panel-head"><div><span class="section-number">01 / AI CAPABILITY MAP</span><h2>4 mô hình AI · 1 trung tâm điều hành</h2></div><span class="model-rail-status">Tai nạn · Red Light · CCTV trực tiếp</span></header>
             <div class="model-rail-grid">
                 <button v-for="(type, index) in eventTypes" :key="type.id" class="model-card" :style="{ '--event-color': type.color, '--reveal-order': index }" @click="$emit('open-incident', type.id)">
                     <span class="model-card-index">0{{ index + 1 }}</span>
@@ -117,16 +141,16 @@ function selectCamera(id) {
             </header>
             <div class="observation-layout">
                 <div class="observation-stage">
-                    <div class="stage-heading"><strong>{{ view === 'camera' ? camera.name : 'Camera công khai' }}</strong><span>{{ view === 'camera' ? `CAM / ${camera.id}` : 'CAMERA LOCATIONS' }}</span></div>
+                    <div class="stage-heading"><strong>{{ view === 'camera' ? camera.name : 'Camera đã gắn model' }}</strong><span>{{ view === 'camera' ? `CAM / ${camera.id}` : 'CAMERA LOCATIONS' }}</span></div>
                     <CctvLiveViewer v-if="view === 'camera'" :key="camera.id" :camera="camera" />
-                    <CameraOverviewMap v-else :cameras="overviewCameras" @select="selectCamera" />
+                    <CameraOverviewMap v-else :cameras="cameras" @select="selectCamera" />
                 </div>
                 <aside class="camera-directory" aria-label="Camera quan sát nhanh">
-                    <div class="directory-heading">ĐIỂM QUAN SÁT <span>02</span></div>
-                    <button v-for="(item, index) in overviewCameras" :key="item.id" :class="{ selected: camera.id === item.id }" :aria-pressed="camera.id === item.id" @click="selectCamera(item.id)">
-                        <span class="camera-index">0{{ index + 1 }}</span><span><strong>{{ item.name }}</strong><small>{{ item.region }}</small><em>Video trực tiếp</em></span>
+                    <div class="directory-heading">CAMERA ĐÃ GẮN MODEL <span>{{ String(cameraCount).padStart(2, '0') }}</span></div>
+                    <button v-for="(item, index) in cameras" :key="item.id" :class="{ selected: camera.id === item.id }" :aria-pressed="camera.id === item.id" @click="selectCamera(item.id)">
+                        <span class="camera-index">0{{ index + 1 }}</span><span><strong>{{ item.name }}</strong><small>{{ item.region }}</small><em>{{ modelLabels[item.model] ?? 'Video trực tiếp' }}</em></span>
                     </button>
-                    <div class="directory-note"><span class="directory-rule"></span><p>Quan sát tại nguồn.<br>Chưa chạy nhận diện AI trên ảnh camera.</p></div>
+                    <div class="directory-note"><span class="directory-rule"></span><p>Mỗi camera phục vụ một model.<br>Bật phát hiện ở trang của model đó.</p></div>
                     <button class="all-cameras" @click="$emit('open-cctv')">Mở danh mục CCTV <span aria-hidden="true">↗</span></button>
                 </aside>
             </div>
@@ -162,7 +186,7 @@ function selectCamera(id) {
                 <div class="system-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg><span>Luồng chuẩn: CCTV → AI inference → cảnh báo → xác minh → nhật ký điều hành.<br>Chỉ Tai nạn và Ngập lụt hiện popup; Vượt đèn đỏ và Mũ bảo hiểm lưu lịch sử.</span></div>
             </section>
         </div>
-        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Red Light + No Helmet · kho xác minh nội bộ</span></footer>
+        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Tai nạn · Red Light · No Helmet · kho xác minh nội bộ</span></footer>
     </div>
 </template>
 

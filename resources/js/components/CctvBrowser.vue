@@ -2,11 +2,11 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useUrbanResource } from '../composables/useUrbanResource';
 import { catalogUrl, isLocalVideo } from '../lib/cctv';
-import CameraDetectPanel from './CameraDetectPanel.vue';
 import CctvLiveViewer from './CctvLiveViewer.vue';
-import { liveRequest } from '../lib/redlight';
+import { assignedLabel, modelLabels } from '../lib/monitoringCameras';
 
 defineProps({ canOperate: { type: Boolean, default: false } });
+const detailHref = (model) => `/dashboard#incident-${model}`;
 
 const catalog = useUrbanResource(null, (payload) => Array.isArray(payload?.data) && payload?.meta && Array.isArray(payload?.regions));
 const query = ref('');
@@ -15,7 +15,6 @@ const applied = ref({ query: '', region: '' });
 const regions = ref([]);
 const selected = ref(null);
 const mode = ref('source');
-const aiSources = ref({});
 const videoUrl = ref('');
 const videoName = ref('');
 const videoError = ref('');
@@ -72,7 +71,6 @@ watch(() => catalog.state.data, (payload) => {
 });
 onMounted(() => {
     load();
-    liveRequest('/cameras').then(data => { aiSources.value = data; }).catch(() => {});
 });
 onBeforeUnmount(clearVideo);
 </script>
@@ -94,7 +92,7 @@ onBeforeUnmount(clearVideo);
 
         <p class="notice warn cctv-disclosure" role="note">
             <strong>Chưa có camera Việt Nam nào phát video công khai xem được trong web.</strong>
-            Danh mục dùng camera công khai ở Seattle (SDOT), Delaware (DelDOT) và YouTube live để thử luồng video; một số camera có nút kẻ vạch để chạy Red Light AI.
+            Danh mục dùng camera công khai ở Seattle (SDOT), Delaware (DelDOT) và YouTube live. Camera có nhãn “Gắn: …” đang được một model AI theo dõi; bật model ở trang chi tiết của model đó.
             Muốn dùng camera Việt Nam cần thỏa thuận luồng RTSP/HLS với đơn vị quản lý. Chỉ camera đang chọn được tải; một số điểm có thể offline.
         </p>
 
@@ -125,6 +123,7 @@ onBeforeUnmount(clearVideo);
                         <span class="cctv-camera-code">CAM / {{ camera.id }}</span>
                         <strong>{{ camera.name }}</strong>
                         <span class="cctv-camera-region">{{ camera.region }}<template v-if="camera.bitrate_kbps"> · {{ camera.resolution ?? '' }} ~{{ (camera.bitrate_kbps / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) }} Mbps</template></span>
+                        <span v-if="camera.models?.length" class="cctv-camera-model">{{ assignedLabel(camera.models) }}</span>
                         <span class="cctv-camera-state">Video trực tiếp <span aria-hidden="true">→</span></span>
                     </button>
                 </div>
@@ -150,10 +149,16 @@ onBeforeUnmount(clearVideo);
                     <div v-if="selected" class="cctv-detail" aria-live="polite">
                         <div class="eyebrow">CAM / {{ selected.id }}</div>
                         <h3>{{ selected.name }}</h3>
-                        <a v-if="aiSources[selected.id]" class="cctv-primary" :href="'/van-hanh/cctv?camera='+encodeURIComponent(selected.id)">Kẻ vạch và nhận diện trực tiếp →</a>
                         <dl><div><dt>Khu vực theo catalog</dt><dd>{{ selected.region }}</dd></div><div><dt>Danh mục</dt><dd>{{ selected.source }}</dd></div><div><dt>Loại nguồn</dt><dd>Video trực tiếp</dd></div></dl>
                     </div>
-                    <CameraDetectPanel v-if="selected" :camera="selected" :can-operate="canOperate" :redlight-ready="Boolean(aiSources[selected.id])" />
+                    <section v-if="selected" class="cctv-assigned" aria-label="Model gắn với camera">
+                        <div class="eyebrow">MODEL AI</div>
+                        <template v-if="selected.models?.length">
+                            <p>Camera này được gắn cho model {{ selected.models.map((model) => modelLabels[model]).join(', ') }}. Bật và theo dõi model ở trang chi tiết.</p>
+                            <a v-for="model in selected.models" :key="model" class="cctv-primary cctv-assigned-link" :href="detailHref(model)">Mở trang {{ modelLabels[model] }} →</a>
+                        </template>
+                        <p v-else>Camera chưa gắn model nào, chỉ để xem. Mỗi model chạy trên camera được chọn theo vị trí phù hợp; danh sách gắn nằm ở <code>config/camera_models.php</code>.</p>
+                    </section>
                 </template>
                 <template v-else>
                     <div class="cctv-local-header"><h3 class="panel-title">Xem video ngay trên local</h3><p class="panel-subtitle">Chọn video bạn sở hữu hoặc được phép sử dụng. File chỉ được phát trong trình duyệt, không upload.</p></div>
@@ -194,7 +199,8 @@ onBeforeUnmount(clearVideo);
 .cctv-camera{display:flex;flex-direction:column;align-items:start;gap:8px;text-align:left;padding:15px;border-radius:9px;border:1px solid var(--line);background:#0e1822;color:var(--ink);min-width:0;overflow-wrap:anywhere}
 .cctv-camera:hover{border-color:#4d7c80}.cctv-camera.selected{border-color:var(--cyan);background:linear-gradient(135deg,#133637,#111d27)}
 .cctv-camera strong{font-size:14px;line-height:1.5;font-weight:600}.cctv-camera-code{font:11px 'DM Mono',monospace;color:#9aadbd}
-.cctv-camera-region{color:var(--muted);font-size:12px}.cctv-camera-state{font-size:12px;color:var(--cyan);margin-top:auto;padding-top:6px;width:100%;display:flex;justify-content:space-between}
+.cctv-camera-region{color:var(--muted);font-size:12px}.cctv-camera-model{font-size:11.5px;padding:3px 8px;border-radius:6px;background:rgba(255,157,74,.14);color:#ffc08a}
+.cctv-assigned{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px}.cctv-assigned p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}.cctv-assigned-link{width:fit-content;min-height:44px;padding:0 20px;border-radius:8px}.cctv-camera-state{font-size:12px;color:var(--cyan);margin-top:auto;padding-top:6px;width:100%;display:flex;justify-content:space-between}
 .cctv-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px}
 .cctv-empty{padding:36px 14px;color:var(--muted);line-height:1.7;text-align:center}
 .cctv-tabs{display:flex;gap:6px;background:#0a131c;padding:5px;border-radius:9px;margin-bottom:18px}

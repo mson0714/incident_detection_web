@@ -12,3 +12,17 @@ test('live state text tells the operator what the worker is doing', () => {
     assert.equal(liveStateText({ available: true, state: 'error', message: 'Không mở được luồng video' }, 'A').tone, 'warn');
     assert.equal(liveStateText({ available: true, state: 'idle' }, 'A').busy, false);
 });
+
+test('live activity proves the worker reads the stream and says when the model has nothing to score', async () => {
+    const { liveActivity } = await import('../../resources/js/lib/accidentLive.js');
+    const idle = liveActivity({ t: 130.8, tiles: 74, tiles_scored: 0 }, 2);
+    assert.equal(idle.reading, true);
+    assert.match(idle.readingText, /giây 131/);
+    assert.match(idle.scoring, /chưa cần chấm/);
+    const busy = liveActivity({ t: 40, tiles: 74, tiles_scored: 6 }, 1);
+    assert.match(busy.scoring, /6\/74/);
+    const stale = liveActivity({ t: 40, tiles: 74, tiles_scored: 6 }, 15);
+    assert.equal(stale.reading, false);
+    assert.match(stale.readingText, /15 giây/);
+    assert.equal(liveActivity({}, 0).readingText, 'Chưa đọc được khung nào');
+});

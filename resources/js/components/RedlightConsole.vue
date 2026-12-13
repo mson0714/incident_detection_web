@@ -104,7 +104,7 @@ onUnmounted(() => { disposed = true; stopPolling(); });
 
 <template>
     <section class="redlight-console" aria-labelledby="redlight-console-title">
-        <header class="redlight-console-head"><div><span class="incident-kicker">LIVE WORKER / RED LIGHT AI</span><h3 id="redlight-console-title">Chạy nhận diện từ video</h3></div><span class="redlight-worker-state" :class="{ ready: health?.ready }"><i></i>{{ health?.ready ? 'Worker sẵn sàng' : 'Worker chưa sẵn sàng' }}</span></header>
+        <header class="redlight-console-head"><div><span class="incident-kicker">PHÂN TÍCH CLIP / RED LIGHT AI</span><h3 id="redlight-console-title">Chạy nhận diện từ video</h3></div><span class="redlight-worker-state" :class="{ ready: health?.ready }"><i></i>{{ health?.ready ? 'Worker sẵn sàng' : 'Worker chưa sẵn sàng' }}</span></header>
         <p class="redlight-console-note">Chọn video đúng góc camera đã hiệu chỉnh để vạch dừng và vùng đèn khớp hình. Kết quả là ứng viên cần xác minh, không phải quyết định xử phạt.</p>
         <p class="redlight-console-note">Ứng viên đèn đỏ và ảnh của clip gửi ở đây được lưu cho tổ vận hành cùng xác minh. Chỉ gửi video được phép chia sẻ nội bộ.</p>
         <p v-if="health?.ready" class="redlight-console-note">Tối đa {{ limitMb }} MiB · phân tích tối đa {{ health.max_frames }} khung đầu tiên.</p>

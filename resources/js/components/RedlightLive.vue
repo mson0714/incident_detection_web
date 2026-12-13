@@ -4,9 +4,11 @@ import { liveRequest } from '../lib/redlight';
 import { liveNotice } from '../lib/redlightNotices';
 
 const emit = defineEmits(['notice']);
+// initialCamera: preselect this worker camera; only: limit the list to the cameras assigned to Red Light.
+const props = defineProps({ initialCamera: { type: String, default: '' }, only: { type: Array, default: null } });
 
 const cameras = ref({}), camera = ref(''), key = ref(''), info = ref({}), picture = ref('');
-const points = ref([]), drawing = ref(false), busy = ref(false), error = ref(''), events = ref([]);
+const points = ref([]), drawing = ref(false), busy = ref(false), error = ref(''), events = ref([]), savedNote = ref('');
 let timer, generation = 0, disposed = false, version = -1, seen = -1;
 const steps = ['đầu thứ nhất của vạch', 'đầu thứ hai của vạch', 'phía xe tiến tới vạch', 'góc thứ nhất của cụm đèn', 'góc đối diện của cụm đèn'];
 const phaseNames = { connecting: 'Đang kết nối nguồn HLS', preview: 'Kiểm tra góc camera', loading: 'Đang nạp model', running: 'Đang nhận diện', stopped: 'Đã dừng', offline: 'Mất nguồn hoặc đổi góc', error: 'Lỗi nhận diện' };
@@ -18,6 +20,17 @@ const roi = computed(() => {
     return { x: Math.min(a[0],b[0]), y: Math.min(a[1],b[1]), width: Math.abs(a[0]-b[0]), height: Math.abs(a[1]-b[1]) };
 });
 const jpg = s => 'data:image/jpeg;base64,' + s;
+const saved = computed(() => cameras.value[camera.value]?.saved ?? null);
+const savedText = computed(() => saved.value ? `Vạch đã lưu${saved.value.by ? ' bởi ' + saved.value.by : ''}${saved.value.at ? ' lúc ' + new Date(saved.value.at).toLocaleString('vi-VN') : ''}` : 'Vạch gợi ý của worker (chưa ai lưu vạch cho camera này)');
+async function saveLine() {
+    busy.value = true; error.value = ''; savedNote.value = '';
+    try {
+        const { data } = await liveRequest('/lines/'+encodeURIComponent(camera.value), 'POST', {points:points.value});
+        cameras.value[camera.value] = { ...cameras.value[camera.value], points: data.points, saved: { at: data.at, by: data.by } };
+        savedNote.value = 'Đã lưu. Lần sau mở camera này sẽ dùng vạch này.';
+    } catch (e) { error.value = e.message; }
+    finally { busy.value = false; }
+}
 function reference() { points.value = (cameras.value[camera.value]?.points ?? []).map(p => [...p]); drawing.value = false; }
 function mark(e) {
     if (!drawing.value || phase.value !== 'preview') return;
@@ -28,8 +41,9 @@ function mark(e) {
 }
 async function load() {
     try {
-        cameras.value = await liveRequest('/cameras');
-        const requested = new URLSearchParams(location.search).get('liveCamera');
+        const all = await liveRequest('/cameras');
+        cameras.value = props.only ? Object.fromEntries(Object.entries(all).filter(([id]) => props.only.includes(id))) : all;
+        const requested = props.initialCamera || new URLSearchParams(location.search).get('liveCamera');
         camera.value = Object.hasOwn(cameras.value, requested) ? requested : Object.keys(cameras.value)[0];
         reference(); error.value = '';
     } catch (e) { error.value = e.message; }
@@ -108,14 +122,16 @@ onBeforeUnmount(() => { disposed = true; ++generation; clearTimeout(timer); wind
             </svg>
         </div>
         <template v-if="key && phase === 'preview'">
-            <p>Vàng: vạch tham chiếu · Lam: phía xe tới · Khung xanh: đèn điều khiển làn. Nếu camera đã xoay hoặc không thấy đúng đèn, kẻ lại hoặc chọn camera khác.</p>
-            <div class="controls"><button @click="points=[];drawing=true">Kẻ lại 5 điểm</button><button @click="reference">Dùng vạch gợi ý</button>
+            <p>Vàng: vạch dừng · Lam: phía xe tới · Khung xanh: đèn điều khiển làn. <b>{{ savedText }}.</b> Nếu camera đã xoay hoặc vạch không khớp hình, kẻ lại rồi lưu.</p>
+            <div class="controls"><button @click="points=[];drawing=true">Kẻ lại 5 điểm</button><button @click="reference">{{ saved ? 'Dùng vạch đã lưu' : 'Dùng vạch gợi ý' }}</button>
+                <button :disabled="busy || points.length!==5" @click="saveLine">Lưu vạch này cho camera</button>
                 <button class="arm" :disabled="busy || points.length!==5 || !picture || info.age > 3" @click="arm">Xác nhận vạch và bật AI</button></div>
+            <p v-if="savedNote" role="status">{{ savedNote }}</p>
             <p v-if="drawing" role="status">Điểm {{ points.length+1 }}/5: chạm vào {{ steps[points.length] }}.</p>
         </template>
         <p v-if="error" role="alert">{{ error }}</p>
         <p v-if="phase==='running'" class="readout">Đèn: {{ signals[info.signal] }} · {{ info.tracks }} xe đang bám · {{ info.processed }} khung AI · {{ info.count }} ứng viên</p>
-        <div v-if="events.length" class="events"><figure v-for="e in events" :key="e.id"><img :src="jpg(e.image)" alt="Khung hình ứng viên vượt vạch"><figcaption>{{ e.vehicle }} #{{ e.track }} · {{ e.t }} s từ đầu luồng · cần xác minh</figcaption></figure></div>
+        <div v-if="events.length" class="events"><figure v-for="e in events" :key="e.id"><img :src="jpg(e.image)" alt="Khung hình ứng viên vượt vạch"><figcaption>{{ e.vehicle }} #{{ e.track }} · {{ e.t }} s từ đầu luồng · đã lưu vào lịch sử, cần xác minh</figcaption></figure></div>
     </section>
 </template>
 

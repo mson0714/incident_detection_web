@@ -209,7 +209,10 @@ class LiveSession:
                     self.tracks, self.signal, self.phase = len(tracks), verified.state, "running"
                     for event in events:
                         self.events.appendleft({"id": event.event_id, "vehicle": event.vehicle_class,
-                                                "t": round(pts, 2), "track": event.track_id, "image": image})
+                                                "t": round(pts, 2), "track": event.track_id, "image": image,
+                                                "approach": event.approach_id, "light": event.light_state,
+                                                "vehicle_conf": round(float(event.vehicle_conf), 4),
+                                                "red_duration_s": round(float(event.red_duration_s), 2)})
                     self.publish(image)
         except Exception:
             logging.getLogger(__name__).exception("Live inference failed for %s", self.camera)

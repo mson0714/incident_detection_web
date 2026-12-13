@@ -16,17 +16,18 @@ export const iconPaths = {
 // The two stored-event feeds (red light, helmet) share one response shape.
 export const isEventFeed = (data) => Number.isInteger(data?.count) && Array.isArray(data.events);
 
-// Two public live cameras that play inside the web app (see docs/cctv-sources.md). Ids match docs/data/live-hls-cameras.csv.
+// Fallback for the overview when /api/v1/monitoring/cameras cannot be read: the first camera of each model with a
+// live worker (config/camera_models.php). Ids match docs/data/live-hls-cameras.csv.
 export const overviewCameras = [
     {
-        id: 'CMR-0322', name: '24th Ave NW & NW Market St', region: 'Seattle, Mỹ',
+        id: 'CMR-0398', name: 'Fairview Ave & Denny Way EW', region: 'Seattle, Mỹ', model: 'accident',
         page_url: 'https://the-sink.github.io/seattle-traffic-cams/',
-        latitude: 47.6686786935195, longitude: -122.387576485923,
+        latitude: 47.6185172890584, longitude: -122.334254881063,
     },
     {
-        id: 'NCAM271', name: 'De 41 @ De 48', region: 'Delaware, Mỹ',
-        page_url: 'https://deldot.gov/map/',
-        latitude: 39.773049, longitude: -75.671283,
+        id: 'CMR-0003', name: '14th Ave S & S Cloverdale St', region: 'Seattle, Mỹ', model: 'redlight',
+        page_url: 'https://the-sink.github.io/seattle-traffic-cams/',
+        latitude: 47.5264329899026, longitude: -122.31501862852,
     },
 ];
 

@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { formatDate } from '../lib/monitoring';
 
-// Accident (and later Flood) alerts: shown on top of every page and kept until an operator marks them seen.
+// Accident and flood alerts: shown on top of every page and kept until an operator marks them seen.
 const props = defineProps({ alerts: { type: Array, default: () => [] } });
 const emit = defineEmits(['seen']);
 
@@ -11,6 +11,11 @@ const failed = ref(false);
 const current = computed(() => props.alerts[0] ?? null);
 const more = computed(() => Math.max(0, props.alerts.length - 1));
 const sourceNames = { sample: 'Clip mẫu', upload: 'Clip tải lên', live: 'Camera trực tiếp' };
+const kinds = {
+    traffic_accident: { feed: 'accident', kicker: 'CẢNH BÁO · TAI NẠN GIAO THÔNG', title: 'Phát hiện nghi vấn tai nạn', score: 'độ tin cậy' },
+    flood: { feed: 'flood', kicker: 'CẢNH BÁO · NGẬP LỤT', title: 'Phát hiện nghi vấn ngập', score: 'P(ngập) cao nhất' },
+};
+const kind = computed(() => kinds[current.value?.event_type] ?? kinds.traffic_accident);
 
 function csrfHeaders() {
     const cookie = document.cookie.split('; ').find((item) => item.startsWith('XSRF-TOKEN='));
@@ -41,7 +46,7 @@ async function markSeen() {
     busy.value = true;
     failed.value = false;
     try {
-        const response = await fetch(`/api/v1/accident/events/${current.value.id}/seen`, {
+        const response = await fetch(`/api/v1/${kind.value.feed}/events/${current.value.id}/seen`, {
             method: 'POST', headers: { Accept: 'application/json', ...csrfHeaders() },
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -57,11 +62,11 @@ async function markSeen() {
 <template>
     <div v-if="current" class="alert-popup-backdrop">
         <div class="alert-popup" role="alertdialog" aria-modal="true" aria-labelledby="alert-popup-title" aria-describedby="alert-popup-body">
-            <span class="alert-popup-kicker">CẢNH BÁO · TAI NẠN GIAO THÔNG</span>
-            <h2 id="alert-popup-title">Phát hiện nghi vấn tai nạn</h2>
+            <span class="alert-popup-kicker">{{ kind.kicker }}</span>
+            <h2 id="alert-popup-title">{{ kind.title }}</h2>
             <p id="alert-popup-body">
                 Camera <b>{{ current.camera }}</b> · {{ current.source_kind === 'live' ? 'sau' : 'giây' }} {{ (current.video_time_ms / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) }} {{ current.source_kind === 'live' ? 'giây theo dõi' : 'trong video' }} ·
-                độ tin cậy {{ Math.round(current.vehicle_confidence * 100) }}% · {{ formatDate(current.created_at) }}
+                {{ kind.score }} {{ Math.round(current.vehicle_confidence * 100) }}% · {{ formatDate(current.created_at) }}
             </p>
             <p class="alert-popup-note">{{ sourceNames[current.source_kind] ?? current.source_kind }}. Mô hình chỉ báo nghi vấn, cần người xem lại trước khi xác nhận.</p>
             <p v-if="more" class="alert-popup-more">Còn {{ more }} cảnh báo chưa xem.</p>

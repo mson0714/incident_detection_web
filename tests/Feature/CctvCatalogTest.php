@@ -14,7 +14,7 @@ class CctvCatalogTest extends TestCase
         Http::preventStrayRequests();
         DB::shouldReceive('connection')->never();
         $response = $this->getJson('/api/cctv')->assertOk()
-            ->assertJsonPath('meta.catalog_total', 766)
+            ->assertJsonPath('meta.catalog_total', 767)
             ->assertJsonPath('meta.current_page', 1)
             ->assertJsonCount(24, 'data');
         foreach ($response->json('data') as $row) {

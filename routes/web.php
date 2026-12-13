@@ -14,7 +14,7 @@ Route::get('/', LandingController::class);
 // The dashboard (Vue). Its views are hash routes on /dashboard; CCTV has a path of its own.
 Route::view('/dashboard', 'app')->middleware('cache.headers:private;no_store');
 Route::view('/dashboard/cctv', 'app')->middleware('cache.headers:private;no_store');
-Route::redirect('/van-hanh/no-helmet', '/dashboard#incident-helmet');
+Route::redirect('/van-hanh/no-helmet', '/dashboard?clip=1#incident-helmet');
 
 Route::get('/dang-nhap', [OperatorSessionController::class, 'create'])->name('login');
 Route::post('/dang-nhap', [OperatorSessionController::class, 'store'])->middleware('throttle:8,1');
@@ -36,9 +36,11 @@ Route::prefix('van-hanh')->middleware($operators)->group(function () {
     });
 });
 
+Route::get('api/v1/monitoring/cameras', [\App\Http\Controllers\MonitoringCameraController::class, 'index'])->middleware('throttle:60,1');
 Route::get('api/v1/red-light/live/cameras', [RedlightLiveController::class, 'cameras']);
 Route::prefix('api/v1/red-light/live')->middleware($operators)->controller(RedlightLiveController::class)->group(function () {
     Route::post('/', 'open')->middleware('throttle:12,1');
+    Route::post('lines/{camera}', 'saveLine')->where('camera', '[A-Za-z0-9_-]{1,40}')->middleware('throttle:20,1');
     Route::get('{key}', 'frame')->where('key', '[a-f0-9]{32}');
     Route::post('{key}/arm', 'arm')->where('key', '[a-f0-9]{32}');
     Route::delete('{key}', 'stop')->where('key', '[a-f0-9]{32}');
@@ -61,6 +63,24 @@ Route::prefix('api/v1/accident')->middleware($operators)->controller(\App\Http\C
 
 Route::prefix('api/v1/accident/live')->middleware($operators)->controller(\App\Http\Controllers\AccidentLiveController::class)->group(function () {
     Route::get('/', 'status');
+    Route::post('/', 'start')->middleware('throttle:10,1');
+    Route::delete('/', 'stop');
+});
+
+Route::prefix('api/v1/flood')->middleware($operators)->controller(\App\Http\Controllers\FloodEventController::class)->group(function () {
+    Route::get('events', 'events');
+    Route::post('events/{event}/seen', 'seen')->where('event', '[a-f0-9]{64}');
+});
+
+Route::prefix('api/v1/flood/live')->middleware($operators)->controller(\App\Http\Controllers\FloodLiveController::class)->group(function () {
+    Route::get('/', 'status');
+    Route::post('/', 'start')->middleware('throttle:10,1');
+    Route::delete('/', 'stop');
+});
+
+Route::prefix('api/v1/helmet/live')->middleware($operators)->controller(\App\Http\Controllers\HelmetLiveController::class)->group(function () {
+    Route::get('/', 'status');
+    Route::get('frame', 'frame');
     Route::post('/', 'start')->middleware('throttle:10,1');
     Route::delete('/', 'stop');
 });

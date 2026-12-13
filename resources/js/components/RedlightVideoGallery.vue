@@ -42,10 +42,10 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
 <template>
     <section class="redlight-videos" aria-labelledby="redlight-video-title">
         <header class="video-head">
-            <div><span class="incident-kicker">BỘ DEMO ĐÃ KIỂM CHỨNG / MODEL OUTPUT</span><h3 id="redlight-video-title">Hai ca Red Light để trình diễn</h3></div>
+            <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="redlight-video-title">Hai ca Red Light để trình diễn</h3></div>
             <span class="video-count">02 CLIP · 0 / 1 SỰ KIỆN</span>
         </header>
-        <p class="video-intro">Video dưới đây là output đã chạy bằng checkpoint hiện tại. Mỗi clip đã khóa đúng cấu hình camera; có thể phát ngay khi worker offline hoặc chạy lại bằng worker để demo end-to-end.</p>
+        <p class="video-intro">Video dưới đây là kết quả của checkpoint Red Light hiện tại; mỗi clip dùng đúng cấu hình camera của nó. Có thể chạy lại cùng clip qua worker ở khung Phân tích clip.</p>
 
         <div class="video-stage">
             <div class="video-player">
@@ -69,7 +69,7 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
             </aside>
         </div>
 
-        <div class="video-picker" role="list" aria-label="Chọn kịch bản demo Red Light">
+        <div class="video-picker" role="list" aria-label="Chọn kịch bản test Red Light">
             <button v-for="video in videos" :key="video.id" role="listitem" :aria-pressed="selectedId === video.id" @click="selectedId = video.id">
                 <span class="thumb"><img :src="video.poster" alt="" loading="lazy"><i>▶</i></span>
                 <span class="pick-copy"><small>{{ video.scenario }}</small><b>{{ video.title }}</b><span>{{ video.camera }}</span></span>
@@ -86,7 +86,7 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
                 </article>
             </div>
         </details>
-        <p class="video-note" role="note">Đây là các ca demo đã chọn, không phải phép đo độ chính xác tổng quát. Ứng viên Red Light vẫn cần người vận hành kiểm tra quan hệ đèn–làn, vạch dừng và ảnh bằng chứng.</p>
+        <p class="video-note" role="note">Đây là các ca test đã chọn, không phải phép đo độ chính xác tổng quát. Ứng viên Red Light vẫn cần người vận hành kiểm tra quan hệ đèn–làn, vạch dừng và ảnh bằng chứng.</p>
     </section>
 </template>
 

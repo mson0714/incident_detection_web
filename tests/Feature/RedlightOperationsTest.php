@@ -227,6 +227,41 @@ class RedlightOperationsTest extends TestCase
             ->assertJsonPath('events.0.source_kind', 'sample');
     }
 
+    public function test_live_candidates_reach_the_history_and_saved_lines_replace_the_suggestion(): void
+    {
+        Storage::fake('local');
+        $jpeg = base64_encode(base64_decode('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABBQJ//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPwF//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPwF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAGPwJ//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPyF//9oADAMBAAIAAwAAABAf/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPxB//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPxB//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxB//9k=', true));
+        $key = str_repeat('a', 32);
+        $event = ['id' => 'sdot_cmr0003-A-7-120', 'vehicle' => 'car', 't' => 8.4, 'track' => 7, 'image' => $jpeg,
+            'approach' => 'A', 'light' => 'red', 'vehicle_conf' => .88, 'red_duration_s' => 3.2];
+        config(['redlight.url' => 'http://worker.test']);
+        Http::fake([
+            'worker.test/live/cameras' => Http::response(['CMR-0003' => ['name' => 'x', 'source' => 'SDOT', 'points' => [[0.1, 0.1], [0.2, 0.1], [0.15, 0.3], [0.5, 0.1], [0.55, 0.2]]]]),
+            'worker.test/live' => Http::response(['id' => $key]),
+            'worker.test/live/'.$key.'*' => Http::response(['phase' => 'running', 'camera' => 'CMR-0003', 'version' => 3, 'count' => 2,
+                'events' => [$event, ['light' => 'yellow'] + $event + ['id' => 'x']]]),
+        ]);
+        $this->login($this->operator());
+        $this->postJson('/api/v1/red-light/live', ['camera' => 'CMR-0003'])->assertCreated();
+        // A session is owned by the browser session id, which the test client does not keep between requests:
+        // feed the poll result to the recorder directly, twice, as the worker repeats its latest events.
+        $record = fn (array $events) => (fn () => $this->record($key, 'CMR-0003', $events))->call(app(\App\Http\Controllers\RedlightLiveController::class));
+        $record([$event, ['light' => 'yellow', 'id' => 'x'] + $event]);
+        $record([$event]);
+        $this->assertDatabaseCount('traffic_events', 1);
+        $stored = TrafficEvent::firstOrFail();
+        $this->assertSame(['red_light_violation', 'live', 'CMR-0003', 8400], [$stored->event_type, $stored->source_kind, $stored->camera, (int) $stored->video_time_ms]);
+        $this->get('/van-hanh/canh-bao/'.$stored->id)->assertOk()->assertSee('Camera trực tiếp')->assertSee('từ lúc mở camera trực tiếp');
+        $this->get('/van-hanh/canh-bao/'.$stored->id.'/anh')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+
+        $points = [[0.3, 0.4], [0.6, 0.4], [0.45, 0.7], [0.7, 0.1], [0.74, 0.18]];
+        $this->postJson('/api/v1/red-light/live/lines/NOT-A-CAMERA', ['points' => $points])->assertNotFound();
+        $this->postJson('/api/v1/red-light/live/lines/CMR-0003', ['points' => [[0.3, 0.4]]])->assertStatus(422);
+        $this->postJson('/api/v1/red-light/live/lines/CMR-0003', ['points' => $points])->assertOk()->assertJsonPath('data.by', 'Son');
+        $this->getJson('/api/v1/red-light/live/cameras')->assertOk()
+            ->assertJsonPath('CMR-0003.points', $points)->assertJsonPath('CMR-0003.saved.by', 'Son');
+    }
+
     public function test_internal_accounts_are_provisioned_without_public_registration(): void
     {
         $this->artisan('airscope:operator', ['email' => 'NEW@example.test', '--name' => 'Người duyệt'])

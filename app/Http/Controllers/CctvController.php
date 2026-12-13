@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\CameraAssignments;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -41,8 +42,11 @@ class CctvController extends Controller
         $lastPage = max(1, (int) ceil($total / $perPage));
         $page = min($page, $lastPage);
 
+        $models = CameraAssignments::modelsByCamera();
+        $data = array_map(fn (array $row) => $row + ['models' => $models[$row['id']] ?? []], array_slice($filtered, ($page - 1) * $perPage, $perPage));
+
         return response()->json([
-            'data' => array_slice($filtered, ($page - 1) * $perPage, $perPage),
+            'data' => $data,
             'meta' => [
                 'total' => $total,
                 'catalog_total' => count($rows),
@@ -86,7 +90,7 @@ class CctvController extends Controller
      * YouTube live: the browser uses the official embed. The raw HLS playlist (for the AI service, which
      * reads it with OpenCV/ffmpeg) is resolved with yt-dlp only when asked for, and cached below its ~6 h lifetime.
      */
-    private function youtubePlayback(array $camera, bool $resolve): array
+    private function youtubePlayback(array $camera, bool $resolve, int $maxHeight = 720): array
     {
         $data = [
             'type' => 'youtube',
@@ -110,7 +114,8 @@ class CctvController extends Controller
             return $data;
         }
 
-        $cached = Cache::get('cctv:youtube-hls:v1:'.$camera['id']);
+        $cacheKey = 'cctv:youtube-hls:v1:'.$camera['id'].($maxHeight === 720 ? '' : ':'.$maxHeight);
+        $cached = Cache::get($cacheKey);
         if ($cached) {
             $data['hls_url'] = $cached;
 
@@ -119,7 +124,7 @@ class CctvController extends Controller
 
         try {
             $result = Process::timeout(90)->env($this->childEnvironment())->run([
-                $binary, '-g', '-f', 'bv*[height<=720]', '--no-warnings', '--no-playlist', $data['watch_url'],
+                $binary, '-g', '-f', 'bv*[height<='.$maxHeight.']', '--no-warnings', '--no-playlist', $data['watch_url'],
             ]);
         } catch (\Throwable $exception) {
             $data['hls_error'] = 'Không chạy được yt-dlp.';
@@ -144,7 +149,7 @@ class CctvController extends Controller
             return $data;
         }
 
-        Cache::put('cctv:youtube-hls:v1:'.$camera['id'], $url, 4 * 3600);
+        Cache::put($cacheKey, $url, 4 * 3600);
         $data['hls_url'] = $url;
 
         return $data;
@@ -171,6 +176,20 @@ class CctvController extends Controller
      * Public live video cameras only: a camera appears here when its video plays inside the web app
      * (HLS the browser pulls itself, or the official YouTube embed). Pages that can only be opened elsewhere are not listed.
      */
+    /**
+     * Address an AI worker can open for this catalog camera: the public HLS playlist, or for YouTube the HLS
+     * playlist resolved by yt-dlp. Returns [url, null] or [null, error message].
+     */
+    public function streamUrlFor(array $camera, int $maxHeight = 720): array
+    {
+        if (($camera['playback'] ?? '') === 'hls') {
+            return [$camera['stream_url'], null];
+        }
+        $data = $this->youtubePlayback($camera, true, $maxHeight);
+
+        return [$data['hls_url'], $data['hls_url'] ? null : $data['hls_error']];
+    }
+
     public function catalog(): array
     {
         return $this->liveCatalog();
@@ -212,7 +231,7 @@ class CctvController extends Controller
                 default => null,
             };
             if ($entry) {
-                $rows[$row['id']] = $entry;
+                $rows[$row['id']] = $entry + self::coordinates($row);
             }
         }
         fclose($handle);
@@ -243,6 +262,16 @@ class CctvController extends Controller
             'status' => 'public_live',
             'notes' => $row['notes'] ?? '',
         ];
+    }
+
+    /** Map position from the optional lat/lon columns; null when missing or out of range. */
+    private static function coordinates(array $row): array
+    {
+        $lat = is_numeric($row['lat'] ?? null) ? (float) $row['lat'] : null;
+        $lon = is_numeric($row['lon'] ?? null) ? (float) $row['lon'] : null;
+        $ok = $lat !== null && $lon !== null && abs($lat) <= 90 && abs($lon) <= 180;
+
+        return ['latitude' => $ok ? $lat : null, 'longitude' => $ok ? $lon : null];
     }
 
     private function youtubeEntry(array $row): ?array

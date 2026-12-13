@@ -24,11 +24,14 @@ const feeds = {
     accident: useUrbanResource('/api/v1/accident/events', isEventFeed),
     redlight: useUrbanResource('/api/v1/red-light/events', isEventFeed),
     helmet: useUrbanResource('/api/v1/helmet/events', isEventFeed),
+    flood: useUrbanResource('/api/v1/flood/events', isEventFeed),
 };
 const pendingFor = (id) => (props.canOperate ? Number(feeds[id]?.state.data?.pending) || 0 : 0);
-const pendingTotal = computed(() => pendingFor('accident') + pendingFor('redlight') + pendingFor('helmet'));
-// Accident alerts the operator has not marked seen yet; the popup is built from this list.
-const unseenAccidents = computed(() => (props.canOperate ? feeds.accident.state.data?.unseen ?? [] : []));
+const pendingTotal = computed(() => pendingFor('accident') + pendingFor('redlight') + pendingFor('helmet') + pendingFor('flood'));
+// Accident and flood alerts the operator has not marked seen yet, oldest first; the popup is built from this list.
+const unseenAlerts = computed(() => (props.canOperate
+    ? [...(feeds.accident.state.data?.unseen ?? []), ...(feeds.flood.state.data?.unseen ?? [])].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at))
+    : []));
 let pendingTimer;
 const loadPending = () => Object.values(feeds).forEach((feed) => { if (!feed.state.loading) feed.load(); });
 const icon = (name) => ({
@@ -110,7 +113,7 @@ onBeforeUnmount(() => {
                     <div class="eyebrow">Nguồn camera</div>
                     <div class="status-line">Seattle SDOT · DelDOT · YouTube</div>
                     <div class="status-line"><i class="dot warn"></i>Camera công khai · Chưa có camera Việt Nam</div>
-                    <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ !incidentType ? 'Red Light + No Helmet · đã tích hợp' : incidentType === 'redlight' ? 'Red Light AI · CCTV và clip' : incidentType === 'helmet' ? 'No Helmet AI · ảnh và hồ sơ' : 'AI chưa kết nối suy luận' }}</div>
+                    <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ ({ accident: 'Accident AI · camera trực tiếp', redlight: 'Red Light AI · camera và clip', helmet: 'No Helmet AI · camera trực tiếp và ảnh', flood: 'Flood AI · camera trực tiếp' })[incidentType] ?? '4 model · đã tích hợp' }}</div>
                 </div>
                 <a class="home-link" :href="HOME_HREF"><span aria-hidden="true" v-html="icon('home')"></span>Về trang chủ</a>
             </div>
@@ -131,6 +134,6 @@ onBeforeUnmount(() => {
             <UrbanMonitoringDashboard v-if="activeView === 'overview'" :can-operate="canOperate" @open-cctv="navigate('cctv')" @open-incident="navigate(`incident-${$event}`)" />
             <IncidentDetail v-if="incidentType" :key="incidentType" :type-id="incidentType" :can-operate="canOperate" @back="navigate('overview')" @open-type="navigate(`incident-${$event}`)" />
         </main>
-        <AlertPopup :alerts="unseenAccidents" @seen="loadPending" />
+        <AlertPopup :alerts="unseenAlerts" @seen="loadPending" />
     </div>
 </template>

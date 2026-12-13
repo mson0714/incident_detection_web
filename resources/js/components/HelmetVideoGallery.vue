@@ -3,13 +3,13 @@ import { computed, ref } from 'vue';
 
 const videos = [
     {
-        id: 'normal', group: 'Bộ demo chính', scenario: 'Giao thông bình thường', title: 'Đối chứng âm · có mũ',
+        id: 'normal', group: 'Bộ test chính', scenario: 'Giao thông bình thường', title: 'Đối chứng âm · có mũ',
         context: 'Ban ngày · giao lộ Việt Nam', src: '/media/helmet-normal-traffic.mp4', poster: '/media/helmet-normal-traffic.jpg',
         duration: '12,4 giây', fps: 10, helmet: 160, noHelmet: 0, noHelmetFrames: 0, tone: 'normal',
         source: 'https://www.pexels.com/video/urban-traffic-scene-with-motorbikes-and-pedestrians-37247221/',
     },
     {
-        id: 'closeup', group: 'Bộ demo chính', scenario: 'Có sự kiện rõ để model detect', title: 'Cận cảnh người không đội mũ',
+        id: 'closeup', group: 'Bộ test chính', scenario: 'Có sự kiện rõ để model detect', title: 'Cận cảnh người không đội mũ',
         context: 'Ban ngày · camera ngang tầm đầu', src: '/media/helmet-nohelmet-closeup.mp4', poster: '/media/helmet-nohelmet-closeup.jpg',
         duration: '5,0 giây', fps: 15, helmet: 68, noHelmet: 7, noHelmetFrames: 7, tone: 'event',
         source: 'https://www.pexels.com/video/urban-traffic-scene-with-motorbikes-and-pedestrians-37247221/',
@@ -35,10 +35,10 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
 <template>
     <section class="helmet-videos" aria-labelledby="helmet-video-title">
         <header class="video-head">
-            <div><span class="incident-kicker">BỘ DEMO ĐÃ KIỂM CHỨNG / MODEL OUTPUT</span><h3 id="helmet-video-title">No Helmet trên video giao thông Việt Nam</h3></div>
+            <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="helmet-video-title">No Helmet trên video giao thông Việt Nam</h3></div>
             <span class="video-count">04 CLIP · 01 ÂM / 01 RÕ / 02 ĐIỀU KIỆN KHÓ</span>
         </header>
-        <p class="video-intro">Hai clip đầu là bộ demo chính: một ca bình thường không sinh <b>no_helmet</b> và một đoạn cận cảnh có người thật sự không đội mũ đi sát camera. Hai clip còn lại mở rộng sang ban đêm và chạng vạng. Tất cả đã chạy bằng checkpoint Helmet đang tích hợp với crop chồng lấn để bắt vùng đầu nhỏ.</p>
+        <p class="video-intro">Hai clip đầu là bộ test chính: một ca bình thường không sinh <b>no_helmet</b> và một đoạn cận cảnh có người thật sự không đội mũ đi sát camera. Hai clip còn lại mở rộng sang ban đêm và chạng vạng. Tất cả đã chạy bằng checkpoint Helmet đang tích hợp với crop chồng lấn để bắt vùng đầu nhỏ.</p>
 
         <div class="video-stage">
             <div class="video-player">
@@ -58,7 +58,7 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
             </aside>
         </div>
 
-        <div class="video-picker" role="list" aria-label="Chọn video demo Helmet">
+        <div class="video-picker" role="list" aria-label="Chọn video test Helmet">
             <button v-for="video in videos" :key="video.id" role="listitem" :aria-pressed="selectedId === video.id" @click="selectedId = video.id">
                 <span class="thumb"><img :src="video.poster" alt="" loading="lazy"><i>▶</i></span>
                 <span class="pick-copy"><small>{{ video.scenario }}</small><b>{{ video.title }}</b><span>{{ video.context }}</span></span>

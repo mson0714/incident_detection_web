@@ -116,7 +116,9 @@ class AccidentEventsTest extends TestCase
     {
         $id = $this->ingest()->json('id');
         $operator = $this->operator();
-        $this->actingAs($operator)->get('/van-hanh/canh-bao')->assertOk()->assertSee('Tai nạn');
+        $this->actingAs($operator)->get('/van-hanh/canh-bao')->assertOk()->assertSee('Tai nạn')
+            ->assertSee('TAI NẠN · RED LIGHT · NO HELMET · NGẬP LỤT')->assertSee('Xác nhận ở giây')->assertSee('/dashboard#incident-accident', false);
+        $this->actingAs($operator)->get('/van-hanh/canh-bao?type=traffic_accident')->assertOk()->assertSee('Xác nhận ở giây');
         $this->actingAs($operator)->get('/van-hanh/canh-bao/'.$id)->assertOk()
             ->assertSee('ACCIDENT AI')->assertSee('Vùng nghi vấn');
         $this->actingAs($operator)->post('/van-hanh/canh-bao/'.$id.'/xac-minh', ['status' => 'confirmed'])

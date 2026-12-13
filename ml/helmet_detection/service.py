@@ -7,14 +7,18 @@ import hmac
 import io
 import os
 import threading
+import time
+import urllib.request
+import json
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import Body, Depends, FastAPI, File, Header, HTTPException, Response, UploadFile
 from PIL import Image
 
 from . import PACKAGE_ROOT, WEB_ROOT
 from .calibration import load_profiles
+from .live import LiveSession
 from .inference import load_model, predict_image, predict_image_tiled
 from .runtime import sha256
 
@@ -129,7 +133,7 @@ def health():
 
 @app.post("/analyze", dependencies=[Depends(authorize)])
 def analyze(file: UploadFile = File(...)):
-    if not slot.acquire(blocking=False):
+    if not slot.acquire(timeout=5):
         raise HTTPException(429, "Worker đang bận.")
     try:
         data = file.file.read(MAX_BYTES + 1)
@@ -177,3 +181,107 @@ def analyze(file: UploadFile = File(...)):
         }
     finally:
         slot.release()
+
+
+def _web_env(name: str, default: str = "") -> str:
+    """Worker setting from the environment, else from the web app's own .env (the worker lives inside the web repo)."""
+    if os.getenv(name):
+        return os.environ[name]
+    env_file = WEB_ROOT / ".env"
+    if env_file.is_file():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            key, sep, value = line.partition("=")
+            if sep and key.strip() == name:
+                return value.strip().strip('"').strip("'")
+    return default
+
+
+EVENTS_URL = _web_env("HELMET_EVENTS_URL") or _web_env("APP_URL", "http://127.0.0.1:8000").rstrip("/") + "/api/v1/helmet/live/events"
+EVENTS_TOKEN = _web_env("HELMET_EVENTS_TOKEN")
+live_lock = threading.Lock()
+live_session: LiveSession | None = None
+
+
+def _run_settings():
+    model, digest, profile, settings = runtime()
+    run_settings = dict(settings)
+    tiled = bool(run_settings.pop("tiled", False))
+    return model, digest, profile, run_settings, tiled
+
+
+def _analyze_frame(image):
+    model, _, _, run_settings, tiled = _run_settings()
+    predictor = predict_image_tiled if tiled else predict_image
+    return predictor(image, WEIGHTS, model=model, device=os.getenv("HELMET_DEVICE", "auto"), **run_settings)
+
+
+def _predict_crop(image, imgsz):
+    model = runtime()[0]
+    return predict_image(image, WEIGHTS, model=model, device=os.getenv("HELMET_DEVICE", "auto"), imgsz=imgsz, iou=0.7,
+                         class_conf={0: 0.20, 1: 0.20})["detections"]
+
+
+def _push_event(camera: str):
+    def push(event: dict, evidence: bytes) -> None:
+        if not EVENTS_TOKEN:
+            raise RuntimeError("chưa đặt HELMET_EVENTS_TOKEN")
+        _, digest, profile, _, _ = _run_settings()
+        body = json.dumps({
+            **event,
+            "camera": camera,
+            "worker_event_id": f"{camera}-{int(time.time() * 1000)}",
+            "weights_sha256": digest,
+            "profile": profile,
+            "evidence_image": base64.b64encode(evidence).decode("ascii"),
+        }).encode()
+        request = urllib.request.Request(EVENTS_URL, body, {
+            "Content-Type": "application/json", "Accept": "application/json", "Authorization": f"Bearer {EVENTS_TOKEN}",
+        })
+        with urllib.request.urlopen(request, timeout=15) as response:
+            if response.status >= 300:
+                raise RuntimeError(f"HTTP {response.status}")
+    return push
+
+
+@app.post("/live/start", dependencies=[Depends(authorize)])
+def live_start(camera: str = Body(...), url: str = Body(...)):
+    """Start background detection on one camera. The web resolves `url` from its own camera catalog."""
+    global live_session
+    if not url.startswith("https://") or len(url) > 4096 or not 0 < len(camera) <= 40:
+        raise HTTPException(422, "Camera hoặc địa chỉ luồng không hợp lệ.")
+    with live_lock:
+        if live_session and live_session.running:
+            if live_session.camera == camera:
+                return live_session.status()
+            raise HTTPException(409, {"message": "Worker đang chạy camera khác.", "camera": live_session.camera})
+        try:
+            runtime()
+        except Exception as exc:
+            raise HTTPException(503, "Chưa nạp được checkpoint Helmet hợp lệ.") from exc
+        live_session = LiveSession(camera, url, analyze=_analyze_frame, predict_crop=_predict_crop,
+                                   push=_push_event(camera), lock=slot)
+        return live_session.status()
+
+
+@app.post("/live/stop", dependencies=[Depends(authorize)])
+def live_stop():
+    with live_lock:
+        if live_session:
+            live_session.stop()
+            live_session.thread.join(timeout=10)
+            return live_session.status()
+    return {"state": "idle"}
+
+
+@app.get("/live/status", dependencies=[Depends(authorize)])
+def live_status():
+    session = live_session
+    return session.status() if session else {"state": "idle"}
+
+
+@app.get("/live/frame", dependencies=[Depends(authorize)])
+def live_frame():
+    session = live_session
+    if not session or session.preview is None:
+        raise HTTPException(404, "Chưa có khung hình.")
+    return Response(content=session.preview, media_type="image/jpeg", headers={"Cache-Control": "no-store"})

@@ -55,10 +55,10 @@ const verdict = computed(() => {
 <template>
     <section class="helmet-videos accident-videos" aria-labelledby="accident-video-title">
         <header class="video-head">
-            <div><span class="incident-kicker">BỘ DEMO / KẾT QUẢ CHẠY MODEL</span><h3 id="accident-video-title">Phát hiện tai nạn trên video test</h3></div>
+            <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="accident-video-title">Phát hiện tai nạn trên video test</h3></div>
             <span class="video-count">{{ String(accidentClips.length).padStart(2, '0') }} CLIP · {{ accidentCount }} TAI NẠN / {{ accidentClips.length - accidentCount }} BÌNH THƯỜNG</span>
         </header>
-        <p class="video-intro">Video test của nhóm đã được chạy qua model <b>X3D-S tile scan</b> (<code>x3d_tiles_best.pt</code>) trước, kết quả lưu sẵn. Trình duyệt chỉ phát lại video và hiện khung, popup đúng thời điểm model xác nhận. Model chưa chạy trực tiếp trên web.</p>
+        <p class="video-intro">Video test của nhóm được chạy qua model <b>X3D-S tile scan</b> (<code>x3d_tiles_best.pt</code>) với cùng luật cảnh báo như trên camera. Khung và popup hiện đúng thời điểm model xác nhận tai nạn. Muốn chạy model trên camera trực tiếp, dùng khung Camera giám sát phía trên.</p>
 
         <div class="video-stage">
             <div class="video-player">
@@ -92,21 +92,21 @@ const verdict = computed(() => {
             </aside>
         </div>
 
-        <div class="video-picker" role="list" aria-label="Chọn video demo Tai nạn">
+        <div class="video-picker" role="list" aria-label="Chọn video test Tai nạn">
             <button v-for="clip in accidentClips" :key="clip.id" role="listitem" :aria-pressed="selectedId === clip.id" @click="choose(clip)">
                 <span class="thumb"><img :src="clip.poster" alt="" loading="lazy"><i>▶</i></span>
                 <span class="pick-copy"><small>{{ clip.expected === 'accident' ? 'Có sự kiện' : 'Đối chứng âm' }}</small><b>{{ clip.title }}</b><span>{{ formatSeconds(clip.duration) }} giây</span></span>
                 <span class="pick-result" :class="clip.alarms.length ? 'event' : 'normal'"><b>{{ clip.alarms.length }}</b><small>BÁO ĐỘNG</small></span>
             </button>
         </div>
-        <p class="video-note" role="note">Kết quả theo luật cảnh báo trong <code>configs/accident.yaml</code> (ngưỡng 0,97, xác minh thêm 2 giây). Đây là video test nhỏ, không phải phép đo độ chính xác tổng quát. Popup chỉ hiện trong trang này, không ghi vào lịch sử hay số liệu tổng quan.</p>
+        <p class="video-note" role="note">Kết quả theo luật cảnh báo trong <code>configs/accident.yaml</code> (ngưỡng 0,97, xác minh thêm 2 giây). Đây là video test nhỏ, không phải phép đo độ chính xác tổng quát.</p>
 
         <div v-if="popup" class="incident-popup-backdrop">
             <div class="incident-popup" role="alertdialog" aria-modal="true" aria-labelledby="accident-popup-title">
                 <span class="incident-kicker">CẢNH BÁO · ACC</span>
                 <h3 id="accident-popup-title">Phát hiện tai nạn giao thông</h3>
                 <p>{{ selected.title }} · giây {{ formatSeconds(popup.alarm.t) }} · p={{ popup.alarm.score.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) }}</p>
-                <p class="popup-note">Kết quả model chạy sẵn trên video test, không phải cảnh báo thật.</p>
+                <p class="popup-note">Vượt ngưỡng 0,97 và được xác minh thêm 2 giây.</p>
                 <div class="popup-actions"><button class="run-button" autofocus @click="popup = null">Đã xem</button></div>
             </div>
         </div>

@@ -78,7 +78,7 @@ onUnmounted(() => { disposed = true; stopPolling(); clearPreview(); });
 
 <template>
     <section class="helmet-console" aria-labelledby="helmet-console-title">
-        <header class="helmet-head"><div><span class="incident-kicker">LIVE WORKER / NO HELMET AI</span><h3 id="helmet-console-title">{{ canOperate ? 'Phân tích ảnh và tạo hồ sơ xác minh' : 'Demo nhận diện ngay trong mục Helmet' }}</h3></div><span class="worker-state" :class="{ ready: health?.ready }"><i></i>{{ health?.ready ? 'Worker sẵn sàng' : 'Worker chưa sẵn sàng' }}</span></header>
+        <header class="helmet-head"><div><span class="incident-kicker">PHÂN TÍCH ẢNH / NO HELMET AI</span><h3 id="helmet-console-title">{{ canOperate ? 'Phân tích ảnh và tạo hồ sơ xác minh' : 'Thử model trên ảnh mẫu' }}</h3></div><span class="worker-state" :class="{ ready: health?.ready }"><i></i>{{ health?.ready ? 'Worker sẵn sàng' : 'Worker chưa sẵn sàng' }}</span></header>
         <p class="helmet-note">Model đánh dấu vùng đầu <b>có mũ</b> hoặc <b>không mũ</b>. {{ canOperate ? 'Ứng viên không mũ được lưu vào kho vận hành;' : 'Bản demo công khai không lưu hồ sơ;' }} kết quả ảnh đơn chưa chứng minh người đó đang đi xe máy hay đủ căn cứ vi phạm.</p>
         <p v-if="health?.ready" class="helmet-note">Profile <code>{{ health.profile }}</code> · tối đa {{ maxMb }} MiB / 20 megapixel. Phần trăm là độ tin cậy từng bbox, không phải accuracy toàn model.</p>
         <p v-else-if="health" class="helmet-offline" role="status">{{ health.message }} <button @click="refreshHealth">Kiểm tra lại</button></p>

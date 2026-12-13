@@ -1,11 +1,14 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed } from 'vue';
 import { eventTypes } from '../lib/monitoring';
-import { createIncidentFixtures, incidentProfiles } from '../lib/incidentDetails';
-import IncidentEvidence from './IncidentEvidence.vue';
+import { incidentProfiles } from '../lib/incidentDetails';
 import RedlightVideoGallery from './RedlightVideoGallery.vue';
 import HelmetVideoGallery from './HelmetVideoGallery.vue';
 import AccidentVideoGallery from './AccidentVideoGallery.vue';
+import MonitoredCameras from './MonitoredCameras.vue';
+import ManualAnalysis from './ManualAnalysis.vue';
+import FloodSampleGallery from './FloodSampleGallery.vue';
+import FloodVideoGallery from './FloodVideoGallery.vue';
 
 const props = defineProps({ typeId: { type: String, required: true }, canOperate: Boolean });
 defineEmits(['back', 'open-type']);
@@ -15,69 +18,24 @@ const popup = computed(() => type.value.alert === 'popup');
 const policyText = computed(() => (popup.value
     ? 'Sự kiện được phát hiện sẽ hiện popup trên bảng điều khiển và giữ đến khi bấm "Đã xem".'
     : 'Sự kiện chỉ được ghi vào lịch sử kèm bằng chứng để xác minh sau, không hiện popup.'));
-const demoLabel = computed(() => ({ redlight: 'Bộ demo đã xử lý sẵn', helmet: 'Video demo đã xử lý', accident: 'Video test · kết quả chạy sẵn' })[props.typeId] ?? 'Demo giao diện · chưa kết nối suy luận');
+// Event type stored in the review queue (/van-hanh/canh-bao).
+const historyType = computed(() => ({ accident: 'traffic_accident', helmet: 'no_helmet', redlight: 'red_light_violation', flood: 'flood' })[props.typeId] ?? null);
+const demoLabel = computed(() => ({ redlight: 'Camera trực tiếp · clip · video test', helmet: 'Camera trực tiếp · ảnh · video test', accident: 'Camera trực tiếp · video test', flood: 'Camera trực tiếp · video test' })[props.typeId] ?? 'Demo giao diện · chưa kết nối suy luận');
 
-// Flood has no inference source yet: one mock event is "detected" on click and raises the popup.
-const sample = createIncidentFixtures(props.typeId)[0] ?? null;
-const phase = ref('idle');
-const detectedAt = ref('');
-const popupOpen = ref(false);
-let timer;
-function runDemo() {
-    if (phase.value === 'detecting') return;
-    phase.value = 'detecting';
-    popupOpen.value = false;
-    timer = setTimeout(() => {
-        detectedAt.value = new Date().toLocaleString('vi-VN');
-        phase.value = 'detected';
-        popupOpen.value = true;
-    }, 900);
-}
-function resetDemo() { phase.value = 'idle'; popupOpen.value = false; }
-onBeforeUnmount(() => clearTimeout(timer));
 </script>
 
 <template>
     <div class="incident-page" :style="{ '--event': type.color }">
         <div class="incident-breadcrumb"><button @click="$emit('back')">← Tổng quan</button><span>/</span><span>Chi tiết cảnh báo</span><span>/</span><strong>{{ type.short }}</strong></div>
-        <header class="incident-hero"><div><span class="incident-kicker">{{ profile.code }} / DEMO</span><h2>{{ type.description }}<span>.</span></h2><p>{{ profile.intro }}</p></div><div class="hero-model"><i></i><span>{{ type.model }}<small>{{ demoLabel }}</small></span></div></header>
+        <header class="incident-hero"><div><span class="incident-kicker">{{ profile.code }} / GIÁM SÁT</span><h2>{{ type.description }}<span>.</span></h2><p>{{ profile.intro }}</p></div><div class="hero-model"><i></i><span>{{ type.model }}<small>{{ demoLabel }}</small></span></div></header>
         <nav class="incident-type-tabs" aria-label="Nhóm cảnh báo"><button v-for="item in eventTypes" :key="item.id" :aria-current="item.id === typeId ? 'page' : undefined" :style="{ '--type-color': item.color }" @click="$emit('open-type', item.id)"><i></i>{{ item.short }}</button></nav>
-        <p class="incident-policy" :class="{ popup }"><b>{{ popup ? 'POPUP CẢNH BÁO' : 'CHỈ LƯU LỊCH SỬ' }}</b>{{ policyText }}</p>
+        <p class="incident-policy" :class="{ popup }"><b>{{ popup ? 'POPUP CẢNH BÁO' : 'CHỈ LƯU LỊCH SỬ' }}</b>{{ policyText }}<a v-if="historyType" class="incident-history" :href="`/van-hanh/canh-bao?type=${historyType}`">Lịch sử {{ type.short }}{{ canOperate ? '' : ' (cần đăng nhập)' }} →</a></p>
+        <MonitoredCameras :type-id="typeId" :can-operate="canOperate" />
+        <ManualAnalysis :type-id="typeId" :can-operate="canOperate" />
         <RedlightVideoGallery v-if="typeId === 'redlight'" />
         <HelmetVideoGallery v-else-if="typeId === 'helmet'" />
         <AccidentVideoGallery v-else-if="typeId === 'accident'" />
-        <section v-else class="incident-run" aria-labelledby="incident-run-title">
-            <p class="incident-demo" role="note"><b>UI DEMO</b> Mô hình {{ type.short.toLowerCase() }} chưa kết nối. Dữ liệu và sơ đồ bên dưới là minh họa, không lưu vào hệ thống và không ảnh hưởng số liệu tổng quan.</p>
-            <div class="run-grid">
-                <div>
-                    <IncidentEvidence :type="typeId" :camera="sample.camera" />
-                </div>
-                <div class="run-side">
-                    <span class="incident-kicker">{{ profile.code }} / SỰ KIỆN MẪU</span>
-                    <h3 id="incident-run-title">{{ profile.evidenceLabel }}</h3>
-                    <p>{{ profile.scenario }}</p>
-                    <button class="run-button" :disabled="phase === 'detecting'" @click="runDemo">{{ phase === 'detecting' ? 'Đang phân tích…' : phase === 'detected' ? 'Chạy lại demo' : 'Chạy demo phát hiện' }}</button>
-                    <div v-if="phase === 'detected'" class="run-result" role="status">
-                        <header><strong>Đã phát hiện sự kiện</strong><span>Nghi vấn</span></header>
-                        <dl>
-                            <div><dt>Thời điểm</dt><dd>{{ detectedAt }}</dd></div>
-                            <div><dt>Camera</dt><dd>{{ sample.camera }} · {{ sample.location }}</dd></div>
-                            <div v-for="[label, value] in profile.facts.slice(0, 3)" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
-                        </dl>
-                        <button class="link-button" @click="popupOpen = true">Phát lại thông báo</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <div v-if="popupOpen" class="incident-popup-backdrop">
-            <div class="incident-popup" role="alertdialog" aria-modal="true" aria-labelledby="incident-popup-title">
-                <span class="incident-kicker">CẢNH BÁO · {{ profile.code }}</span>
-                <h3 id="incident-popup-title">{{ type.description }}</h3>
-                <p>{{ sample.camera }} · {{ sample.location }} · {{ detectedAt }}</p>
-                <p class="popup-note">Thông báo mẫu, không phải cảnh báo thật.</p>
-                <div class="popup-actions"><button class="run-button" autofocus @click="popupOpen = false">Đã xem</button><button class="link-button" @click="resetDemo">Đóng và đặt lại</button></div>
-            </div>
-        </div>
+        <template v-else-if="typeId === 'flood'"><FloodVideoGallery /><FloodSampleGallery /></template>
     </div>
 </template>
 
@@ -112,6 +70,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 .incident-policy b { color: var(--muted); font: 500 12px var(--mono); letter-spacing: .1em; }
 .incident-policy.popup { border-color: color-mix(in srgb, var(--event) 45%, transparent); }
 .incident-policy.popup b { color: var(--event); }
+.incident-history { margin-left: auto; color: var(--event); font-weight: 600; white-space: nowrap; }
 
 .incident-run { display: grid; gap: 18px; }
 .run-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); gap: 18px; align-items: start; }

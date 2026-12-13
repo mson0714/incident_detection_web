@@ -7,7 +7,7 @@ test('the monitoring catalog has no hardcoded incident counts', () => {
 });
 
 test('camera map excludes missing and invalid coordinates rather than inventing positions', () => {
-    assert.deepEqual(mappedCameras(overviewCameras).map((camera) => camera.id), ['CMR-0322', 'NCAM271']);
+    assert.deepEqual(mappedCameras(overviewCameras).map((camera) => camera.id), ['CMR-0398', 'CMR-0003']);
     assert.deepEqual(mappedCameras([{ id: 'ok', latitude: 10.78, longitude: 106.7 }]).map((camera) => camera.id), ['ok']);
     assert.deepEqual(mappedCameras([
         { latitude: null, longitude: null }, { latitude: 91, longitude: 106 },

@@ -18,8 +18,8 @@ php artisan serve --host=127.0.0.1 --port=8000
 Bật worker phát hiện trực tiếp (tùy chọn, cho bước 3; cần GPU và Python 3.12 có torch):
 
 ```powershell
-$env:ACCIDENT_API_TOKEN = "<token trong .env của web>"
-py -3.12 scripts/accident/live_worker.py
+cd D:\incident_detection
+& .\scripts\accident\start_live_worker.ps1   # tự đọc ACCIDENT_API_TOKEN từ .env của web
 ```
 
 Đẩy sự kiện Accident từ máy AI vào web (xem mục 4):
@@ -41,21 +41,25 @@ Chạy lại lệnh trên không tạo trùng sự kiện (id lấy từ camera 
 
 - Danh mục chỉ gồm camera phát được video trong web (Seattle SDOT, DelDOT, YouTube live). Nói rõ: chưa có nguồn công khai ở Việt Nam phát video xem được; camera Việt Nam cần thỏa thuận luồng RTSP/HLS với đơn vị quản lý (xem `docs/cctv-sources.md`).
 - Chọn một camera Seattle: video HLS chạy trực tiếp (nguồn ở nước ngoài, có thể mất 30–60 giây mới có hình).
-- Phát hiện trực tiếp (cần bật worker, xem mục 1): chọn camera Seattle, trong khung "Phát hiện bằng AI" để model là Tai nạn, bấm "Bắt đầu phát hiện". Sau khoảng 5–10 giây hiện số liệu (giây đã theo dõi, xác suất cao nhất, tốc độ chấm). Nói rõ: đây là camera nước ngoài, cảnh bình thường nên đúng ra không có cảnh báo; nếu có cảnh báo là báo nhầm (xem giới hạn trong `docs/accident_evaluation.md`).
+- Camera có nhãn "Gắn: Tai nạn" hay "Gắn: Vượt đèn đỏ" đang được model đó theo dõi; nút "Mở trang …" dẫn sang trang chi tiết. Nói rõ: mỗi camera phục vụ một model, chọn theo vị trí (nút giao đông xe cho Tai nạn, nút giao có đèn cho Vượt đèn đỏ); 4 model trên một camera không khả thi với GPU hiện có.
 
 ## 4. Tai nạn (3 phút) — có popup
 
-1. Mở trang Tai nạn. Chọn một clip "Đối chứng âm": model không báo động.
-2. Chọn clip có sự kiện (ví dụ `test2`): khung cam "Đang xác minh" xuất hiện trước, rồi khung đỏ "TAI NẠN" và popup đúng giây model xác nhận.
-3. Nói rõ trang này phát lại kết quả chạy sẵn bằng `x3d_tiles_best.pt`; model chưa chạy trực tiếp trên web.
-4. Đẩy sự kiện thật vào hệ thống bằng `push_events.py`: sau tối đa 10 giây popup toàn hệ thống hiện ra trên mọi trang, bấm "Đã xem" để tắt, "Mở hồ sơ xác minh" để xem bằng chứng và bấm Xác nhận hoặc Báo nhầm.
+1. Mục "Camera giám sát" ở đầu trang (cần bật worker, xem mục 1): camera CMR-0398 đang phát, bấm "Bắt đầu phát hiện". Sau khoảng 5–10 giây hiện số liệu (giây đã theo dõi, xác suất cao nhất, tốc độ chấm). Câu nói: "model đang chạy trên luồng thật; không có cảnh báo vì giao thông đang bình thường. Khi triển khai thật worker chạy liên tục; trong demo nhóm bật bằng tay để chủ động thời điểm." Nếu có cảnh báo trên cảnh bình thường là báo nhầm (xem `docs/accident_evaluation.md`). Bấm "Dừng phát hiện" trước khi chuyển sang bộ demo. Nếu CMR-0398 mất hình, chọn CMR-0055.
+2. Kéo xuống bộ demo. Chọn một clip "Đối chứng âm": model không báo động.
+3. Chọn clip có sự kiện (ví dụ `test2`): khung cam "Đang xác minh" xuất hiện trước, rồi khung đỏ "TAI NẠN" và popup đúng giây model xác nhận.
+4. Nói rõ bộ demo phát lại kết quả chạy sẵn bằng `x3d_tiles_best.pt` trên clip có tai nạn, vì không thể chờ tai nạn xảy ra trên camera thật.
+5. Đẩy sự kiện thật vào hệ thống bằng `push_events.py`: sau tối đa 10 giây popup toàn hệ thống hiện ra trên mọi trang, bấm "Đã xem" để tắt, "Mở hồ sơ xác minh" để xem bằng chứng và bấm Xác nhận hoặc Báo nhầm.
 
 ## 5. Vượt đèn đỏ (1–2 phút) — chỉ lưu lịch sử
 
-- Hai ca có sẵn: giao thông bình thường (không có ứng viên) và ca có vi phạm. Không popup.
+- Mục "Camera giám sát": CMR-0003 (Seattle, camera cố định) hoặc KCAM184 (DelDOT, PTZ). Bấm "Kẻ vạch và bắt đầu phát hiện", kiểm tra vạch gợi ý khớp hình (KCAM184 có thể đã xoay: "Kẻ lại 5 điểm"), rồi "Xác nhận vạch và bật AI". Cần worker Red Light (`red_light_ai`, cổng 8091) đang chạy.
+- Mục "Phân tích thủ công": chạy clip mẫu đúng góc đã hiệu chỉnh; ứng viên vào lịch sử sự kiện.
+- Bộ demo: giao thông bình thường (không có ứng viên) và ca có vi phạm. Không popup.
 
 ## 6. Mũ bảo hiểm (1–2 phút) — chỉ lưu lịch sử
 
+- Chưa gắn camera: model nhận ảnh tĩnh. Mục "Phân tích thủ công": chạy ảnh mẫu hoặc tải ảnh lên (cần worker Helmet, `helmet_ai`, cổng 8092).
 - Bốn clip: một đối chứng âm, ba clip có sự kiện (ban ngày, ban đêm, chạng vạng). Số lượng là tổng khung bao, không phải số người.
 - Nói rõ giới hạn: model nhận diện vùng đầu, chưa gắn người với xe máy.
 
@@ -65,7 +69,7 @@ Chạy lại lệnh trên không tạo trùng sự kiện (id lấy từ camera 
 
 ## 8. Lịch sử sự kiện (1 phút)
 
-- Menu "Lịch sử sự kiện": lọc theo loại, nguồn, trạng thái; mở hồ sơ để xem bằng chứng và nhật ký xác minh. Trạng thái: Chờ xác minh, Đã xác nhận, Báo nhầm.
+- Menu "Lịch sử sự kiện" (hoặc link "Lịch sử …" trên trang từng model, đã lọc sẵn): hồ sơ Tai nạn, Vượt đèn đỏ, Mũ bảo hiểm ở chung một kho; lọc theo loại, nguồn, trạng thái; mở hồ sơ để xem bằng chứng và nhật ký xác minh. Trạng thái: Chờ xác minh, Đã xác nhận, Báo nhầm.
 
 ## Câu hỏi thường gặp
 

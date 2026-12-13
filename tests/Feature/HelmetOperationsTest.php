@@ -86,7 +86,7 @@ class HelmetOperationsTest extends TestCase
             'note' => 'Demo',
         ]]);
         try {
-            $this->get('/van-hanh/no-helmet')->assertRedirect('/dashboard#incident-helmet');
+            $this->get('/van-hanh/no-helmet')->assertRedirect('/dashboard?clip=1#incident-helmet');
             $this->getJson('/api/v1/helmet/health')->assertOk()
                 ->assertJsonPath('ready', true)->assertJsonPath('sample.camera', 'DEMO-HLM-01');
             $this->get('/api/v1/helmet/sample')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
@@ -124,6 +124,51 @@ class HelmetOperationsTest extends TestCase
         } finally {
             @unlink($sample);
         }
+    }
+
+    public function test_live_session_starts_on_an_assigned_camera_and_ingests_only_worker_events(): void
+    {
+        Storage::fake('local');
+        config(['helmet.url' => 'http://helmet.test', 'helmet.token' => 'secret', 'helmet.events_token' => 'events-secret',
+            // An HLS camera keeps yt-dlp out of the test; the stream address must come from the catalog.
+            'camera_models.helmet.cameras' => [['id' => 'CMR-0398', 'reason' => 'test']]]);
+        Http::preventStrayRequests();
+        Http::fake([
+            'helmet.test/live/start' => Http::response(['state' => 'starting', 'camera' => 'CMR-0398']),
+            'helmet.test/live/status' => Http::response(['state' => 'running', 'camera' => 'CMR-0398', 'frames' => 12,
+                'helmet' => 9, 'no_helmet_raw' => 3, 'verified' => 1, 'events' => 0, 'has_preview' => true, 'message' => '']),
+            'helmet.test/live/stop' => Http::response(['state' => 'stopped']),
+        ]);
+
+        $this->postJson('/api/v1/helmet/live', ['camera' => 'CMR-0398'])->assertUnauthorized();
+        $this->actingAs($this->operator());
+        $this->postJson('/api/v1/helmet/live', ['camera' => 'CMR-0055'])->assertStatus(422);
+        $this->postJson('/api/v1/helmet/live', ['camera' => 'CMR-0398'])->assertStatus(202);
+        Http::assertSent(fn ($request) => $request->url() === 'http://helmet.test/live/start'
+            && $request['camera'] === 'CMR-0398' && str_starts_with($request['url'], 'https://61e0c5d388c2e.streamlock.net/'));
+        $this->getJson('/api/v1/helmet/live')->assertOk()->assertJsonPath('data.state', 'running')
+            ->assertJsonPath('data.frames', 12)->assertJsonPath('data.verified', 1);
+        $this->deleteJson('/api/v1/helmet/live')->assertOk();
+
+        $event = [
+            'camera' => 'CMR-0398', 'worker_event_id' => 'CMR-0398-1734', 'weights_sha256' => self::WEIGHTS,
+            'profile' => self::PROFILE, 't' => 42.5, 'image_width' => 100, 'image_height' => 100,
+            'confidence' => .41, 'verify_confidence' => .77, 'hits' => 2, 'window' => 3, 'xyxy' => [10, 10, 30, 30],
+            'evidence_image' => base64_encode($this->jpeg()),
+        ];
+        $this->postJson('/api/v1/helmet/live/events', $event)->assertUnauthorized();
+        $this->postJson('/api/v1/helmet/live/events', ['camera' => 'CMR-0055'] + $event, ['Authorization' => 'Bearer events-secret'])->assertStatus(422);
+        $run = $this->postJson('/api/v1/helmet/live/events', $event, ['Authorization' => 'Bearer events-secret'])
+            ->assertCreated()->json('data.run');
+        $this->postJson('/api/v1/helmet/live/events', $event, ['Authorization' => 'Bearer events-secret'])->assertOk();
+        $this->assertDatabaseCount('traffic_events', 1);
+        $stored = TrafficEvent::firstOrFail();
+        $this->assertSame(['no_helmet', 'live', 'CMR-0398'], [$stored->event_type, $stored->source_kind, $stored->camera]);
+        $this->assertEqualsWithDelta(.77, (float) $stored->vehicle_confidence, 1e-6);
+        $this->assertNotNull($run);
+        $this->get('/van-hanh/canh-bao/'.$stored->id.'/anh')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+        $this->get('/van-hanh/canh-bao/'.$stored->id)->assertOk()->assertSee('77%')
+            ->assertSee('Camera trực tiếp')->assertSee('2/3 khung')->assertDontSee('Ảnh tải lên');
     }
 
     public function test_upload_validation_privacy_and_worker_report_checks(): void

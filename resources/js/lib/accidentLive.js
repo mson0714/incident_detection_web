@@ -32,3 +32,23 @@ export function liveStateText(status, cameraId) {
         default: return { text: 'Worker sẵn sàng.', busy: false, tone: 'idle' };
     }
 }
+
+// Proof that the worker is really working: is the stream position still moving, and is the model scoring anything?
+// staleSeconds = wall-clock seconds since the stream position `t` last changed.
+export function liveActivity(status, staleSeconds) {
+    const position = status?.t == null ? '—' : Math.round(status.t).toLocaleString('vi-VN');
+    const reading = status?.t != null && staleSeconds < 10;
+    const tiles = status?.tiles ?? null;
+    const scored = status?.tiles_scored ?? null;
+    let scoring;
+    if (scored == null || tiles == null) scoring = 'Đang chờ khung đầu tiên…';
+    else if (scored === 0) scoring = `Không ô nào trong ${tiles} ô có chuyển động, model chưa cần chấm (đường vắng hoặc đứng yên).`;
+    else scoring = `Model đang chấm ${scored}/${tiles} ô có chuyển động.`;
+    return {
+        reading,
+        readingText: reading ? `Đang đọc luồng · giây ${position}` : status?.t == null ? 'Chưa đọc được khung nào' : `Không có khung mới ${Math.round(staleSeconds)} giây`,
+        scoring,
+        scored: scored ?? 0,
+        tiles,
+    };
+}

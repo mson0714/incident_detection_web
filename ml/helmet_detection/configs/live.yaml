@@ -1,0 +1,34 @@
+# Background no-helmet detection on a live camera (ml/helmet_detection/live.py).
+# A no_helmet box becomes an event for operator review only after all four filters below.
+# Starting values from the 13/12/2026 trial on the Cisarua / Davao cameras; not yet calibrated on labelled live data.
+
+step_sec: 1.0              # seconds between two analysed frames
+
+# 1. Candidate: the full-frame + tile pass of the normal profile, then:
+detect_conf: 0.34          # minimum no_helmet confidence in the first pass
+min_head_px: 24            # heads smaller than this (box height, px of the camera frame) are dropped
+
+# 2. Second look on an enlarged crop around the head; the model sees it close up, as in training.
+#    Only small heads are re-checked: cropping a head that is already large does not enlarge it (the crop is
+#    downscaled back to imgsz), and on the 13/12 test clip it lost the one true no-helmet head. Larger heads
+#    need a surer first pass instead.
+verify:
+  max_head_px: 96          # heads taller than this skip the crop check...
+  large_head_conf: 0.40    # ...and need at least this no_helmet confidence in the first pass
+  crop_scale: 3.0          # crop side = crop_scale x the larger side of the head box
+  min_crop_px: 128         # never crop smaller than this
+  imgsz: 640               # model input size for the crop
+  conf: 0.50               # no_helmet must come back at least this sure on the crop
+  helmet_veto: true        # a helmet box at the same spot on the crop that is surer cancels the candidate
+
+# 3. Seen again: the same head (centre within match_dist x head height) verified in `hits` of the last `window` frames.
+confirm:
+  window: 3
+  hits: 2
+  match_dist: 2.0
+
+# 4. No repeats: after an event, the same spot (centre within cooldown_dist x head height) stays quiet.
+cooldown_sec: 30
+cooldown_dist: 3.0
+
+preview_max_px: 960        # size of the "model is running" frame shown on the web

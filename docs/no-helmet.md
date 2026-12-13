@@ -68,7 +68,7 @@ HELMET_WORKER_TIMEOUT=60
 
 Không dùng biến `VITE_` cho token. Docker cần URL worker truy cập được từ container, thường là `http://host.docker.internal:8092`. Checkpoint/dataset không nằm trong image Laravel.
 
-Ảnh demo mặc định nằm trong dataset local ở `../helmet_ai/Helmet_CCTV_Expanded_20261117/images/val/cctv_v8_p01_00884d199ce25fbd21e0.jpg` và bị khóa bằng SHA-256. Có thể đổi đường dẫn bằng `HELMET_DEMO_IMAGE`, nhưng file thay thế phải là đúng ảnh đã đăng ký hoặc phải cập nhật hash trong cấu hình có kiểm soát. Dataset không được đưa vào Git.
+Ảnh demo mặc định nằm trong repo: `ml/helmet_detection/samples/nohelmet-closeup.jpg` (khung 2,3 giây của `public/media/helmet-nohelmet-closeup.mp4`, nguồn Pexels 37247221; model trả 1 ứng viên không mũ) và bị khóa bằng SHA-256 trong `config/helmet.php`. Đổi ảnh bằng `HELMET_DEMO_IMAGE` thì phải đặt cả `HELMET_DEMO_SHA256` của ảnh mới.
 
 Biến worker hỗ trợ:
 
@@ -114,3 +114,18 @@ python -m pytest tests/test_pipeline.py -q
 ```
 
 Để thử worker độc lập, mở `http://127.0.0.1:8092/health`. Nếu web báo chưa sẵn sàng, kiểm tra checkpoint, `HELMET_API_TOKEN`, URL worker và khởi động lại tiến trình sau khi đổi `.env`/config cache.
+
+## Phát hiện chạy ngầm trên camera trực tiếp
+
+Trang Mũ bảo hiểm gắn 2 camera YouTube trực tiếp đông xe máy (`config/camera_models.php`): Cisarua (Indonesia) và Davao (Philippines). Đăng nhập vận hành, chọn camera, bấm **Bắt đầu phát hiện**:
+
+- Laravel lấy địa chỉ HLS của camera từ danh mục (YouTube cần `yt-dlp`, đặt `CCTV_YT_DLP_PATH`) và gọi `POST /live/start` của worker. Worker chạy ngầm (`ml/helmet_detection/live.py`) tới khi bấm **Dừng**, kể cả khi đóng trang. Mỗi lúc chỉ một camera.
+- Worker lấy 1 khung cho mỗi giây video (theo thời gian của luồng, vì HLS về theo từng đoạn vài giây), chậm hơn trực tiếp vài giây. Trang hiện trạng thái, khung hình mới nhất và phễu đếm: lượt đầu có mũ → box "không mũ" thô → qua kiểm tra → gửi xác minh.
+- Một người không đội mũ chỉ được gửi về web (`POST /api/v1/helmet/live/events`, bearer `HELMET_EVENTS_TOKEN`; worker đọc token và `APP_URL` từ `.env` của web) khi qua 4 lớp lọc trong `ml/helmet_detection/configs/live.yaml`:
+  1. no_helmet ≥ 0,34 và đầu cao ≥ 24 px;
+  2. đầu nhỏ (≤ 96 px): chạy lại model trên ảnh cắt quanh đầu phóng to, phải ra no_helmet ≥ 0,50 và không bị box có mũ chắc hơn phủ quyết; đầu lớn hơn: độ tin cậy lượt đầu ≥ 0,40;
+  3. cùng một người qua lớp 2 ở ít nhất 2 trong 3 khung liền nhau;
+  4. cùng chỗ đó 30 giây không báo lại.
+- Sự kiện vào lịch sử với `source_kind = live`, độ tin cậy là độ tin cậy ở bước kiểm tra; ảnh bằng chứng có khoanh đỏ quanh đầu.
+- Chạy thử 13/12/2026 trên Cisarua, 3 phút (195 khung): 230 lượt đầu có mũ, 7 box không mũ thô, 0 sự kiện. Các ngưỡng chưa được hiệu chỉnh trên dữ liệu có nhãn; model yếu ở lớp `no_helmet` nên bộ lọc ưu tiên ít báo nhầm hơn là bắt hết.
+- Test bộ lọc: `py -3.12 -m pytest ml/tests`.

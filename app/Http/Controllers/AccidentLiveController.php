@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\CameraAssignments;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\JsonResponse;
@@ -44,6 +45,8 @@ class AccidentLiveController extends Controller
             'max_p' => isset($data['max_p']) ? (float) $data['max_p'] : null,
             'alarms' => (int) ($data['alarms'] ?? 0),
             'step_ms' => isset($data['step_ms']) ? (int) $data['step_ms'] : null,
+            'tiles' => isset($data['tiles']) ? (int) $data['tiles'] : null,
+            'tiles_scored' => isset($data['tiles_scored']) ? (int) $data['tiles_scored'] : null,
             'message' => is_string($data['message'] ?? null) ? mb_substr($data['message'], 0, 200) : '',
         ]]);
     }
@@ -54,6 +57,9 @@ class AccidentLiveController extends Controller
         $camera = collect(app(CctvController::class)->catalog())->firstWhere('id', $validated['camera']);
         if (! $camera) {
             return response()->json(['message' => 'Không tìm thấy camera.'], 404);
+        }
+        if (! in_array($camera['id'], CameraAssignments::idsFor('accident'), true)) {
+            return response()->json(['message' => 'Camera này chưa được gắn model Tai nạn (config/camera_models.php).'], 422);
         }
         if (($camera['playback'] ?? '') !== 'hls') {
             return response()->json(['message' => 'Camera YouTube chưa chạy được model; hãy chọn camera Seattle SDOT hoặc DelDOT.'], 422);
