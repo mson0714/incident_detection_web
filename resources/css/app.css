@@ -650,3 +650,10 @@ button.alert-item[aria-pressed=true] { background: var(--accent-soft); box-shado
     scroll-behavior: auto !important;
   }
 }
+
+.account-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(230,237,246,.03); }
+.account-name { display: grid; gap: 2px; min-width: 0; }
+.account-name strong { overflow: hidden; color: var(--ink); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.account-name small { color: var(--muted); font-size: 11px; }
+.account-box button { flex: none; min-height: 32px; padding: 0 12px; border: 1px solid var(--line-hi); border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.account-box button:hover { border-color: var(--ink); }

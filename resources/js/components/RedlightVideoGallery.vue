@@ -43,9 +43,9 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
     <section class="redlight-videos" aria-labelledby="redlight-video-title">
         <header class="video-head">
             <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="redlight-video-title">Hai ca Red Light để trình diễn</h3></div>
-            <span class="video-count">02 CLIP · 0 / 1 SỰ KIỆN</span>
+            <span class="video-count">02 CLIP · 1 CA VI PHẠM</span>
         </header>
-        <p class="video-intro">Video dưới đây là kết quả của checkpoint Red Light hiện tại; mỗi clip dùng đúng cấu hình camera của nó. Có thể chạy lại cùng clip qua worker ở khung Phân tích clip.</p>
+        <p class="video-intro">Video dưới đây là kết quả của checkpoint Red Light hiện tại; mỗi clip dùng đúng cấu hình camera của nó.</p>
 
         <div class="video-stage">
             <div class="video-player">

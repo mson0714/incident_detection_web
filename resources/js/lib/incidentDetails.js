@@ -26,7 +26,7 @@ export const incidentProfiles = {
         checklist: ['Đối chiếu thời điểm chuyển pha với thời điểm qua vạch.', 'Kiểm tra hướng rẽ và phạm vi tín hiệu áp dụng.', 'Loại trừ tình huống được điều tiết hoặc ưu tiên.'],
     },
     flood: {
-        code: 'FLD', intro: 'Quan sát vùng nước trên mặt đường và mức ảnh hưởng lưu thông.',
+        code: 'FLD', intro: 'Phát hiện nghi vấn ngập trên mặt đường từ cả khung hình camera; không đo độ sâu hay mức ảnh hưởng lưu thông.',
         scenario: 'Vùng nước minh họa được khoanh trên mặt đường; không phải kết quả đo độ sâu.',
         evidenceLabel: 'Vùng ngập minh họa', measurement: 'Diện tích vùng ảnh', value: '36', unit: '% ROI mô phỏng',
         facts: [['Phân loại mẫu', 'Nước trên mặt đường'], ['Độ sâu ngập', 'Chưa có cảm biến'], ['Vùng quan sát', 'Mặt đường · ROI C'], ['Khả năng lưu thông', 'Chưa xác minh']],

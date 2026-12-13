@@ -58,7 +58,7 @@ const connectedCount = computed(() => ['accident', 'redlight', 'helmet', 'flood'
 const cameraCount = computed(() => cameras.value.length);
 const statusNames = { suspected: 'Nghi vấn', confirmed: 'Đã xác nhận', false_positive: 'Báo nhầm' };
 const feeds = { accident: accidentFeed, redlight: redlightFeed, helmet: helmetFeed, flood: floodFeed };
-const eventNames = { traffic_accident: 'Tai nạn', no_helmet: 'No Helmet', red_light_violation: 'Red Light', flood: 'Ngập lụt' };
+const eventNames = { traffic_accident: 'Tai nạn', no_helmet: 'Mũ bảo hiểm', red_light_violation: 'Vượt đèn đỏ', flood: 'Ngập lụt' };
 const eventColors = { traffic_accident: '#ff756f', no_helmet: '#f4a261', red_light_violation: '#e8cd74', flood: '#75b9f3' };
 const sourceNames = { sample: 'Clip mẫu', upload: 'Clip tải lên', live: 'Camera trực tiếp' };
 // Counts come from the server (last 24 h and awaiting review); a type with no feed has no number to show.
@@ -104,7 +104,7 @@ function selectCamera(id) {
 
 <template>
     <div class="monitoring">
-        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Cả 4 model chạy trên camera trực tiếp đã gắn cho từng model; Red Light còn nhận clip, No Helmet nhận ảnh. Mọi kết quả cần người xem lại.</span></div>
+        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Cả 4 model chạy trên camera trực tiếp đã gắn cho từng model; Vượt đèn đỏ còn nhận clip, Mũ bảo hiểm còn nhận ảnh. Mọi kết quả cần người xem lại.</span></div>
 
         <section aria-label="Tổng quan sự kiện">
             <div class="section-label"><span class="eyebrow">Tổng quan sự kiện</span></div>
@@ -119,7 +119,7 @@ function selectCamera(id) {
         </section>
 
         <section class="monitor-panel model-rail" aria-label="Bốn mô hình AI hỗ trợ quản lý đô thị">
-            <header class="monitor-panel-head"><div><span class="section-number">01 / AI CAPABILITY MAP</span><h2>4 mô hình AI · 1 trung tâm điều hành</h2></div><span class="model-rail-status">Tai nạn · Red Light · CCTV trực tiếp</span></header>
+            <header class="monitor-panel-head"><div><span class="section-number">01 / AI CAPABILITY MAP</span><h2>4 mô hình AI · 1 trung tâm điều hành</h2></div><span class="model-rail-status">Tai nạn · Mũ bảo hiểm · Vượt đèn đỏ · Ngập lụt</span></header>
             <div class="model-rail-grid">
                 <button v-for="(type, index) in eventTypes" :key="type.id" class="model-card" :style="{ '--event-color': type.color, '--reveal-order': index }" @click="$emit('open-incident', type.id)">
                     <span class="model-card-index">0{{ index + 1 }}</span>
@@ -148,9 +148,9 @@ function selectCamera(id) {
                 <aside class="camera-directory" aria-label="Camera quan sát nhanh">
                     <div class="directory-heading">CAMERA ĐÃ GẮN MODEL <span>{{ String(cameraCount).padStart(2, '0') }}</span></div>
                     <button v-for="(item, index) in cameras" :key="item.id" :class="{ selected: camera.id === item.id }" :aria-pressed="camera.id === item.id" @click="selectCamera(item.id)">
-                        <span class="camera-index">0{{ index + 1 }}</span><span><strong>{{ item.name }}</strong><small>{{ item.region }}</small><em>{{ modelLabels[item.model] ?? 'Video trực tiếp' }}</em></span>
+                        <span class="camera-index">0{{ index + 1 }}</span><span><strong>{{ item.name }}</strong><small>{{ item.region }}</small><em>{{ (item.models ?? [item.model]).map((model) => modelLabels[model]).filter(Boolean).join(' · ') || 'Video trực tiếp' }}</em></span>
                     </button>
-                    <div class="directory-note"><span class="directory-rule"></span><p>Mỗi camera phục vụ một model.<br>Bật phát hiện ở trang của model đó.</p></div>
+                    <div class="directory-note"><span class="directory-rule"></span><p>Một camera có thể phục vụ nhiều model.<br>Bật phát hiện ở trang của model đó.</p></div>
                     <button class="all-cameras" @click="$emit('open-cctv')">Mở danh mục CCTV <span aria-hidden="true">↗</span></button>
                 </aside>
             </div>
@@ -159,7 +159,7 @@ function selectCamera(id) {
         <div class="monitoring-bottom">
             <section class="monitor-panel recent-events" aria-labelledby="recent-events-title">
                 <header class="monitor-panel-head"><div><span class="section-number">03 / EVENT LOG</span><h2 id="recent-events-title">Sự kiện gần đây</h2></div><span class="demo-label">KHO XÁC MINH</span></header>
-                <p v-if="!canOperate" class="event-empty"><a href="/van-hanh/canh-bao">Đăng nhập vận hành</a> để xem hồ sơ từ clip.</p>
+                <p v-if="!canOperate" class="event-empty"><a href="/van-hanh/canh-bao">Đăng nhập vận hành</a> để xem hồ sơ cảnh báo.</p>
                 <p v-else-if="feedError" class="event-empty" role="alert">Không tải đủ kho cảnh báo. <button @click="redlightFeed.load(undefined, { clear: true }); helmetFeed.load(undefined, { clear: true }); accidentFeed.load(undefined, { clear: true })">Thử lại</button></p>
                 <p v-else-if="!feedsReady" class="event-empty" role="status">Đang tải hồ sơ…</p>
                 <p v-else-if="!events.length" class="event-empty">Chưa có hồ sơ sự kiện nào.</p>
@@ -186,7 +186,7 @@ function selectCamera(id) {
                 <div class="system-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg><span>Luồng chuẩn: CCTV → AI inference → cảnh báo → xác minh → nhật ký điều hành.<br>Chỉ Tai nạn và Ngập lụt hiện popup; Vượt đèn đỏ và Mũ bảo hiểm lưu lịch sử.</span></div>
             </section>
         </div>
-        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Tai nạn · Red Light · No Helmet · kho xác minh nội bộ</span></footer>
+        <footer class="monitoring-footer"><span>AIRSCOPE / URBAN INTELLIGENCE</span><span>Tai nạn · Mũ bảo hiểm · Vượt đèn đỏ · Ngập lụt · kho xác minh nội bộ</span></footer>
     </div>
 </template>
 

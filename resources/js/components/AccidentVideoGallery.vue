@@ -99,7 +99,7 @@ const verdict = computed(() => {
                 <span class="pick-result" :class="clip.alarms.length ? 'event' : 'normal'"><b>{{ clip.alarms.length }}</b><small>BÁO ĐỘNG</small></span>
             </button>
         </div>
-        <p class="video-note" role="note">Kết quả theo luật cảnh báo trong <code>configs/accident.yaml</code> (ngưỡng 0,97, xác minh thêm 2 giây). Đây là video test nhỏ, không phải phép đo độ chính xác tổng quát.</p>
+        <p class="video-note" role="note">Kết quả theo luật cảnh báo của model (ngưỡng 0,97, xác minh thêm 2 giây). Trang chỉ chiếu 8 clip; đánh giá đầy đủ trên 13 clip test cho 7/7 clip tai nạn có báo động và 1 báo nhầm trên 6 clip bình thường. Đây là video test nhỏ, không phải phép đo độ chính xác tổng quát.</p>
 
         <div v-if="popup" class="incident-popup-backdrop">
             <div class="incident-popup" role="alertdialog" aria-modal="true" aria-labelledby="accident-popup-title">

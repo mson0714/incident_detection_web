@@ -17,7 +17,8 @@ const navigation = [
     { id: 'overview', label: 'Tổng quan', icon: 'grid' },
     { id: 'cctv', label: 'CCTV giao thông', icon: 'camera' },
 ];
-const props = defineProps({ canOperate: Boolean });
+const props = defineProps({ canOperate: Boolean, userName: { type: String, default: '' }, userRole: { type: String, default: '' } });
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
 // Stored events awaiting review, for the sidebar badges. Only operators can read the feeds.
 const feeds = {
@@ -109,11 +110,16 @@ onBeforeUnmount(() => {
             </nav>
             <div class="sidebar-foot">
                 <a v-if="!canOperate" class="home-link" href="/van-hanh/canh-bao"><span aria-hidden="true" v-html="icon('bell')"></span>Đăng nhập vận hành</a>
+                <form v-else class="account-box" method="post" action="/dang-xuat">
+                    <input type="hidden" name="_token" :value="csrfToken">
+                    <div class="account-name"><strong>{{ userName }}</strong><small>{{ userRole }}</small></div>
+                    <button type="submit">Đăng xuất</button>
+                </form>
                 <div class="sidebar-card">
                     <div class="eyebrow">Nguồn camera</div>
                     <div class="status-line">Seattle SDOT · DelDOT · YouTube</div>
                     <div class="status-line"><i class="dot warn"></i>Camera công khai · Chưa có camera Việt Nam</div>
-                    <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ ({ accident: 'Accident AI · camera trực tiếp', redlight: 'Red Light AI · camera và clip', helmet: 'No Helmet AI · camera trực tiếp và ảnh', flood: 'Flood AI · camera trực tiếp' })[incidentType] ?? '4 model · đã tích hợp' }}</div>
+                    <div v-if="activeView === 'overview' || incidentType" class="status-line">{{ ({ accident: 'Accident AI · camera trực tiếp', redlight: 'Red Light AI · camera và clip', helmet: 'Helmet AI · camera trực tiếp và ảnh', flood: 'Flood AI · camera trực tiếp' })[incidentType] ?? '4 model · đã tích hợp' }}</div>
                 </div>
                 <a class="home-link" :href="HOME_HREF"><span aria-hidden="true" v-html="icon('home')"></span>Về trang chủ</a>
             </div>
@@ -126,7 +132,7 @@ onBeforeUnmount(() => {
                     <div class="head-title"><div class="eyebrow">Theo dõi đô thị / Giám sát sự cố</div><h1 class="page-title">{{ title }}</h1><p v-if="subtitle" class="head-sub">{{ subtitle }}</p></div>
                 </div>
                 <div v-if="activeView === 'overview'" class="top-actions">
-                    <span class="chip"><i class="dot idle"></i>Local command center</span>
+                    <span class="chip"><i class="dot idle"></i>Trung tâm điều hành</span>
                 </div>
             </header>
 

@@ -113,5 +113,5 @@ Trước buổi demo:
 ## Câu hỏi thường gặp
 
 - **Model chạy realtime trên camera được không?** Có, mỗi model có worker kéo luồng camera và gửi sự kiện lên web qua API; web chỉ hiển thị và quản lý. Khi triển khai thật, worker chạy liên tục trên máy chủ GPU hoặc thiết bị đặt cạnh camera.
-- **Kết quả có chính xác không?** Tai nạn: xem `docs/accident_evaluation.md` trong repo AI (mức sự kiện trên clip test: 4/5 tai nạn, 1 báo nhầm trong 6 clip bình thường). Ngập lụt: CLIP zero-shot, ngưỡng 0,9 vẫn giữ 80% ảnh ngập trong bộ đánh giá. Mọi cảnh báo đều là nghi vấn, cần người xác nhận.
+- **Kết quả có chính xác không?** Tai nạn: xem `docs/accident_evaluation.md` trong repo AI (mức sự kiện trên clip test: 7/7 clip tai nạn có báo động, 1 báo nhầm trong 6 clip bình thường). Ngập lụt: CLIP zero-shot, ngưỡng 0,9 vẫn giữ 80% ảnh ngập trong bộ đánh giá. Mọi cảnh báo đều là nghi vấn, cần người xác nhận.
 - **Có tự phạt không?** Không. Hệ thống không nhận diện danh tính, không tự lập biên bản.

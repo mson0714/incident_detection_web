@@ -21,10 +21,14 @@ export function assignmentFor(data, model) {
 
 // Every assigned camera once, tagged with the model that watches it (overview page list and map).
 export function assignedCameras(data) {
-    const seen = new Set();
-    return Object.keys(modelLabels).flatMap((model) => assignmentFor(data, model).cameras
-        .filter((camera) => !seen.has(camera.id) && seen.add(camera.id))
-        .map((camera) => ({ ...camera, model })));
+    const byId = new Map();
+    for (const model of Object.keys(modelLabels)) {
+        for (const camera of assignmentFor(data, model).cameras) {
+            const item = byId.get(camera.id) ?? byId.set(camera.id, { ...camera, model, models: [] }).get(camera.id);
+            item.models.push(model);
+        }
+    }
+    return [...byId.values()];
 }
 
 // Which assigned camera to show first: one requested in the URL if it belongs to this model, else the first one.

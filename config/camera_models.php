@@ -7,7 +7,7 @@ return [
     'accident' => [
         'live' => 'accident',
         'cameras' => [
-            ['id' => 'CMR-0398', 'reason' => 'Nút giao hai trục lớn có đèn tín hiệu, góc chéo nhìn trọn lòng giao lộ và ít đoạn đường xa; đèn đường sáng nên ban đêm vẫn rõ. Bỏ qua dải trên cùng khung hình (configs/accident_zones/CMR-0398.yaml).'],
+            ['id' => 'CMR-0398', 'reason' => 'Nút giao hai trục lớn có đèn tín hiệu, góc chéo nhìn trọn lòng giao lộ và ít đoạn đường xa; đèn đường sáng nên ban đêm vẫn rõ. Bỏ qua dải trên cùng khung hình (ml/accident/zones/CMR-0398.yaml).'],
             ['id' => 'CMR-0055', 'reason' => 'Giao lộ trung tâm thành phố đông xe và người đi bộ, nhìn gần như từ trên xuống nên xe không che nhau; dự phòng khi camera kia mất tín hiệu.'],
         ],
     ],

@@ -2,9 +2,9 @@
 @section('title', 'Kho cảnh báo giao thông')
 @section('content')
 <div class="ops-heading"><div>
-    <p class="ops-kicker">TAI NẠN · RED LIGHT · NO HELMET · NGẬP LỤT / KHO XÁC MINH</p>
+    <p class="ops-kicker">TAI NẠN · MŨ BẢO HIỂM · VƯỢT ĐÈN ĐỎ · NGẬP LỤT / KHO XÁC MINH</p>
     <h1>Cảnh báo giao thông</h1>
-    <p>Ứng viên do model gửi về: Tai nạn từ camera trực tiếp, Red Light từ camera hoặc clip, No Helmet từ ảnh. Mọi kết quả đều cần người vận hành xác minh. Ngập lụt chưa có model nên chưa có hồ sơ ở đây.</p>
+    <p>Ứng viên do 4 model gửi về: Tai nạn, Ngập lụt và Mũ bảo hiểm từ camera trực tiếp (Mũ bảo hiểm còn nhận ảnh), Vượt đèn đỏ từ camera hoặc clip. Mọi kết quả đều là nghi vấn, cần người vận hành xác minh.</p>
 </div><div><a class="ops-primary" href="/dashboard#incident-accident">Trang Tai nạn</a> <a href="{{ route('ops.analyze') }}">Phân tích Red Light</a> <a href="/van-hanh/no-helmet">Phân tích No Helmet</a> <a href="/dashboard#incident-flood">Trang Ngập lụt</a></div></div>
 <form class="ops-filters" method="get" action="{{ route('ops.events') }}">
     <label>Loại cảnh báo<select name="type"><option value="">Tất cả loại</option>

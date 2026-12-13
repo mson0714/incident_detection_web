@@ -19,6 +19,7 @@ test('initial camera honours a requested id only when it belongs to the model', 
 test('overview lists every assigned camera once, tagged with its model', () => {
     const data = { accident: { cameras: [{ id: 'A' }, { id: 'B' }] }, redlight: { cameras: [{ id: 'B' }, { id: 'C' }] }, helmet: { cameras: [] } };
     assert.deepEqual(assignedCameras(data).map((c) => `${c.id}:${c.model}`), ['A:accident', 'B:accident', 'C:redlight']);
+    assert.deepEqual(assignedCameras(data).map((c) => c.models), [['accident'], ['accident', 'redlight'], ['redlight']]);
     assert.deepEqual(assignedCameras(null), []);
 });
 
