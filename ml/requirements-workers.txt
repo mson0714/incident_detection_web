@@ -16,3 +16,7 @@ fastapi>=0.110
 uvicorn>=0.27
 python-multipart>=0.0.9
 httpx>=0.27
+
+# Accident (X3D-S via torch.hub "facebookresearch/pytorchvideo", downloaded on first start) and Flood (CLIP) workers:
+requests>=2.31
+transformers>=4.40

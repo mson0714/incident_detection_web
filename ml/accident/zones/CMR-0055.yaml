@@ -1,0 +1,5 @@
+# Seattle SDOT CMR-0055 (6th Ave & Pine St), 720x480. Set when the camera was assigned to the Accident model.
+# Ignore only the far stretch of 6th Ave at the top centre (small vehicles, oncoming headlights at night).
+# A tile is skipped when its centre is inside; the intersection itself stays watched.
+ignore_zones:
+  - [[250, 0], [560, 0], [560, 95], [250, 95]]

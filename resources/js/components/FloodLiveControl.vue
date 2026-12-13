@@ -4,7 +4,7 @@ import { liveStateText } from '../lib/accidentLive';
 import { floodLiveStart, floodLiveStatus, floodLiveStop, floodReading, sparkPoints } from '../lib/floodLive';
 
 // Start/stop the Flood model (CLIP zero-shot) on one assigned camera. The web only sends the command; the AI worker
-// (AI repo, scripts/flood/live_worker.py) pulls the stream and posts confirmed flood episodes back to the events API.
+// (ml/flood/live_worker.py) pulls the stream and posts confirmed flood episodes back to the events API.
 const props = defineProps({
     camera: { type: Object, required: true },
     canOperate: { type: Boolean, default: false },

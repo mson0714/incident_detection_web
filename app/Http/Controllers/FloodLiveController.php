@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Http;
 
 /**
  * Starts and stops the flood model (CLIP zero-shot) on one catalog camera. The web never runs a model: it asks the AI live
- * worker (AI repo, scripts/flood/live_worker.py) to pull the stream; confirmed flood episodes come back through
+ * worker (ml/flood/live_worker.py) to pull the stream; confirmed flood episodes come back through
  * POST /api/v1/flood/events. The stream address is always taken from the server's own catalog, never from the request.
  */
 class FloodLiveController extends Controller
@@ -102,6 +102,6 @@ class FloodLiveController extends Controller
 
     private function offline(?string $message = null): JsonResponse
     {
-        return response()->json(['data' => ['available' => false, 'state' => 'offline', 'message' => $message ?? 'Chưa kết nối được worker Ngập lụt. Chạy scripts/flood/start_live_worker.ps1 ở repo AI.']], 200);
+        return response()->json(['data' => ['available' => false, 'state' => 'offline', 'message' => $message ?? 'Chưa kết nối được worker Ngập lụt. Chạy scripts\\run-flood-worker.ps1 trong repo web.']], 200);
     }
 }

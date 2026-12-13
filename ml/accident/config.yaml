@@ -1,0 +1,38 @@
+# Copied from the AI repo (incident_detection, branch feat/live-workers-flood) so the web repo runs on its own.
+# Source: configs/accident.yaml, section tile_infer. Paths are relative to the web repo root.
+tile_infer:              # scripts/accident/inference_tiles.py: realtime tile scan with the notebook 07b model (x3d_tiles_best.pt)
+  # src/incident_detection/accident_video/tile_scan.py. The grid (scales, overlap), frames and fps come from the checkpoint.
+  weights: ml/models/accident/x3d_tiles_best.pt
+  step_sec: 0.5          # score the last 4 s every 0.5 s (the val rule of notebook 07b was measured at 0.5 s steps)
+  threshold: 0.97        # a window "hits" when P(accident) >= threshold
+  k: 3                   # trigger: >= k hits among the last n windows of the SAME tile
+  n: 4                   #   val 07b: 3/4 @0.93 -> clip hit ~72% / false ~13%; @0.95 -> 66% / 8%.
+                         #   06/12 on data/test (5 accident + 6 normal clips, 3.3 min normal): @0.93 -> 9 false alarms
+                         #   on normal video; @0.97 -> 1 false, 4/5 crashes found (tuned on these clips: optimistic)
+  verify_sec: 2.0        # then keep watching the place this long before alarming (later alarm, fewer false ones)
+  keep_level: 0.5        # during verification the place (tile or overlapping tiles) must stay >= keep_level ...
+  keep_ratio: 0.75       # ... in this share of the steps, else the suspicion is dropped
+  related_iou: 0.0       # tiles count as the same place if IoU > this (0 = any overlap) or one's centre is inside the other
+  cooldown_sec: 30.0     # a confirmed place does not alarm again for this long
+  merge_sec: 10.0        # another hot place within this time after an alarm = the same incident (attached, no new alarm)
+  motion_min: 1.0        # skip tiles whose mean abs frame difference (gray, 160 px wide) over the window is below this
+  max_tiles: 74          # score at most this many tiles per step (most motion first); places under verification always
+  batch: 32              # tiles per GPU batch
+  amp: true              # fp16 on CUDA
+  display_min_p: 0.5     # draw tiles with P >= this as thin boxes
+  clip_pre_sec: 8.0      # evidence clip: seconds before the alarm ...
+  clip_post_sec: 3.0     # ... and after it
+  evidence_max_width: 960
+  # aftermath check: when a place passes verification, compare the place before the event (median of the gray frames
+  # in the aftermath_before_sec before the first hitting window) with now (median of the last aftermath_after_sec).
+  # A crash leaves stopped vehicles/people; a car that only turned through (night false alarms on CMR-0322) does not.
+  aftermath_min_change: 0.0   # reject the alarm if less than this share of the place changed (0 = off, only logged)
+  aftermath_before_sec: 3.0
+  aftermath_after_sec: 1.5
+  aftermath_diff: 25.0        # gray-level difference (0..255) that counts as changed
+  trigger_max_scale: 0.6     # whole-frame tiles (scale 1.0) cannot start an alarm, only confirm one: on 12/12 night
+                              # video they scored >= 0.9 in 34% of steps with no crash (replay: 7/7 crashes kept)
+  warmup_sec: 0.0             # video files: every window counts
+  live_warmup_sec: 10.0       # live worker: windows ending before 10 s do not count (HLS burst at stream start)
+  zones_dir: ml/accident/zones   # live worker: <camera id>.yaml with ignore_zones (polygons, original pixels)
+

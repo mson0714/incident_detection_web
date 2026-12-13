@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { accidentLiveStart, accidentLiveStatus, accidentLiveStop, liveActivity, liveStateText } from '../lib/accidentLive';
 
 // Start/stop the Accident model on one assigned camera. The web only sends the command; the AI worker
-// (scripts/accident/live_worker.py) pulls the stream and posts confirmed accidents back to the events API.
+// (ml/accident/live_worker.py) pulls the stream and posts confirmed accidents back to the events API.
 const props = defineProps({
     camera: { type: Object, required: true },
     canOperate: { type: Boolean, default: false },

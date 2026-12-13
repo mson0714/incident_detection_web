@@ -1,0 +1,5 @@
+# Seattle SDOT CMR-0322 (24th Ave NW & NW Market St), 1280x720. Set when the camera was assigned to the Accident model.
+# Ignore the far road above the stop line: vehicles there are only a few pixels tall, and at night oncoming
+# headlights bloom there (2 of the first 3 false alarms on 12/12/2026). A tile is skipped when its centre is inside.
+ignore_zones:
+  - [[0, 0], [1280, 0], [1280, 260], [0, 260]]

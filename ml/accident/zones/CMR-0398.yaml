@@ -1,0 +1,5 @@
+# Seattle SDOT CMR-0398 (Fairview Ave N & Denny Way, EW), 1280x720. Set when the camera was assigned to the Accident model.
+# Ignore the far road and building fronts above y=150: vehicles there are small and night headlights bloom there.
+# A tile is skipped when its centre is inside. Blocks 10 of 74 tiles; the intersection itself stays watched.
+ignore_zones:
+  - [[0, 0], [1280, 0], [1280, 150], [0, 150]]

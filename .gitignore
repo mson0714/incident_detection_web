@@ -33,6 +33,9 @@ yarn-error.log
 !/ml/models/redlight/vehicle/best.pt
 !/ml/models/redlight/light/
 !/ml/models/redlight/light/best.pt
+!/ml/models/accident/
+!/ml/models/accident/x3d_tiles_best.pt
+/ml/runs/
 __pycache__/
 *.pyc
 .venv/

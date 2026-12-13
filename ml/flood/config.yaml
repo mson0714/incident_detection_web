@@ -1,0 +1,36 @@
+# Copied from the AI repo (incident_detection, branch feat/live-workers-flood) so the web repo runs on its own.
+# Source: configs/flood.yaml, sections clip / decision / live (see comments there for how each value was chosen).
+# live.threshold 0.9: on 13/12/2026 a wet road at night scored 0.72-0.84 and false-alarmed at the 0.7 image threshold.
+clip:
+  model_id: openai/clip-vit-base-patch32
+  device: auto
+  batch: 32
+  logit_scale: 100.0
+  threshold: 0.7
+  prompts:
+    flooded:
+    - a CCTV image of a flooded street with water covering the road
+    - cars driving through deep flood water
+    - a flooded intersection
+    - a submerged road
+    normal:
+    - a CCTV image of a normal street with traffic
+    - a wet road after rain
+    - a road at night with light reflections
+    - a highway with cars
+    - an intersection with traffic
+    - a bridge over a river
+decision:
+  sample_every_sec: 30.0
+  threshold: 0.5
+  open_k: 3
+  open_n: 4
+  close_k: 3
+  close_n: 4
+live:
+  threshold: 0.9
+  sample_every_sec: 10.0
+  warmup_sec: 2.0
+  recent: 12
+  evidence_width: 960
+  out_dir: ml/runs/flood-live

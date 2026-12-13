@@ -1,7 +1,7 @@
 <script setup>
 import { floodSampleMeta, floodSamples } from '../lib/floodSamples';
 
-// Pre-computed CLIP scores on known images (AI repo: scripts/flood/build_web_samples.py). The live cameras rarely flood,
+// Pre-computed CLIP scores on known images (generated in the AI repo by scripts/flood/build_web_samples.py). The live cameras rarely flood,
 // so this shows what the model says on real flood photos and on the dry scenes it confuses.
 const pct = (p) => `${Math.round(p * 100)}%`;
 const verdict = (s) => (s.flagged === (s.expected === 'flooded') ? 'Đúng' : 'Báo nhầm');

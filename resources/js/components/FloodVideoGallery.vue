@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { floodClipMeta, floodClips } from '../lib/floodClips';
 
-// Pre-computed flood model results on the demo clips (AI repo: scripts/flood/build_web_clips.py). The browser replays
+// Pre-computed flood model results on the demo clips (generated in the AI repo by scripts/flood/build_web_clips.py). The browser replays
 // the clip with the P(flooded) curve and raises the popup at the second the k-of-n rule confirmed the flood.
 const selectedId = ref(floodClips[0]?.id);
 const selected = computed(() => floodClips.find((clip) => clip.id === selectedId.value) ?? floodClips[0]);

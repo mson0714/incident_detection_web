@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Http;
 
 /**
  * Starts and stops the accident model on one catalog camera. The web never runs a model: it asks the AI live worker
- * (scripts/accident/live_worker.py) to pull the stream; confirmed accidents come back through POST /api/v1/accident/events.
+ * (ml/accident/live_worker.py) to pull the stream; confirmed accidents come back through POST /api/v1/accident/events.
  * The stream address is always taken from the server's own catalog, never from the request.
  */
 class AccidentLiveController extends Controller
@@ -93,6 +93,6 @@ class AccidentLiveController extends Controller
 
     private function offline(?string $message = null): JsonResponse
     {
-        return response()->json(['data' => ['available' => false, 'state' => 'offline', 'message' => $message ?? 'Chưa kết nối được worker Tai nạn. Chạy scripts/accident/live_worker.py trên máy AI.']], 200);
+        return response()->json(['data' => ['available' => false, 'state' => 'offline', 'message' => $message ?? 'Chưa kết nối được worker Tai nạn. Chạy scripts\\run-accident-worker.ps1 trong repo web.']], 200);
     }
 }
