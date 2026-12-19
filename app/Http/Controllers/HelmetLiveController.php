@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\ProxiesLiveWorker;
 use App\Models\HelmetRun;
 use App\Services\HelmetEventIngest;
 use App\Support\CameraAssignments;
@@ -21,6 +22,8 @@ use Illuminate\Support\Facades\Storage;
  */
 class HelmetLiveController extends Controller
 {
+    use ProxiesLiveWorker;
+
     private const STATES = ['idle', 'starting', 'running', 'stopped', 'error'];
 
     private function worker(int $timeout = 5): PendingRequest
@@ -39,7 +42,7 @@ class HelmetLiveController extends Controller
             return $this->offline();
         }
         if (! $response->successful()) {
-            return $this->offline();
+            return $this->offline($response->status() === 401 ? $this->tokenRejectedMessage('HELMET_API_TOKEN') : null);
         }
         $data = (array) $response->json();
         $int = fn (string $key) => (int) ($data[$key] ?? 0);
@@ -105,7 +108,7 @@ class HelmetLiveController extends Controller
             return response()->json(['message' => 'Worker đang chạy camera '.($response->json('detail.camera') ?? 'khác').'. Hãy dừng trước.'], 409);
         }
         if (! $response->successful()) {
-            return response()->json(['message' => 'Worker không nhận lệnh (HTTP '.$response->status().').'], 502);
+            return $this->liveStartFailure($response, 'HELMET_API_TOKEN');
         }
 
         return response()->json(['data' => ['camera' => $camera]], 202);
@@ -113,13 +116,14 @@ class HelmetLiveController extends Controller
 
     public function stop(): JsonResponse
     {
-        try {
-            $this->worker(15)->post('/live/stop');
-        } catch (ConnectionException) {
-            return $this->offline();
-        }
-
-        return response()->json(['data' => ['state' => 'stopped']]);
+        return $this->forwardWorkerStop(
+            $this->worker(15),
+            '/live/stop',
+            'HELMET_API_TOKEN',
+            'Không kết nối được worker Helmet. Chạy scripts/run-helmet-worker.ps1 trước.',
+            fn ($response) => in_array($response->json('state'), ['stopped', 'idle', 'ended', 'error'], true),
+            ['state' => 'stopped'],
+        );
     }
 
     /** A confirmed no-helmet head from the worker: stored like an analysed image, with one candidate, for review. */
@@ -193,9 +197,9 @@ class HelmetLiveController extends Controller
         return response()->json(['data' => ['run' => $run->id]], 201);
     }
 
-    private function offline(): JsonResponse
+    private function offline(?string $message = null): JsonResponse
     {
         return response()->json(['data' => ['available' => false, 'state' => 'idle',
-            'message' => 'Không kết nối được worker Helmet. Chạy scripts/run-helmet-worker.ps1 trước.']]);
+            'message' => $message ?? 'Không kết nối được worker Helmet. Chạy scripts/run-helmet-worker.ps1 trước.']]);
     }
 }

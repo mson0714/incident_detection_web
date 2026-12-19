@@ -21,5 +21,48 @@
         @if ($errors->any()) <div class="ops-error" role="alert">@foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div> @endif
         @yield('content')
     </main>
+    <script>
+        (() => {
+            const fields = document.querySelectorAll('[data-max-length]');
+            if (!fields.length) return;
+            const checkField = (field) => {
+                const max = Number(field.dataset.maxLength);
+                const len = Array.from(field.value).length;
+                const form = field.form;
+                if (!form || !Number.isFinite(max)) return true;
+                let alertBox = Array.from(form.querySelectorAll('[data-max-alert]')).find((el) => el.dataset.maxAlert === field.name);
+                if (len > max) {
+                    const label = field.dataset.maxLabel || 'Trường này';
+                    if (!alertBox) {
+                        alertBox = document.createElement('p');
+                        alertBox.className = 'ops-error';
+                        alertBox.setAttribute('role', 'alert');
+                        alertBox.dataset.maxAlert = field.name;
+                        alertBox.style.cssText = 'flex-basis:100%;margin:0;padding:10px 14px;border-radius:7px';
+                        const anchor = field.closest('label') || field;
+                        if (form.classList.contains('ops-filters')) form.appendChild(alertBox);
+                        else anchor.after(alertBox);
+                    }
+                    alertBox.textContent = `${label} vượt giới hạn ${max.toLocaleString('vi-VN')} ký tự (đang nhập ${len.toLocaleString('vi-VN')}/${max.toLocaleString('vi-VN')}). Vui lòng rút ngắn trước khi gửi.`;
+                    field.setAttribute('aria-invalid', 'true');
+                    return false;
+                }
+                if (alertBox) alertBox.remove();
+                field.removeAttribute('aria-invalid');
+                return true;
+            };
+            fields.forEach((field) => field.addEventListener('input', () => checkField(field)));
+            const forms = new Set(Array.from(fields, (f) => f.form).filter(Boolean));
+            forms.forEach((form) => {
+                form.addEventListener('submit', (event) => {
+                    const invalid = Array.from(form.querySelectorAll('[data-max-length]')).filter((f) => !checkField(f));
+                    if (invalid.length) {
+                        event.preventDefault();
+                        invalid[0].focus();
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

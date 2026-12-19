@@ -16,7 +16,7 @@
     <label>Loại nguồn<select name="source"><option value="">Tất cả nguồn</option>
         @foreach (\App\Models\TrafficEvent::SOURCES as $value => $label)<option value="{{ $value }}" @selected(($filters['source'] ?? '') === $value)>{{ $label }}</option>@endforeach
     </select></label>
-    <label>Mã camera<input name="camera" value="{{ $filters['camera'] ?? '' }}" placeholder="Nhập chính xác mã camera" maxlength="200"></label>
+    <label>Mã camera<input name="camera" value="{{ old('camera', $filters['camera'] ?? '') }}" placeholder="Nhập chính xác mã camera" data-max-length="200" data-max-label="Mã camera"></label>
     <button>Lọc</button><a href="{{ route('ops.events') }}">Xóa bộ lọc</a>
 </form>
 <ul class="ops-items">

@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "source": "test1-helmet.mp4",
+  "source_url": "",
+  "video": "helmet-test1.mp4",
+  "frames": 45,
+  "fps": 10.0,
+  "duration_seconds": 4.5,
+  "width": 1280,
+  "height": 720,
+  "detection_counts": {
+    "helmet": 45,
+    "no_helmet": 45
+  },
+  "frames_with_detection": {
+    "helmet": 45,
+    "no_helmet": 45
+  },
+  "elapsed_seconds": 9.6,
+  "profile": "small_heads_tiles_v2_640"
+}

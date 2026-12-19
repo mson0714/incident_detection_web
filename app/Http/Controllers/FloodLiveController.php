@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\ProxiesLiveWorker;
 use App\Support\CameraAssignments;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Http;
  */
 class FloodLiveController extends Controller
 {
+    use ProxiesLiveWorker;
+
     private function worker(): PendingRequest
     {
         $client = Http::baseUrl(rtrim((string) config('flood.worker_url'), '/'))->acceptJson()
@@ -32,7 +35,7 @@ class FloodLiveController extends Controller
             return $this->offline();
         }
         if (! $response->successful()) {
-            return $this->offline($response->status() === 401 ? 'Worker từ chối token (kiểm tra FLOOD_API_TOKEN).' : null);
+            return $this->offline($response->status() === 401 ? $this->tokenRejectedMessage('FLOOD_API_TOKEN') : null);
         }
         $data = (array) $response->json();
 
@@ -83,7 +86,7 @@ class FloodLiveController extends Controller
             return response()->json(['message' => 'Worker đang theo dõi camera '.($response->json('camera') ?? 'khác').'. Hãy dừng trước.'], 409);
         }
         if (! $response->successful()) {
-            return response()->json(['message' => 'Worker không nhận lệnh (HTTP '.$response->status().').'], 502);
+            return $this->liveStartFailure($response, 'FLOOD_API_TOKEN');
         }
 
         return response()->json(['data' => ['camera' => $camera['id']]], 202);
@@ -91,13 +94,13 @@ class FloodLiveController extends Controller
 
     public function stop(): JsonResponse
     {
-        try {
-            $this->worker()->post('/stop');
-        } catch (ConnectionException) {
-            return $this->offline();
-        }
-
-        return response()->json(['data' => ['stopped' => true]]);
+        return $this->forwardWorkerStop(
+            $this->worker(),
+            '/stop',
+            'FLOOD_API_TOKEN',
+            'Không kết nối được worker Ngập lụt. Chạy scripts\\run-flood-worker.ps1 trong repo web.',
+            fn ($response) => $response->json('ok') === true,
+        );
     }
 
     private function offline(?string $message = null): JsonResponse

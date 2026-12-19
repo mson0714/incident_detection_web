@@ -1,0 +1,5 @@
+# Seattle SDOT CMR-0392 (Fremont Ave N & N 34th St), 1280x720. Set when the camera was assigned to the Accident model (19/12/2026).
+# Ignore the far road at the top (vehicles a few pixels tall, oncoming headlights bloom there at night).
+# A tile is skipped when its centre is inside; the intersection itself stays watched.
+ignore_zones:
+  - [[0, 0], [1280, 0], [1280, 130], [0, 130]]

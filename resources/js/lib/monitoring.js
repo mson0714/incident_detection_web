@@ -1,6 +1,6 @@
 export const eventTypes = [
     { id: 'accident', label: 'Accident', short: 'Tai nạn', description: 'Tai nạn giao thông', color: '#ff756f', model: 'Accident AI', input: 'CCTV giao thông', output: 'Va chạm / dừng bất thường', icon: 'accident', alert: 'popup' },
-    { id: 'helmet', label: 'Helmet', short: 'Mũ bảo hiểm', description: 'Không đội mũ bảo hiểm', color: '#f4a261', model: 'Helmet AI', input: 'CCTV làn xe máy', output: 'Đối tượng cần xác minh', icon: 'helmet', alert: 'history' },
+    { id: 'helmet', label: 'Helmet', short: 'Mũ bảo hiểm', description: 'Hồ sơ vùng đầu nghi không đội mũ (không phải số người duy nhất)', color: '#f4a261', model: 'Helmet AI', input: 'CCTV làn xe máy', output: 'Hồ sơ vùng đầu cần xác minh', icon: 'helmet', alert: 'history' },
     { id: 'redlight', label: 'Red Light', short: 'Vượt đèn đỏ', description: 'Vượt đèn đỏ', color: '#e8cd74', model: 'Red Light AI', input: 'CCTV nút giao', output: 'Quỹ đạo qua vạch dừng', icon: 'traffic', alert: 'history' },
     { id: 'flood', label: 'Flood', short: 'Ngập lụt', description: 'Điểm ngập nước', color: '#75b9f3', model: 'Flood AI', input: 'CCTV mặt đường', output: 'Xác suất ngập trên cả khung hình', icon: 'water', alert: 'popup' },
 ];

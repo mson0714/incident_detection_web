@@ -3,16 +3,10 @@ import { computed, ref } from 'vue';
 
 const videos = [
     {
-        id: 'normal', group: 'Bộ test chính', scenario: 'Giao thông bình thường', title: 'Đối chứng âm · có mũ',
-        context: 'Ban ngày · giao lộ Việt Nam', src: '/media/helmet-normal-traffic.mp4', poster: '/media/helmet-normal-traffic.jpg',
-        duration: '12,4 giây', fps: 10, helmet: 160, noHelmet: 0, noHelmetFrames: 0, tone: 'normal',
-        source: 'https://www.pexels.com/video/urban-traffic-scene-with-motorbikes-and-pedestrians-37247221/',
-    },
-    {
-        id: 'closeup', group: 'Bộ test chính', scenario: 'Có sự kiện rõ để model detect', title: 'Cận cảnh người không đội mũ',
-        context: 'Ban ngày · camera ngang tầm đầu', src: '/media/helmet-nohelmet-closeup.mp4', poster: '/media/helmet-nohelmet-closeup.jpg',
-        duration: '5,0 giây', fps: 15, helmet: 68, noHelmet: 7, noHelmetFrames: 7, tone: 'event',
-        source: 'https://www.pexels.com/video/urban-traffic-scene-with-motorbikes-and-pedestrians-37247221/',
+        id: 'test1', group: 'Bộ test chính', scenario: 'Có người không đội mũ', title: 'Hai người đi xe máy: một có mũ, một không',
+        context: 'Ban ngày · camera ngang tầm đầu', src: '/media/helmet-test1.mp4', poster: '/media/helmet-test1.jpg',
+        duration: '4,5 giây', fps: 10, helmet: 45, noHelmet: 45, noHelmetFrames: 45, tone: 'event',
+        source: '',
     },
     {
         id: 'night', group: 'Kịch bản bổ sung', scenario: 'Điều kiện khó', title: 'Giao lộ xe máy ban đêm',
@@ -20,25 +14,19 @@ const videos = [
         duration: '14,5 giây', fps: 10, helmet: 2166, noHelmet: 11, noHelmetFrames: 10, tone: 'event',
         source: 'https://www.pexels.com/video/busy-city-intersection-with-motorbikes-at-night-36135625/',
     },
-    {
-        id: 'dusk', group: 'Kịch bản bổ sung', scenario: 'Điều kiện khó', title: 'Dòng xe giờ chạng vạng',
-        context: 'Chiều tối · cảnh đông xe máy', src: '/media/helmet-vietnam-dusk.mp4', poster: '/media/helmet-vietnam-dusk.jpg',
-        duration: '8,3 giây', fps: 15, helmet: 1062, noHelmet: 5, noHelmetFrames: 5, tone: 'event',
-        source: 'https://www.pexels.com/video/busy-vietnamese-city-intersection-at-dusk-36077788/',
-    },
 ];
 
-const selectedId = ref('closeup');
+const selectedId = ref('test1');
 const selected = computed(() => videos.find((video) => video.id === selectedId.value) ?? videos[0]);
 </script>
 
 <template>
     <section class="helmet-videos" aria-labelledby="helmet-video-title">
         <header class="video-head">
-            <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="helmet-video-title">No Helmet trên video giao thông Việt Nam</h3></div>
-            <span class="video-count">04 CLIP · 01 ÂM / 01 RÕ / 02 ĐIỀU KIỆN KHÓ</span>
+            <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="helmet-video-title">No Helmet trên video giao thông xe máy</h3></div>
+            <span class="video-count">02 CLIP · 01 BAN NGÀY / 01 BAN ĐÊM</span>
         </header>
-        <p class="video-intro">Hai clip đầu là bộ test chính: một ca bình thường không sinh <b>no_helmet</b> và một đoạn cận cảnh có người thật sự không đội mũ đi sát camera. Hai clip còn lại mở rộng sang ban đêm và chạng vạng. Tất cả đã chạy bằng checkpoint Helmet đang tích hợp với crop chồng lấn để bắt vùng đầu nhỏ.</p>
+        <p class="video-intro">Clip đầu là bộ test chính: hai người đi xe máy cạnh nhau, một người đội mũ và một người không, nên model phải tách được hai trường hợp trong cùng khung hình. Clip thứ hai mở rộng sang ban đêm. Cả hai đã chạy bằng checkpoint Helmet đang tích hợp với crop chồng lấn để bắt vùng đầu nhỏ.</p>
 
         <div class="video-stage">
             <div class="video-player">
@@ -54,7 +42,7 @@ const selected = computed(() => videos.find((video) => video.id === selectedId.v
                 <h4>{{ selected.title }}</h4>
                 <p>{{ selected.context }} · {{ selected.duration }} · {{ selected.fps }} FPS</p>
                 <dl><div><dt>helmet bbox</dt><dd>{{ selected.helmet }}</dd></div><div><dt>no_helmet bbox</dt><dd :class="selected.tone">{{ selected.noHelmet }}</dd></div><div><dt>Frame có no_helmet</dt><dd>{{ selected.noHelmetFrames }}</dd></div></dl>
-                <a :href="selected.source" target="_blank" rel="noopener">Nguồn video Pexels ↗</a>
+                <a v-if="selected.source" :href="selected.source" target="_blank" rel="noopener">Nguồn video Pexels ↗</a>
             </aside>
         </div>
 

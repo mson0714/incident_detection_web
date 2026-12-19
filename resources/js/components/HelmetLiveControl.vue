@@ -19,6 +19,7 @@ const elsewhere = computed(() => active.value && !here.value);
 async function refresh() {
     try {
         status.value = await helmetLiveStatus();
+        if (status.value?.available) error.value = '';
         if (status.value.has_preview && here.value) tick.value += 1;
     } catch (exception) {
         error.value = exception.message;
@@ -40,6 +41,7 @@ async function start() {
 
 async function stop() {
     busy.value = true;
+    error.value = '';
     try {
         await stopHelmetLive();
         await refresh();

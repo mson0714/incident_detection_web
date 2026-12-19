@@ -15,5 +15,20 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->respond(function (\Symfony\Component\HttpFoundation\Response $response, \Throwable $e, \Illuminate\Http\Request $request) {
+            if ($response->getStatusCode() === 419 && ! $request->expectsJson() && $request->is('dang-xuat')) {
+                if (\Illuminate\Support\Facades\Auth::check()) {
+                    \Illuminate\Support\Facades\Auth::logout();
+                }
+                if ($request->hasSession()) {
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
+                }
+
+                return redirect()->route('login')
+                    ->withErrors(['session' => 'Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.']);
+            }
+
+            return $response;
+        });
     })->create();

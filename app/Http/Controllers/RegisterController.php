@@ -29,6 +29,7 @@ class RegisterController extends Controller
             'email' => 'required|email|max:255|unique:users,email',
             'password' => ['required', 'confirmed', 'max:1024', Password::min(8)],
         ], [
+            'name.max' => 'Họ tên không được vượt quá 120 ký tự.',
             'email.unique' => 'Email này đã có tài khoản.',
             'password.confirmed' => 'Mật khẩu nhập lại không khớp.',
             'password.min' => 'Mật khẩu cần ít nhất 8 ký tự.',

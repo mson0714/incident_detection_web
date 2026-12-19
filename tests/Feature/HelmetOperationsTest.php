@@ -196,4 +196,35 @@ class HelmetOperationsTest extends TestCase
             'file' => UploadedFile::fake()->createWithContent('not-image.txt', 'bad'),
         ], ['Accept' => 'application/json'])->assertUnprocessable();
     }
+
+    public function test_live_start_401_and_stop_failures_are_rejected_without_confirming_stop(): void
+    {
+        config([
+            'helmet.url' => 'http://helmet.test',
+            'helmet.token' => 'secret',
+            'camera_models.helmet.cameras' => [['id' => 'CMR-0398', 'reason' => 'test']],
+        ]);
+        Http::preventStrayRequests();
+        $this->actingAs($this->operator());
+
+        $step = 0;
+        Http::fake([
+            'helmet.test/live/start' => Http::response(['error' => 'unauthorized'], 401),
+            'helmet.test/live/stop' => function () use (&$step) {
+                return match ($step++) {
+                    0 => Http::response(['state' => 'running']),
+                    1 => Http::response(['state' => 'error', 'message' => 'stream closed']),
+                    default => throw new \Illuminate\Http\Client\ConnectionException('refused'),
+                };
+            },
+        ]);
+
+        $this->postJson('/api/v1/helmet/live', ['camera' => 'CMR-0398'])
+            ->assertStatus(502)
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'HELMET_API_TOKEN'));
+
+        $this->deleteJson('/api/v1/helmet/live')->assertStatus(502);
+        $this->deleteJson('/api/v1/helmet/live')->assertOk();
+        $this->deleteJson('/api/v1/helmet/live')->assertStatus(503);
+    }
 }

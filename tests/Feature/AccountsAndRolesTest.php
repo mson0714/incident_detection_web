@@ -112,4 +112,42 @@ class AccountsAndRolesTest extends TestCase
         $this->delete('/van-hanh/canh-bao/'.$id)->assertRedirect('/dang-nhap');
         $this->assertNotNull(TrafficEvent::find($id));
     }
+
+    public function test_register_preserves_and_rejects_overlong_name_without_truncating(): void
+    {
+        $this->get('/dang-ky')
+            ->assertOk()
+            ->assertSee('data-max-length="120"', false)
+            ->assertDontSee('maxlength="120"', false)
+            ->assertSee('maxlength="255"', false);
+
+        $this->postJson('/dang-ky', [
+            'name' => str_repeat('N', 121),
+            'email' => 'overlong-name@example.com',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+        ])->assertStatus(422)->assertJsonValidationErrors('name');
+
+        $this->assertDatabaseMissing('users', ['email' => 'overlong-name@example.com']);
+    }
+
+    public function test_expired_csrf_on_logout_redirects_to_login_with_guidance(): void
+    {
+        $this->app->bind(
+            \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+            fn ($app) => new class($app, $app->make(\Illuminate\Contracts\Encryption\Encrypter::class)) extends \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken {
+                protected function runningUnitTests(): bool
+                {
+                    return false;
+                }
+            }
+        );
+
+        $response = $this->post('/dang-xuat', ['_token' => 'expired-token']);
+        $response->assertRedirect('/dang-nhap');
+
+        $this->followRedirects($response)
+            ->assertOk()
+            ->assertSee('Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.');
+    }
 }

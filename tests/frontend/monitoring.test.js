@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { eventTypes, formatDate, mappedCameras, overviewCameras } from '../../resources/js/lib/monitoring.js';
@@ -24,4 +25,12 @@ test('timestamps have an explicit display timezone and missing states', () => {
 test('only accidents and floods raise a popup; red light and helmet keep history only', () => {
     const policy = Object.fromEntries(eventTypes.map((type) => [type.id, type.alert]));
     assert.deepEqual(policy, { accident: 'popup', helmet: 'history', redlight: 'history', flood: 'popup' });
+});
+
+test('helmet overview card clarifies head-region count rather than unique people', () => {
+    const helmet = eventTypes.find((type) => type.id === 'helmet');
+    assert.match(helmet.description, /hồ sơ vùng đầu/i);
+    assert.match(helmet.description, /không phải số người duy nhất/i);
+    const dashboard = fs.readFileSync(new URL('../../resources/js/components/UrbanMonitoringDashboard.vue', import.meta.url), 'utf8');
+    assert.match(dashboard, /hồ sơ vùng đầu/);
 });

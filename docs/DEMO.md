@@ -85,8 +85,8 @@ Trước buổi demo:
 
 ## 5. Tai nạn (3 phút): popup
 
-1. "Camera giám sát": CMR-0398 (dự phòng CMR-0055), bấm "Bắt đầu phát hiện". Sau 5–10 giây có số liệu: giây đã theo dõi, ô đang chấm, xác suất cao nhất. Không có cảnh báo nghĩa là giao thông bình thường. Bấm "Dừng phát hiện".
-2. Video test: clip đối chứng không báo động; clip có tai nạn (ví dụ `test2`) hiện khung "Đang xác minh" rồi khung đỏ "TAI NẠN" và popup đúng giây model xác nhận.
+1. "Camera giám sát": CMR-0398 (dự phòng CMR-0087, CMR-0392 của Seattle và SCAM015 của DelDOT, khác nguồn nên còn dùng được khi luồng Seattle mất tín hiệu), bấm "Bắt đầu phát hiện". Sau 5–10 giây có số liệu: giây đã theo dõi, ô đang chấm, xác suất cao nhất. Không có cảnh báo nghĩa là giao thông bình thường. Bấm "Dừng phát hiện".
+2. Video test: clip đối chứng không báo động; clip có tai nạn (ví dụ `test1`) hiện khung "Đang xác minh" rồi khung đỏ "TAI NẠN" và popup đúng giây model xác nhận. Gallery gồm 6 clip: tai nạn `test1`, `test3`, `test4`; bình thường `clip 1`, `clip 3`; và `clip 4` là ca báo nhầm đã biết. Nên mở `clip 4` và nói thẳng: model báo nhầm 1 trong 6 clip bình thường, nên mọi cảnh báo mới chỉ ở mức nghi vấn cho người xác minh.
 3. Cảnh báo từ camera hiện popup trên mọi trang; "Mở hồ sơ xác minh" để xem bằng chứng và Xác nhận hoặc Báo nhầm.
 
 ## 6. Vượt đèn đỏ (2 phút): chỉ lưu lịch sử

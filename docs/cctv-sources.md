@@ -14,7 +14,7 @@ Trang **CCTV giao thông** chỉ liệt kê camera mà video phát được ngay
 
 Cách đưa camera mới vào: thêm một dòng vào `live-hls-cameras.csv` (`source, id, name, region, stream_type, stream_url, page_url, lat, lon, bitrate_kbps, resolution, notes`). HLS chỉ được nhận từ hai host trong danh sách cho phép (`CctvController::HLS_HOSTS`, `resources/js/lib/cctv.js`); muốn thêm host mới phải sửa cả hai nơi và chạy lại test.
 
-Camera nào được model nào theo dõi nằm trong `config/camera_models.php` (Tai nạn: CMR-0398, CMR-0055; Vượt đèn đỏ: CMR-0003, KCAM184; Mũ bảo hiểm và Ngập lụt chưa gắn). Model được bật ở trang chi tiết của model đó, không ở trang CCTV. Camera Vượt đèn đỏ còn phải được dịch vụ Red Light đăng ký vạch (`red_light_ai/configs/cameras`). Xem `docs/API.md`.
+Camera nào được model nào theo dõi nằm trong `config/camera_models.php` (Tai nạn: CMR-0398, CMR-0087, CMR-0392, SCAM015; Ngập lụt: CMR-0398, CMR-0392; Vượt đèn đỏ: CMR-0003, KCAM184; Mũ bảo hiểm: yOovd4U8f8c, yznpQlk0exE). Model được bật ở trang chi tiết của model đó, không ở trang CCTV. Camera Vượt đèn đỏ còn phải được dịch vụ Red Light đăng ký vạch (`red_light_ai/configs/cameras`). Xem `docs/API.md`.
 
 ## 2. Nguồn đã loại: OpenCCTV Việt Nam
 

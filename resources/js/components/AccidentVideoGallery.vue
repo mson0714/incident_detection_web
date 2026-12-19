@@ -47,7 +47,7 @@ const boxes = computed(() => selected.value.alarms.flatMap((alarm, index) => {
 }));
 const verdict = computed(() => {
     const clip = selected.value;
-    if (clip.expected === 'normal') return clip.alarms.length ? 'Báo động ngoài dự kiến' : 'Đúng · không báo động';
+    if (clip.expected === 'normal') return clip.alarms.length ? 'Báo nhầm (đã biết)' : 'Đúng · không báo động';
     return clip.alarms.length ? 'Đúng · có báo động' : 'Bỏ sót';
 });
 </script>
@@ -89,17 +89,18 @@ const verdict = computed(() => {
                     </li>
                 </ul>
                 <p v-else class="accident-none">Model không phát hiện tai nạn nào trong clip này.</p>
+                <p v-if="selected.knownFalseAlarm" class="accident-caveat">{{ selected.knownFalseAlarm }}</p>
             </aside>
         </div>
 
         <div class="video-picker" role="list" aria-label="Chọn video test Tai nạn">
             <button v-for="clip in accidentClips" :key="clip.id" role="listitem" :aria-pressed="selectedId === clip.id" @click="choose(clip)">
                 <span class="thumb"><img :src="clip.poster" alt="" loading="lazy"><i>▶</i></span>
-                <span class="pick-copy"><small>{{ clip.expected === 'accident' ? 'Có sự kiện' : 'Đối chứng âm' }}</small><b>{{ clip.title }}</b><span>{{ formatSeconds(clip.duration) }} giây</span></span>
+                <span class="pick-copy"><small>{{ clip.expected === 'accident' ? 'Có sự kiện' : clip.knownFalseAlarm ? 'Báo nhầm đã biết' : 'Đối chứng âm' }}</small><b>{{ clip.title }}</b><span>{{ formatSeconds(clip.duration) }} giây</span></span>
                 <span class="pick-result" :class="clip.alarms.length ? 'event' : 'normal'"><b>{{ clip.alarms.length }}</b><small>BÁO ĐỘNG</small></span>
             </button>
         </div>
-        <p class="video-note" role="note">Kết quả theo luật cảnh báo của model (ngưỡng 0,97, xác minh thêm 2 giây). Trang chỉ chiếu 8 clip; đánh giá đầy đủ trên 13 clip test cho 7/7 clip tai nạn có báo động và 1 báo nhầm trên 6 clip bình thường. Đây là video test nhỏ, không phải phép đo độ chính xác tổng quát.</p>
+        <p class="video-note" role="note">Kết quả theo luật cảnh báo của model (ngưỡng 0,97, xác minh thêm 2 giây). Trang chỉ chiếu {{ accidentClips.length }} clip; đánh giá đầy đủ trên 13 clip test cho 7/7 clip tai nạn có báo động và 1 báo nhầm trên 6 clip bình thường. Đây là video test nhỏ, không phải phép đo độ chính xác tổng quát.</p>
 
         <div v-if="popup" class="incident-popup-backdrop">
             <div class="incident-popup" role="alertdialog" aria-modal="true" aria-labelledby="accident-popup-title">
@@ -131,6 +132,7 @@ const verdict = computed(() => {
 .accident-alarms { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .accident-alarms li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-dim); }
 .accident-alarms .link-button { padding: 0; }
+.video-facts .accident-caveat { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--ember); border-radius: 4px; background: color-mix(in srgb, var(--ember) 10%, transparent); color: var(--ink-dim); font-size: 12px; line-height: 1.6; }
 .accident-none { margin: 14px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
 .incident-popup-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(2, 4, 10, .7); }
 .incident-popup { width: min(440px, 100%); display: grid; gap: 10px; padding: 24px; border: 1px solid var(--event); border-radius: 16px; background: var(--panel); box-shadow: 0 0 0 4px color-mix(in srgb, var(--event) 18%, transparent), 0 24px 60px rgba(0, 0, 0, .6); }

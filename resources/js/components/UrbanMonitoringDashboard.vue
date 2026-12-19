@@ -70,7 +70,8 @@ function feedValue(type, key) {
 const eventCount = (type) => feedValue(type, 'count_24h');
 function metricUnit(type) {
     if (!feeds[type]) return 'Chưa kết nối';
-    return props.canOperate ? 'sự kiện trong 24 giờ' : 'Nội bộ';
+    if (!props.canOperate) return 'Nội bộ';
+    return type === 'helmet' ? 'hồ sơ vùng đầu / 24h' : 'sự kiện trong 24 giờ';
 }
 function pendingText(type) {
     if (!feeds[type] || !props.canOperate) return 'Chưa có dữ liệu';

@@ -125,4 +125,46 @@ class AccidentEventsTest extends TestCase
             ->assertRedirect();
         $this->assertSame('confirmed', TrafficEvent::find($id)->status);
     }
+
+    public function test_detail_page_shows_vn_intake_time_and_rejects_overlong_filter_and_notes_without_truncating(): void
+    {
+        $id = $this->ingest()->json('id');
+        $event = TrafficEvent::findOrFail($id);
+        $event->forceFill(['created_at' => \Carbon\Carbon::parse('2026-12-15 15:34:11', 'UTC')])->save();
+        $operator = $this->operator();
+
+        $this->actingAs($operator)->get('/van-hanh/canh-bao/'.$id)
+            ->assertOk()
+            ->assertSee('15/12/2026 22:34:11 (VN)')
+            ->assertSee('data-max-length="1000"', false)
+            ->assertDontSee('maxlength="1000"', false);
+
+        $this->actingAs($operator)->get('/van-hanh/canh-bao')
+            ->assertOk()
+            ->assertSee('data-max-length="200"', false)
+            ->assertDontSee('maxlength="200"', false);
+
+        $over200 = str_repeat('C', 201);
+        $this->actingAs($operator)->getJson('/van-hanh/canh-bao?camera='.$over200)
+            ->assertStatus(422)->assertJsonValidationErrors('camera');
+
+        $over1000 = str_repeat('N', 1000).'Z';
+        $this->actingAs($operator)->postJson('/van-hanh/canh-bao/'.$id.'/xac-minh', [
+            'status' => 'false_positive',
+            'note' => $over1000,
+        ])->assertStatus(422)->assertJsonValidationErrors('note');
+        $this->actingAs($operator)->postJson('/van-hanh/canh-bao/'.$id.'/ghi-chu', [
+            'note' => $over1000,
+        ])->assertStatus(422)->assertJsonValidationErrors('note');
+
+        $event->refresh();
+        $this->assertSame('suspected', $event->status);
+        $this->assertSame(0, $event->actions()->count());
+
+        $multilineExact1000 = str_repeat('N', 990).str_repeat("\r\n", 5).str_repeat('M', 5);
+        $this->actingAs($operator)->post('/van-hanh/canh-bao/'.$id.'/ghi-chu', [
+            'note' => $multilineExact1000,
+        ])->assertRedirect();
+        $this->assertSame(1, $event->actions()->count());
+    }
 }

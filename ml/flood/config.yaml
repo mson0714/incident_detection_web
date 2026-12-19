@@ -1,4 +1,4 @@
-# Copied from the AI repo (incident_detection, branch feat/live-workers-flood) so the web repo runs on its own.
+  # Copied from the AI repo (incident_detection, branch feat/live-workers-flood) so the web repo runs on its own.
 # Source: configs/flood.yaml, sections clip / decision / live (see comments there for how each value was chosen).
 # live.threshold 0.9: on 13/12/2026 a wet road at night scored 0.72-0.84 and false-alarmed at the 0.7 image threshold.
 clip:

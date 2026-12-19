@@ -17,7 +17,7 @@ class TrafficReviewController extends Controller
             'source' => ['nullable', Rule::in(array_keys(TrafficEvent::SOURCES))],
             'type' => ['nullable', Rule::in(array_keys(TrafficEvent::TYPES))],
             'camera' => 'nullable|string|max:200', 'page' => 'nullable|integer|min:1',
-        ]);
+        ], ['camera.max' => 'Mã camera không được vượt quá 200 ký tự.']);
         $query = TrafficEvent::query();
         foreach (['status' => 'status', 'source' => 'source_kind', 'type' => 'event_type', 'camera' => 'camera'] as $filter => $column) {
             if (filled($filters[$filter] ?? null)) {
@@ -46,10 +46,16 @@ class TrafficReviewController extends Controller
 
     public function review(Request $request, TrafficEvent $event)
     {
+        if (is_string($request->input('note'))) {
+            $request->merge(['note' => str_replace("\r\n", "\n", $request->input('note'))]);
+        }
         $input = $request->validate([
             'status' => ['required', Rule::in(['confirmed', 'false_positive'])],
             'note' => 'required_if:status,false_positive|nullable|string|max:1000',
-        ], ['note.required_if' => 'Cần ghi lý do khi đánh dấu báo nhầm.']);
+        ], [
+            'note.required_if' => 'Cần ghi lý do khi đánh dấu báo nhầm.',
+            'note.max' => 'Lý do hoặc nhận xét không được vượt quá 1.000 ký tự.',
+        ]);
         $saved = DB::transaction(function () use ($request, $event, $input) {
             // Compare-and-set: a stale form cannot overwrite another operator's decision.
             if (! TrafficEvent::whereKey($event->id)->where('status', 'suspected')->update(['status' => $input['status']])) {
@@ -82,7 +88,16 @@ class TrafficReviewController extends Controller
 
     public function note(Request $request, TrafficEvent $event)
     {
-        $input = $request->validate(['note' => 'required|string|max:1000'], ['note.required' => 'Ghi chú không được để trống.']);
+        if (is_string($request->input('note'))) {
+            $request->merge(['note' => str_replace("\r\n", "\n", $request->input('note'))]);
+        }
+        $input = $request->validate(
+            ['note' => 'required|string|max:1000'],
+            [
+                'note.required' => 'Ghi chú không được để trống.',
+                'note.max' => 'Ghi chú không được vượt quá 1.000 ký tự.',
+            ]
+        );
         $event->actions()->create(['actor_id' => $request->user()->id, 'note' => $input['note']]);
         return redirect()->route('ops.show', $event)->with('success', 'Đã lưu ghi chú.');
     }

@@ -1,0 +1,5 @@
+# DelDOT SCAM015 (Savannah Rd @ Village Of Five), 1920x1080, PTZ camera. Set when the camera was assigned to the Accident model (19/12/2026).
+# Ignore the sky and the distant parking lots above y=330 (small vehicles, overhead cable). Coordinates are in the original 1920x1080 frame.
+# This camera can be re-aimed by DelDOT: if the view changes, check this zone again. A tile is skipped when its centre is inside.
+ignore_zones:
+  - [[0, 0], [1920, 0], [1920, 330], [0, 330]]

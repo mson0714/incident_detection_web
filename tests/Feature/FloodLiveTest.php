@@ -98,4 +98,46 @@ class FloodLiveTest extends TestCase
             ->assertSee('3/4 lần chấm liên tiếp')->assertSee('91% · 42% · 88% · 93%')->assertSee('Không đo độ sâu');
         $this->actingAs($operator)->get('/van-hanh/canh-bao/'.$id.'/anh')->assertOk();
     }
+
+    public function test_start_401_and_stop_error_branches_match_token_and_confirmation_contract(): void
+    {
+        $user = $this->operator();
+        $step = 0;
+        Http::fake([
+            'worker.test:8094/start' => Http::response(['error' => 'unauthorized'], 401),
+            'worker.test:8094/stop' => function () use (&$step) {
+                return match ($step++) {
+                    0 => Http::response(['error' => 'unauthorized'], 401),
+                    1 => Http::response(['error' => 'busy'], 503),
+                    2 => Http::response(['ok' => false]),
+                    3 => Http::response([]),
+                    default => throw new \Illuminate\Http\Client\ConnectionException('refused'),
+                };
+            },
+        ]);
+
+        $this->actingAs($user)->postJson('/api/v1/flood/live', ['camera' => 'CMR-0398'])
+            ->assertStatus(502)
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'FLOOD_API_TOKEN'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/flood/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'FLOOD_API_TOKEN'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/flood/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, '503'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/flood/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'chưa xác nhận'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/flood/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'chưa xác nhận'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/flood/live')
+            ->assertStatus(503)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'Không kết nối được'));
+    }
 }

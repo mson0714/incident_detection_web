@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\ProxiesLiveWorker;
 use App\Support\CameraAssignments;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Http;
  */
 class AccidentLiveController extends Controller
 {
+    use ProxiesLiveWorker;
+
     private function worker(): PendingRequest
     {
         $client = Http::baseUrl(rtrim((string) config('accident.worker_url'), '/'))->acceptJson()
@@ -32,7 +35,7 @@ class AccidentLiveController extends Controller
             return $this->offline();
         }
         if (! $response->successful()) {
-            return $this->offline($response->status() === 401 ? 'Worker từ chối token (kiểm tra ACCIDENT_API_TOKEN).' : null);
+            return $this->offline($response->status() === 401 ? $this->tokenRejectedMessage('ACCIDENT_API_TOKEN') : null);
         }
         $data = (array) $response->json();
 
@@ -74,7 +77,7 @@ class AccidentLiveController extends Controller
             return response()->json(['message' => 'Worker đang theo dõi camera '.($response->json('camera') ?? 'khác').'. Hãy dừng trước.'], 409);
         }
         if (! $response->successful()) {
-            return response()->json(['message' => 'Worker không nhận lệnh (HTTP '.$response->status().').'], 502);
+            return $this->liveStartFailure($response, 'ACCIDENT_API_TOKEN');
         }
 
         return response()->json(['data' => ['camera' => $camera['id']]], 202);
@@ -82,13 +85,13 @@ class AccidentLiveController extends Controller
 
     public function stop(): JsonResponse
     {
-        try {
-            $this->worker()->post('/stop');
-        } catch (ConnectionException) {
-            return $this->offline();
-        }
-
-        return response()->json(['data' => ['stopped' => true]]);
+        return $this->forwardWorkerStop(
+            $this->worker(),
+            '/stop',
+            'ACCIDENT_API_TOKEN',
+            'Không kết nối được worker Tai nạn. Chạy scripts\\run-accident-worker.ps1 trong repo web.',
+            fn ($response) => $response->json('ok') === true,
+        );
     }
 
     private function offline(?string $message = null): JsonResponse

@@ -14,7 +14,7 @@ export const incidentProfiles = {
     helmet: {
         code: 'HLM', intro: 'Rà soát người đi xe máy và tình huống nghi thiếu mũ bảo hiểm.',
         scenario: 'Một vùng đầu người trên xe máy được đánh dấu để minh họa bước xác minh.',
-        evidenceLabel: 'Vùng đầu người cần kiểm tra', measurement: 'Đối tượng cần kiểm tra', value: '01', unit: 'người mẫu',
+        evidenceLabel: 'Vùng đầu người cần kiểm tra', measurement: 'Hồ sơ vùng đầu', value: '01', unit: 'hồ sơ vùng đầu mẫu',
         facts: [['Đối tượng mẫu', 'Người điều khiển xe máy'], ['Vùng quan sát', 'Đầu người · ROI B'], ['Biển số', 'Chưa thu thập'], ['Kết luận vi phạm', 'Chưa xác minh']],
         checklist: ['Kiểm tra vùng đầu có bị che khuất hoặc nhòe.', 'Phân biệt mũ bảo hiểm với mũ thông thường.', 'Không kết luận vi phạm khi thiếu bằng chứng.'],
     },

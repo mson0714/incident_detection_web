@@ -15,7 +15,7 @@ class MonitoringCamerasTest extends TestCase
     {
         $response = $this->getJson('/api/v1/monitoring/cameras')->assertOk();
 
-        $this->assertSame(['CMR-0398', 'CMR-0055'], array_column($response->json('data.accident.cameras'), 'id'));
+        $this->assertSame(['CMR-0398', 'CMR-0087', 'CMR-0392', 'SCAM015'], array_column($response->json('data.accident.cameras'), 'id'));
         $this->assertSame(['CMR-0003', 'KCAM184'], array_column($response->json('data.redlight.cameras'), 'id'));
         $response->assertJsonPath('data.accident.live', 'accident')
             ->assertJsonPath('data.redlight.live', 'redlight')
@@ -28,7 +28,7 @@ class MonitoringCamerasTest extends TestCase
             ->assertJsonPath('data.helmet.note', fn ($note) => str_contains($note, 'lịch sử'))
             ->assertJsonPath('data.helmet.live', 'helmet')
             ->assertJsonPath('data.flood.live', 'flood')
-            ->assertJsonPath('data.flood.cameras.*.id', ['CMR-0398', 'CMR-0055'])
+            ->assertJsonPath('data.flood.cameras.*.id', ['CMR-0398', 'CMR-0392'])
             ->assertJsonPath('data.flood.note', fn ($note) => str_contains($note, '3 trong 4'));
     }
 

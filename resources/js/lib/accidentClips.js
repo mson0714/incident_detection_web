@@ -7,14 +7,14 @@ export const accidentClips = [
         "expected": "accident",
         "src": "/media/accident-test1.mp4",
         "poster": "/media/accident-test1.jpg",
-        "duration": 30.0,
+        "duration": 30,
         "width": 1080,
         "height": 720,
         "fps": 14.96,
         "alarms": [
             {
-                "t": 7.0,
-                "firstHit": 4.0,
+                "t": 7,
+                "firstHit": 4,
                 "score": 0.987,
                 "box": [
                     360,
@@ -24,37 +24,13 @@ export const accidentClips = [
                 ]
             },
             {
-                "t": 29.0,
-                "firstHit": 26.0,
+                "t": 29,
+                "firstHit": 26,
                 "score": 0.972,
                 "box": [
                     600,
                     120,
                     840,
-                    360
-                ]
-            }
-        ]
-    },
-    {
-        "id": "test2",
-        "title": "Tai nạn giao lộ · test2",
-        "expected": "accident",
-        "src": "/media/accident-test2.mp4",
-        "poster": "/media/accident-test2.jpg",
-        "duration": 30.0,
-        "width": 1280,
-        "height": 720,
-        "fps": 29.93,
-        "alarms": [
-            {
-                "t": 10.5,
-                "firstHit": 7.5,
-                "score": 0.956,
-                "box": [
-                    231,
-                    120,
-                    471,
                     360
                 ]
             }
@@ -72,8 +48,8 @@ export const accidentClips = [
         "fps": 15.88,
         "alarms": [
             {
-                "t": 9.0,
-                "firstHit": 6.0,
+                "t": 9,
+                "firstHit": 6,
                 "score": 0.982,
                 "box": [
                     1213,
@@ -90,14 +66,14 @@ export const accidentClips = [
         "expected": "accident",
         "src": "/media/accident-test4.mp4",
         "poster": "/media/accident-test4.jpg",
-        "duration": 30.0,
+        "duration": 30,
         "width": 1280,
         "height": 720,
         "fps": 24.3,
         "alarms": [
             {
-                "t": 7.0,
-                "firstHit": 4.0,
+                "t": 7,
+                "firstHit": 4,
                 "score": 0.976,
                 "box": [
                     0,
@@ -109,39 +85,15 @@ export const accidentClips = [
         ]
     },
     {
-        "id": "test5",
-        "title": "Tai nạn giao lộ · test5",
-        "expected": "accident",
-        "src": "/media/accident-test5.mp4",
-        "poster": "/media/accident-test5.jpg",
-        "duration": 29.9,
-        "width": 1080,
-        "height": 720,
-        "fps": 14.97,
-        "alarms": [
-            {
-                "t": 9.5,
-                "firstHit": 6.5,
-                "score": 0.844,
-                "box": [
-                    180,
-                    180,
-                    540,
-                    540
-                ]
-            }
-        ]
-    },
-    {
         "id": "normal1",
         "title": "Giao lộ bình thường · clip 1",
         "expected": "normal",
         "src": "/media/accident-normal1.mp4",
         "poster": "/media/accident-normal1.jpg",
-        "duration": 30.0,
+        "duration": 30,
         "width": 1280,
         "height": 720,
-        "fps": 30.0,
+        "fps": 30,
         "alarms": []
     },
     {
@@ -150,10 +102,10 @@ export const accidentClips = [
         "expected": "normal",
         "src": "/media/accident-normal3.mp4",
         "poster": "/media/accident-normal3.jpg",
-        "duration": 30.0,
+        "duration": 30,
         "width": 1280,
         "height": 720,
-        "fps": 30.0,
+        "fps": 30,
         "alarms": []
     },
     {
@@ -162,10 +114,10 @@ export const accidentClips = [
         "expected": "normal",
         "src": "/media/accident-normal4.mp4",
         "poster": "/media/accident-normal4.jpg",
-        "duration": 30.0,
+        "duration": 30,
         "width": 1280,
         "height": 720,
-        "fps": 30.0,
+        "fps": 30,
         "alarms": [
             {
                 "t": 17.5,
@@ -178,6 +130,7 @@ export const accidentClips = [
                     480
                 ]
             }
-        ]
+        ],
+        "knownFalseAlarm": "Ca báo nhầm đã biết: ở giây 17,5 model báo tai nạn trên một đoạn mặt đường gần như trống, trong khi clip không có tai nạn. Trên hệ thống thật, cảnh báo này nằm ở trạng thái \"nghi vấn\" và người vận hành bấm \"Báo nhầm\" kèm lý do. Đây là 1 trong 6 clip bình thường bị báo nhầm ở đánh giá 13 clip."
     }
 ];

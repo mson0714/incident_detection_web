@@ -96,9 +96,55 @@ class AccidentLiveTest extends TestCase
 
     public function test_unauthorised_worker_is_reported_as_a_token_problem(): void
     {
-        Http::fake(['worker.test:8093/status' => Http::response(['error' => 'unauthorized'], 401)]);
-        $this->actingAs($this->operator())->getJson('/api/v1/accident/live')
+        Http::fake([
+            'worker.test:8093/status' => Http::response(['error' => 'unauthorized'], 401),
+            'worker.test:8093/start' => Http::response(['error' => 'unauthorized'], 401),
+        ]);
+        $user = $this->operator();
+        $statusMessage = $this->actingAs($user)->getJson('/api/v1/accident/live')
             ->assertOk()->assertJsonPath('data.available', false)
-            ->assertJsonPath('data.message', fn ($m) => str_contains($m, 'ACCIDENT_API_TOKEN'));
+            ->assertJsonPath('data.message', fn ($m) => str_contains($m, 'ACCIDENT_API_TOKEN'))
+            ->json('data.message');
+
+        $this->actingAs($user)->postJson('/api/v1/accident/live', ['camera' => 'CMR-0398'])
+            ->assertStatus(502)
+            ->assertJsonPath('message', $statusMessage);
+    }
+
+    public function test_stop_rejects_unconfirmed_failed_or_unreachable_worker(): void
+    {
+        $user = $this->operator();
+        $step = 0;
+        Http::fake([
+            'worker.test:8093/stop' => function () use (&$step) {
+                return match ($step++) {
+                    0 => Http::response(['error' => 'unauthorized'], 401),
+                    1 => Http::response(['error' => 'busy'], 503),
+                    2 => Http::response(['ok' => false]),
+                    3 => Http::response(['status' => 'unknown']),
+                    default => throw new ConnectionException('refused'),
+                };
+            },
+        ]);
+
+        $this->actingAs($user)->deleteJson('/api/v1/accident/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'ACCIDENT_API_TOKEN'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/accident/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, '503'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/accident/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'chưa xác nhận'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/accident/live')
+            ->assertStatus(502)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'chưa xác nhận'));
+
+        $this->actingAs($user)->deleteJson('/api/v1/accident/live')
+            ->assertStatus(503)->assertJsonMissingPath('data.stopped')
+            ->assertJsonPath('message', fn ($m) => str_contains($m, 'Không kết nối được'));
     }
 }

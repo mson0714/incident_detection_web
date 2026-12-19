@@ -41,6 +41,9 @@
                 <div><dt>Hướng / pha đèn</dt><dd>{{ $event->approach }} · Đỏ</dd></div>
                 <div><dt>Phương tiện</dt><dd>{{ $event->vehicle_class }} · độ tin cậy nhận diện xe {{ round($event->vehicle_confidence * 100) }}%</dd></div>
             @endif
+            @if ($event->created_at)
+                <div><dt>Tiếp nhận hồ sơ</dt><dd><time datetime="{{ $event->created_at->toAtomString() }}">{{ $event->created_at->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') }} (VN)</time></dd></div>
+            @endif
             <div><dt>Mã hồ sơ</dt><dd><code>{{ $event->id }}</code></dd></div>
         </dl>
         <p class="ops-hint">{{ ['no_helmet' => 'Không suy ra người đi xe máy, loại mũ, cài quai hoặc biển số từ kết quả này.', 'flood' => 'Model chỉ báo nghi vấn ngập trên cả khung hình; cần người xem camera để xác nhận nước có trên mặt đường và mức ảnh hưởng lưu thông.', 'traffic_accident' => 'Model chỉ báo nghi vấn có tai nạn; cần người xem lại video trước khi xác nhận. Thời gian tính từ lúc bắt đầu phát hiện trên camera (hoặc từ đầu video), không phải giờ ghi hình thực.'][$event->event_type] ?? 'Không có giờ ghi hình thực. Thời gian nhận diện trong video không phải thời điểm máy chủ tiếp nhận.' }} Đây không phải biên bản xử phạt.</p>
@@ -49,7 +52,7 @@
         @if ($event->status === 'suspected')
         <form method="post" action="{{ route('ops.review', $event) }}" class="ops-stack">@csrf
             <label for="review-note">Lý do hoặc nhận xét</label>
-            <textarea id="review-note" name="note" maxlength="1000" rows="3" placeholder="Bắt buộc nếu báo nhầm">{{ old('_action') === 'review' ? old('note') : '' }}</textarea>
+            <textarea id="review-note" name="note" data-max-length="1000" data-max-label="Lý do hoặc nhận xét" rows="3" placeholder="Bắt buộc nếu báo nhầm">{{ old('_action') === 'review' ? old('note') : '' }}</textarea>
             <input type="hidden" name="_action" value="review">
             <div class="ops-buttons"><button class="ops-primary" name="status" value="confirmed">Xác nhận cảnh báo</button><button name="status" value="false_positive">Báo nhầm</button></div>
         </form>
@@ -57,7 +60,7 @@
         <h2 class="ops-subheading">Nhật ký xử lý</h2>
         <form method="post" action="{{ route('ops.note', $event) }}" class="ops-stack">@csrf
             <label for="note">Thêm ghi chú</label>
-            <textarea id="note" name="note" required maxlength="1000" rows="2">{{ old('_action') === 'note' ? old('note') : '' }}</textarea>
+            <textarea id="note" name="note" required data-max-length="1000" data-max-label="Ghi chú" rows="2">{{ old('_action') === 'note' ? old('note') : '' }}</textarea>
             <input type="hidden" name="_action" value="note"><button>Lưu ghi chú</button>
         </form>
         <ol class="ops-history">@forelse ($actions as $action)

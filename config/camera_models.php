@@ -8,7 +8,9 @@ return [
         'live' => 'accident',
         'cameras' => [
             ['id' => 'CMR-0398', 'reason' => 'Nút giao hai trục lớn có đèn tín hiệu, góc chéo nhìn trọn lòng giao lộ và ít đoạn đường xa; đèn đường sáng nên ban đêm vẫn rõ. Bỏ qua dải trên cùng khung hình (ml/accident/zones/CMR-0398.yaml).'],
-            ['id' => 'CMR-0055', 'reason' => 'Giao lộ trung tâm thành phố đông xe và người đi bộ, nhìn gần như từ trên xuống nên xe không che nhau; dự phòng khi camera kia mất tín hiệu.'],
+            ['id' => 'CMR-0087', 'reason' => 'Nút giao có đèn tín hiệu, nhìn chéo từ trên cao nên thấy rõ vạch qua đường và xe đi vào giao lộ. Chọn ngày 19/12/2026 thay cho CMR-0055; lúc chọn trời tối và mưa nên khung hình tối. Bỏ qua dải trên cùng (ml/accident/zones/CMR-0087.yaml).'],
+            ['id' => 'CMR-0392', 'reason' => 'Giao lộ rộng có làn xe buýt riêng, nhìn từ trên cao xuống nên xe lớn và rõ, đèn đường sáng nên ban đêm vẫn thấy. Bỏ qua dải trên cùng (ml/accident/zones/CMR-0392.yaml).'],
+            ['id' => 'SCAM015', 'reason' => 'Camera của DelDOT (Delaware), khác nguồn với các camera Seattle nên còn dùng được khi luồng Seattle mất tín hiệu. Giao lộ có đèn, 1920x1080, ban ngày hình sắc nét. Là camera PTZ: nếu DelDOT đổi góc quay phải kiểm tra lại vùng bỏ qua (ml/accident/zones/SCAM015.yaml).'],
         ],
     ],
     'redlight' => [
@@ -34,7 +36,7 @@ return [
         // the model confirming a dry road; the flooded case is shown on pre-recorded clips further down the page.
         'cameras' => [
             ['id' => 'CMR-0398', 'reason' => 'Dùng chung với model Tai nạn: góc chéo nhìn trọn lòng giao lộ nên nước đọng trên mặt đường sẽ hiện rõ. Khi chạy thử 13/12, CLIP chấm P(ngập) 1–6%, nghĩa là xác nhận đường khô.'],
-            ['id' => 'CMR-0055', 'reason' => 'Dùng chung với model Tai nạn: nhìn gần như từ trên xuống giao lộ trung tâm, ít trời và mặt nước khác trong khung nên CLIP khó nhầm. P(ngập) đo được 2–5%.'],
+            ['id' => 'CMR-0392', 'reason' => 'Dùng chung với model Tai nạn: nhìn từ trên cao xuống giao lộ, ít trời trong khung. Đo ngày 19/12 trên mặt đường ướt ban đêm, CLIP chấm P(ngập) khoảng 2%, nghĩa là xác nhận đường không ngập.'],
         ],
         'note' => 'Khi bật, worker Ngập lụt (CLIP zero-shot) chạy ngầm, chấm 1 khung mỗi 10 giây kể cả khi đóng trang. Cảnh báo chỉ mở khi 3 trong 4 lần chấm gần nhất có P(ngập) ≥ 90%, khoảng 30 giây; mỗi đợt ngập báo một lần, hiện popup và lưu vào lịch sử. Camera đang khô nên model sẽ xác nhận không ngập; trường hợp có ngập xem ở video test bên dưới.',
     ],
