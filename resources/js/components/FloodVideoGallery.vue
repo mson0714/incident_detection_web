@@ -1,10 +1,16 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { beep } from '../lib/alertSound';
+import { captureFrame, newRunId, saveSampleEvent } from '../lib/sampleEvents';
 import { floodClipMeta, floodClips } from '../lib/floodClips';
+import AlertPopupCard from './AlertPopupCard.vue';
 
 // Pre-computed flood model results on the demo clips (generated in the AI repo by scripts/flood/build_web_clips.py). The browser replays
 // the clip with the P(flooded) curve and raises the popup at the second the k-of-n rule confirmed the flood.
+// Signed-in operators: a replayed alarm is saved as a "Clip mẫu" event (history, review, Telegram) and the dashboard popup raises it.
+const props = defineProps({ canOperate: Boolean });
 const selectedId = ref(floodClips[0]?.id);
+let runId = newRunId();
 const selected = computed(() => floodClips.find((clip) => clip.id === selectedId.value) ?? floodClips[0]);
 const player = ref(null);
 const now = ref(0);
@@ -28,6 +34,7 @@ const verdict = computed(() => (selected.value.alarms.length ? 'Đúng · có b�
 
 function choose(clip) {
     selectedId.value = clip.id;
+    runId = newRunId();
     now.value = 0;
     popup.value = null;
     shown.value = new Set();
@@ -40,10 +47,24 @@ function onTime() {
     selected.value.alarms.forEach((alarm, index) => {
         if (now.value >= alarm.t && now.value < alarm.t + 3 && !shown.value.has(index)) {
             shown.value.add(index);
-            popup.value = alarm;
-            video.pause();
+            raise(alarm, index);
         }
     });
+}
+async function raise(alarm, index) {
+    if (props.canOperate) {
+        const frame = captureFrame(player.value);
+        try {
+            await saveSampleEvent('flood', {
+                clip: selected.value.id, run: runId, alarm_index: index, t: alarm.t, first_hit: alarm.firstHit, score: alarm.score,
+                rule: { threshold: floodClipMeta.threshold, open_k: floodClipMeta.open_k, open_n: floodClipMeta.open_n, every_sec: floodClipMeta.every, model: floodClipMeta.model },
+            }, await frame);
+            return;
+        } catch { /* not saved: fall back to the local popup so the demo still shows the alarm */ }
+    }
+    popup.value = alarm;
+    beep();
+    player.value?.pause();
 }
 function seek(seconds) {
     const video = player.value;
@@ -63,7 +84,7 @@ function seek(seconds) {
             <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="flood-video-title">Phát hiện ngập trên video test</h3></div>
             <span class="video-count">{{ String(floodClips.length).padStart(2, '0') }} CLIP NGẬP</span>
         </header>
-        <p class="video-intro">Camera phía trên đang khô nên model xác nhận <b>không ngập</b>. Để xem lúc có ngập, các video dưới đây đã được chạy qua cùng model và cùng luật với camera: ngưỡng {{ pct(floodClipMeta.threshold) }}, {{ floodClipMeta.open_k }}/{{ floodClipMeta.open_n }} lần chấm liên tiếp. Vì clip chỉ dài 24–30 giây nên model chấm mỗi {{ sec(floodClipMeta.every) }} giây thay vì 10 giây.</p>
+        <p class="video-intro">Camera phía trên đang khô nên model xác nhận <b>không ngập</b>. Để xem lúc có ngập, các video dưới đây đã được chạy qua cùng model và cùng luật với camera: ngưỡng {{ pct(floodClipMeta.threshold) }}, {{ floodClipMeta.open_k }}/{{ floodClipMeta.open_n }} lần chấm liên tiếp. Vì clip chỉ dài 24–30 giây nên model chấm mỗi {{ sec(floodClipMeta.every) }} giây thay vì 10 giây. <template v-if="canOperate">Mỗi lần model báo ngập, sự kiện được lưu vào lịch sử (nguồn <b>Clip mẫu</b>), gửi Telegram và hiện popup cảnh báo để xác minh.</template><template v-else>Đăng nhập vận hành để mỗi lần báo ngập được lưu vào lịch sử, gửi Telegram và xác minh như camera.</template></p>
 
         <div class="video-stage">
             <div class="video-player">
@@ -110,15 +131,13 @@ function seek(seconds) {
         </div>
         <p class="video-note" role="note">Model {{ floodClipMeta.model }} chấm từng giây của clip; luật báo ngập giống camera trực tiếp. Hai clip giữ nguyên watermark của nguồn video.</p>
 
-        <div v-if="popup" class="incident-popup-backdrop">
-            <div class="incident-popup" role="alertdialog" aria-modal="true" aria-labelledby="flood-popup-title">
-                <span class="incident-kicker">CẢNH BÁO · NGẬP LỤT</span>
-                <h3 id="flood-popup-title">Phát hiện nghi vấn ngập</h3>
-                <p>{{ selected.file }} · giây {{ sec(popup.t) }} · P(ngập) cao nhất {{ pct(popup.score) }}</p>
-                <p class="popup-note">{{ floodClipMeta.open_k }}/{{ floodClipMeta.open_n }} lần chấm liên tiếp vượt {{ pct(floodClipMeta.threshold) }}.</p>
-                <div class="popup-actions"><button class="run-button" autofocus @click="popup = null; player?.play()">Đã xem · phát tiếp</button></div>
-            </div>
-        </div>
+        <!-- Same dialog as the live alerts (AlertPopup). Replayed results are not saved: the live worker is what writes events to the database. -->
+        <AlertPopupCard v-if="popup" kicker="CẢNH BÁO · NGẬP LỤT" title="Phát hiện nghi vấn ngập" :note="`Clip mẫu. ${floodClipMeta.open_k}/${floodClipMeta.open_n} lần chấm liên tiếp vượt ${pct(floodClipMeta.threshold)}. Mô hình chỉ báo nghi vấn, cần người xem lại trước khi xác nhận.`">
+            <template #body>
+                Video test <b>{{ selected.file }}</b> · giây {{ sec(popup.t) }} trong video · P(ngập) cao nhất {{ pct(popup.score) }}
+            </template>
+            <button class="alert-popup-primary" autofocus @click="popup = null; player?.play()">Đã xem</button>
+        </AlertPopupCard>
     </section>
 </template>
 
@@ -168,12 +187,5 @@ function seek(seconds) {
 .pick-result b { color: #75b9f3; font: 600 18px var(--mono); }
 .pick-result.miss b { color: #f4c175; }
 .video-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
-.incident-popup-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(2, 4, 10, .7); }
-.incident-popup { width: min(440px, 100%); display: grid; gap: 10px; padding: 24px; border: 1px solid var(--event); border-radius: 16px; background: var(--panel); box-shadow: 0 0 0 4px color-mix(in srgb, var(--event) 18%, transparent), 0 24px 60px rgba(0, 0, 0, .6); }
-.incident-popup h3 { margin: 0; font: 600 22px/1.3 var(--font); }
-.incident-popup p { margin: 0; color: var(--ink-dim); font-size: 14px; }
-.incident-popup .popup-note { color: var(--muted); font-size: 12.5px; }
-.popup-actions { margin-top: 8px; }
-.run-button { min-height: 44px; padding: 0 18px; border: 1px solid var(--event); border-radius: 10px; background: var(--event); color: var(--accent-ink); font-weight: 700; }
 @media (max-width: 980px) { .video-stage { grid-template-columns: 1fr; } .video-facts { border-top: 1px solid var(--line-hi); border-left: 0; } .video-picker { grid-template-columns: 1fr; } }
 </style>

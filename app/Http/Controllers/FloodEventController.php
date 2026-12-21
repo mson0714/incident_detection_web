@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\TrafficEvent;
+use App\Services\TelegramAlert;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -36,6 +38,42 @@ class FloodEventController extends Controller
             'rule.model' => 'sometimes|string|max:100',
             'evidence' => 'sometimes|file|mimetypes:image/jpeg|max:'.config('flood.max_evidence_kb'),
         ]);
+        return $this->save($data, $request->file('evidence'));
+    }
+
+    /**
+     * An operator replays a flood video-test clip (see AccidentController::storeSample): the second the stored result raised the
+     * alarm is saved as a "Clip mẫu" event with a frame as evidence, so it reaches the history, the review page and Telegram.
+     */
+    public function storeSample(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'clip' => ['required', 'regex:/^[A-Za-z0-9_-]{1,60}$/'],
+            'run' => ['required', 'regex:/^[A-Za-z0-9-]{8,64}$/'],
+            'alarm_index' => 'required|integer|between:0,50',
+            't' => 'required|numeric|min:0|max:604800',
+            'first_hit' => 'required|numeric|min:0|lte:t',
+            'score' => 'required|numeric|between:0,1',
+            'rule' => 'sometimes|array',
+            'rule.threshold' => 'sometimes|numeric|between:0,1',
+            'rule.open_k' => 'sometimes|integer|min:1|max:100',
+            'rule.open_n' => 'sometimes|integer|min:1|max:100',
+            'rule.every_sec' => 'sometimes|numeric|min:0',
+            'rule.model' => 'sometimes|string|max:100',
+            'evidence' => 'sometimes|file|mimetypes:image/jpeg|max:'.config('flood.max_evidence_kb'),
+        ]);
+
+        return $this->save([
+            'worker_event_id' => 'sample:'.$d['clip'].':'.$d['run'].':'.$d['alarm_index'],
+            'camera' => $d['clip'], 'source_kind' => 'sample',
+            'timestamp_start' => $d['first_hit'], 'incident_score' => $d['score'],
+            'rule' => array_merge($d['rule'] ?? [], ['reason' => 'video_test', 'confirm_t' => (float) $d['t']]),
+        ], $request->file('evidence'));
+    }
+
+    /** Stores one episode (idempotent per camera + worker_event_id) and sends it to Telegram once the response has gone out. */
+    private function save(array $data, ?UploadedFile $evidence): JsonResponse
+    {
         $rule = $data['rule'] ?? [];
         $json = json_encode(array_filter([
             'timestamp_start' => (float) $data['timestamp_start'],
@@ -50,8 +88,8 @@ class FloodEventController extends Controller
         if (TrafficEvent::whereKey($id)->exists()) {
             return response()->json(['id' => $id, 'created' => false]);
         }
-        if ($request->hasFile('evidence')) {
-            Storage::disk('local')->putFileAs('flood/'.$id, $request->file('evidence'), 'evidence.jpg');
+        if ($evidence) {
+            Storage::disk('local')->putFileAs('flood/'.$id, $evidence, 'evidence.jpg');
         }
         $confirm = (float) ($rule['confirm_t'] ?? $data['timestamp_start']);
         $now = now();
@@ -63,6 +101,9 @@ class FloodEventController extends Controller
             'evidence_index' => 0, 'status' => 'suspected', 'detail' => $json,
             'created_at' => $now, 'updated_at' => $now,
         ]);
+
+        // After the response, so a slow or unreachable Telegram never delays the worker; failures are logged inside.
+        dispatch(fn () => app(TelegramAlert::class)->sendForEvent($id))->afterResponse();
 
         return response()->json(['id' => $id, 'created' => true], 201);
     }

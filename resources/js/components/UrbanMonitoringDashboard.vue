@@ -105,7 +105,7 @@ function selectCamera(id) {
 
 <template>
     <div class="monitoring">
-        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Cả 4 model chạy trên camera trực tiếp đã gắn cho từng model; Vượt đèn đỏ còn nhận clip, Mũ bảo hiểm còn nhận ảnh. Mọi kết quả cần người xem lại.</span></div>
+        <div class="demo-disclosure" role="note"><b>GIÁM SÁT</b><span>Cả 4 model chạy trên camera trực tiếp đã gắn cho từng model; Vượt đèn đỏ còn nhận clip đã ghi. Mọi kết quả cần người xem lại.</span></div>
 
         <section aria-label="Tổng quan sự kiện">
             <div class="section-label"><span class="eyebrow">Tổng quan sự kiện</span></div>

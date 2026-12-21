@@ -85,9 +85,9 @@ Trước buổi demo:
 
 ## 5. Tai nạn (3 phút): popup
 
-1. "Camera giám sát": CMR-0398 (dự phòng CMR-0087, CMR-0392 của Seattle và SCAM015 của DelDOT, khác nguồn nên còn dùng được khi luồng Seattle mất tín hiệu), bấm "Bắt đầu phát hiện". Sau 5–10 giây có số liệu: giây đã theo dõi, ô đang chấm, xác suất cao nhất. Không có cảnh báo nghĩa là giao thông bình thường. Bấm "Dừng phát hiện".
-2. Video test: clip đối chứng không báo động; clip có tai nạn (ví dụ `test1`) hiện khung "Đang xác minh" rồi khung đỏ "TAI NẠN" và popup đúng giây model xác nhận. Gallery gồm 6 clip: tai nạn `test1`, `test3`, `test4`; bình thường `clip 1`, `clip 3`; và `clip 4` là ca báo nhầm đã biết. Nên mở `clip 4` và nói thẳng: model báo nhầm 1 trong 6 clip bình thường, nên mọi cảnh báo mới chỉ ở mức nghi vấn cho người xác minh.
-3. Cảnh báo từ camera hiện popup trên mọi trang; "Mở hồ sơ xác minh" để xem bằng chứng và Xác nhận hoặc Báo nhầm.
+1. "Camera giám sát": CMR-0398 (dự phòng CMR-0087, CMR-0392 của Seattle và SCAM015 của DelDOT, khác nguồn nên còn dùng được khi luồng Seattle mất tín hiệu), bấm "Bắt đầu phát hiện". Sau 5–10 giây có số liệu: giây đã theo dõi, ô đang chấm, xác suất cao nhất. Worker trên camera đang chạy với `live_threshold: 1.01` (`ml/accident/config.yaml`), nên **không bao giờ báo động**: phiên camera chỉ ~20 giây, quá ngắn để kết luận tai nạn. Hãy nói rõ điều này nếu bị hỏi; muốn bật cảnh báo trên camera thì xóa dòng đó (quay về ngưỡng 0,97). Bấm "Dừng phát hiện".
+2. Video test: clip đối chứng không báo động; clip có tai nạn (ví dụ `test1`) hiện khung "Đang xác minh" rồi khung đỏ "TAI NẠN" và popup đúng giây model xác nhận. Gallery gồm 6 clip: tai nạn `test1`, `test3`, `test4`; bình thường `clip 1`, `clip 3`; và `clip 4` là ca báo nhầm đã biết. Khi đã đăng nhập, mỗi lần model báo động trên clip được lưu thành sự kiện nguồn "Clip mẫu" (vào lịch sử, gửi Telegram nếu đã cấu hình, popup thật hiện để xác minh); chưa đăng nhập thì chỉ hiện popup tại chỗ. Mỗi lần chọn lại clip tạo thêm một sự kiện, nên dọn hàng chờ (admin xóa được) trước buổi bảo vệ. Nên mở `clip 4` và nói thẳng: model báo nhầm 1 trong 6 clip bình thường, nên mọi cảnh báo mới chỉ ở mức nghi vấn cho người xác minh.
+3. Khi cảnh báo từ camera được bật lại, popup hiện trên mọi trang; "Mở hồ sơ xác minh" để xem bằng chứng và Xác nhận hoặc Báo nhầm.
 
 ## 6. Vượt đèn đỏ (2 phút): chỉ lưu lịch sử
 
@@ -97,7 +97,7 @@ Trước buổi demo:
 ## 7. Mũ bảo hiểm (2 phút): chỉ lưu lịch sử
 
 - "Camera giám sát": camera YouTube Cisarua hoặc Davao, bấm bật. Model chạy ngầm khoảng 1 khung mỗi giây, kể cả khi đóng trang; người không đội mũ chỉ vào lịch sử sau 4 lớp lọc (độ tin cậy, kích thước đầu, kiểm tra lại trên ảnh phóng to, thấy lại ở 2/3 khung liền nhau).
-- "Phân tích thủ công": ảnh mẫu hoặc tải ảnh lên; video test: đối chứng và ba clip có người không đội mũ.
+- Video test: clip `test1` (một người đội mũ, một người không) và clip ban đêm. Không còn mục phân tích ảnh.
 - Giới hạn: model nhận diện vùng đầu, chưa gắn người với xe máy; người ở xa camera dễ bị bỏ sót.
 
 ## 8. Ngập lụt (2 phút): popup

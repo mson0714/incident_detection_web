@@ -34,8 +34,8 @@ const demoLabel = computed(() => ({ redlight: 'Camera trực tiếp · clip · v
         <ManualAnalysis :type-id="typeId" :can-operate="canOperate" />
         <RedlightVideoGallery v-if="typeId === 'redlight'" />
         <HelmetVideoGallery v-else-if="typeId === 'helmet'" />
-        <AccidentVideoGallery v-else-if="typeId === 'accident'" />
-        <template v-else-if="typeId === 'flood'"><FloodVideoGallery /><FloodSampleGallery /></template>
+        <AccidentVideoGallery v-else-if="typeId === 'accident'" :can-operate="canOperate" />
+        <template v-else-if="typeId === 'flood'"><FloodVideoGallery :can-operate="canOperate" /><FloodSampleGallery /></template>
     </div>
 </template>
 

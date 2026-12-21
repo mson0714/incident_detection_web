@@ -7,6 +7,7 @@ import IncidentDetail from './components/IncidentDetail.vue';
 import AlertPopup from './components/AlertPopup.vue';
 import { incidentTypeFromView } from './lib/incidentDetails';
 import { eventTypes, iconPaths, isEventFeed } from './lib/monitoring';
+import { ALERTS_REFRESH } from './lib/sampleEvents';
 import { HOME_HREF, viewFromLocation as resolveView, viewHref } from './lib/routes';
 
 const activeView = ref(viewFromLocation());
@@ -65,6 +66,7 @@ function syncLocation() {
 onMounted(() => {
     window.addEventListener('popstate', syncLocation);
     window.addEventListener('hashchange', syncLocation);
+    window.addEventListener(ALERTS_REFRESH, loadPending);
     if (props.canOperate) {
         loadPending();
         pendingTimer = window.setInterval(loadPending, 10000);
@@ -74,6 +76,7 @@ onBeforeUnmount(() => {
     window.clearInterval(pendingTimer);
     window.removeEventListener('popstate', syncLocation);
     window.removeEventListener('hashchange', syncLocation);
+    window.removeEventListener(ALERTS_REFRESH, loadPending);
 });
 </script>
 

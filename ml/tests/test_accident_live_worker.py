@@ -76,3 +76,20 @@ def test_zone_file_is_found_only_for_safe_camera_ids():
     zones = lw.PROJECT_ROOT / "ml" / "accident" / "zones"
     assert lw.camera_zones(zones, "CMR-0398") is not None
     assert lw.camera_zones(zones, "../CMR-0398") is None
+
+
+def test_live_threshold_replaces_threshold_only_for_live_streams():
+    from ml.accident import tile_scan as TS
+    yaml_cfg = {"threshold": 0.97, "live_threshold": 1.01, "live_warmup_sec": 10.0}
+    live = TS.TileInferConfig.from_dict(lw.live_config(yaml_cfg))
+    assert live.threshold > 1.0 and live.warmup_sec == 10.0
+    # no live_threshold: the live worker uses the normal threshold
+    assert lw.live_config({"threshold": 0.97})["threshold"] == 0.97
+    # video tests and the CLI keep reading `threshold`, so the replayed results stay at 0.97
+    assert TS.TileInferConfig.from_dict(yaml_cfg).threshold == 0.97
+
+
+def test_repo_config_keeps_video_threshold_and_disables_live_alerts():
+    from ml.accident import inference_tiles as IT
+    assert IT.CFG_YAML["threshold"] == 0.97
+    assert IT.CFG_YAML["live_threshold"] > 1.0

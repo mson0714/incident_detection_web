@@ -9,7 +9,12 @@ tile_infer:              # scripts/accident/inference_tiles.py: realtime tile sc
   n: 4                   #   val 07b: 3/4 @0.93 -> clip hit ~72% / false ~13%; @0.95 -> 66% / 8%.
                          #   06/12 on data/test (5 accident + 6 normal clips, 3.3 min normal): @0.93 -> 9 false alarms
                          #   on normal video; @0.97 -> 1 false, 4/5 crashes found (tuned on these clips: optimistic)
-  verify_sec: 2.0        # then keep watching the place this long before alarming (later alarm, fewer false ones)
+  # Live worker only (live_worker.py): threshold used on CCTV streams instead of `threshold`. P(accident) is at most 1.0, so a value
+  # above 1.0 means no window ever hits and the live worker never raises an alert (it still scores and draws boxes). Reason: a CCTV
+  # session lasts about 20 s, far too short to judge a crash, and the live cameras have not been checked for false alarms.
+  # Remove the line (or set 0.97) to make live alerts work like the video test again. Video tests replay the results made with `threshold`.
+  live_threshold: 1.01
+  verify_sec: 2.0       # then keep watching the place this long before alarming (later alarm, fewer false ones)
   keep_level: 0.5        # during verification the place (tile or overlapping tiles) must stay >= keep_level ...
   keep_ratio: 0.75       # ... in this share of the steps, else the suspicion is dropped
   related_iou: 0.0       # tiles count as the same place if IoU > this (0 = any overlap) or one's centre is inside the other

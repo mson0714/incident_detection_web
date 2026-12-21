@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\TrafficEvent;
+use App\Services\TelegramAlert;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -31,6 +33,40 @@ class AccidentController extends Controller
             'rule' => 'sometimes|array',
             'evidence' => 'sometimes|file|mimetypes:image/jpeg|max:'.config('accident.max_evidence_kb'),
         ]);
+        return $this->save($data, $request->file('evidence'));
+    }
+
+    /**
+     * An operator replays a video-test clip: the browser reports the second the stored result raised the alarm, with a frame as
+     * evidence. It is saved like a camera event (source "Clip mẫu") so it reaches the history, the review page and Telegram.
+     * One event per clip, alarm and playback run, so a retry or a seek back never creates a second one.
+     */
+    public function storeSample(Request $request): JsonResponse
+    {
+        $d = $request->validate([
+            'clip' => ['required', 'regex:/^[A-Za-z0-9_-]{1,60}$/'],
+            'run' => ['required', 'regex:/^[A-Za-z0-9-]{8,64}$/'],
+            'alarm_index' => 'required|integer|between:0,50',
+            't' => 'required|numeric|min:0|max:86400',
+            'first_hit' => 'required|numeric|min:0|lte:t',
+            'score' => 'required|numeric|between:0,1',
+            'bbox' => 'sometimes|array',
+            'bbox.x1' => 'required_with:bbox|numeric', 'bbox.y1' => 'required_with:bbox|numeric',
+            'bbox.x2' => 'required_with:bbox|numeric', 'bbox.y2' => 'required_with:bbox|numeric',
+            'evidence' => 'sometimes|file|mimetypes:image/jpeg|max:'.config('accident.max_evidence_kb'),
+        ]);
+
+        return $this->save([
+            'worker_event_id' => 'sample:'.$d['clip'].':'.$d['run'].':'.$d['alarm_index'],
+            'camera' => $d['clip'], 'source_kind' => 'sample',
+            'timestamp_start' => $d['first_hit'], 'timestamp_end' => $d['t'], 'incident_score' => $d['score'],
+            'bbox' => $d['bbox'] ?? null, 'rule' => ['reason' => 'video_test'],
+        ], $request->file('evidence'));
+    }
+
+    /** Stores one event (idempotent per camera + worker_event_id) and sends it to Telegram once the response has gone out. */
+    private function save(array $data, ?UploadedFile $evidence): JsonResponse
+    {
         $detail = array_filter([
             'timestamp_start' => (float) $data['timestamp_start'],
             'timestamp_end' => (float) $data['timestamp_end'],
@@ -46,8 +82,8 @@ class AccidentController extends Controller
         if (TrafficEvent::whereKey($id)->exists()) {
             return response()->json(['id' => $id, 'created' => false]);
         }
-        if ($request->hasFile('evidence')) {
-            Storage::disk('local')->putFileAs('accident/'.$id, $request->file('evidence'), 'evidence.jpg');
+        if ($evidence) {
+            Storage::disk('local')->putFileAs('accident/'.$id, $evidence, 'evidence.jpg');
         }
         $now = now();
         DB::table('traffic_events')->insertOrIgnore([
@@ -58,6 +94,9 @@ class AccidentController extends Controller
             'evidence_index' => 0, 'status' => 'suspected', 'detail' => $json,
             'created_at' => $now, 'updated_at' => $now,
         ]);
+
+        // After the response, so a slow or unreachable Telegram never delays the worker; failures are logged inside.
+        dispatch(fn () => app(TelegramAlert::class)->sendForEvent($id))->afterResponse();
 
         return response()->json(['id' => $id, 'created' => true], 201);
     }

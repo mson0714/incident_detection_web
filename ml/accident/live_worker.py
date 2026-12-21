@@ -135,6 +135,14 @@ def camera_zones(zones_dir: Path, camera: str) -> str | None:
     return str(path) if path.is_file() else None
 
 
+def live_config(yaml_cfg: dict) -> dict:
+    """tile_infer settings for a live stream: the warm-up skips the HLS burst, and live_threshold (if set) replaces threshold."""
+    live = {**yaml_cfg, "warmup_sec": yaml_cfg.get("live_warmup_sec", 0.0)}
+    if yaml_cfg.get("live_threshold") is not None:
+        live["threshold"] = float(yaml_cfg["live_threshold"])
+    return live
+
+
 def make_runner(args):
     """Loads the model once and returns the blocking function JobManager calls for each job."""
     import torch
@@ -142,7 +150,7 @@ def make_runner(args):
     from ml.accident import tile_scan as TS
 
     # live streams skip the first seconds (HLS segments arrive in a burst at start)
-    cfg = TS.TileInferConfig.from_dict({**IT.CFG_YAML, "warmup_sec": IT.CFG_YAML.get("live_warmup_sec", 0.0)})
+    cfg = TS.TileInferConfig.from_dict(live_config(IT.CFG_YAML))
     weights = Path(args.weights)
     if not weights.is_absolute():
         weights = PROJECT_ROOT / weights

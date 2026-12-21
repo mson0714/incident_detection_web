@@ -1,8 +1,14 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { accidentClips, alarmPhase, formatSeconds } from '../lib/accidentDemo';
+import { beep } from '../lib/alertSound';
+import { captureFrame, newRunId, saveSampleEvent } from '../lib/sampleEvents';
+import AlertPopupCard from './AlertPopupCard.vue';
 
+// Signed-in operators: a replayed alarm is saved as a "Clip mẫu" event (history, review, Telegram) and the dashboard popup raises it.
+const props = defineProps({ canOperate: Boolean });
 const selectedId = ref(accidentClips[0].id);
+let runId = newRunId();
 const selected = computed(() => accidentClips.find((clip) => clip.id === selectedId.value) ?? accidentClips[0]);
 const player = ref(null);
 const now = ref(0);
@@ -12,6 +18,7 @@ const accidentCount = accidentClips.filter((clip) => clip.expected === 'accident
 
 function choose(clip) {
     selectedId.value = clip.id;
+    runId = newRunId();
     now.value = 0;
     popup.value = null;
     seen.value = new Set();
@@ -24,9 +31,24 @@ function onTime() {
     selected.value.alarms.forEach((alarm, index) => {
         if (now.value >= alarm.t && now.value < alarm.t + 3 && !seen.value.has(index)) {
             seen.value.add(index);
-            popup.value = { alarm, index };
+            raise(alarm, index);
         }
     });
+}
+async function raise(alarm, index) {
+    if (props.canOperate) {
+        const [x1, y1, x2, y2] = alarm.box;
+        const frame = captureFrame(player.value, alarm.box, selected.value.width, 'TAI NẠN');
+        try {
+            await saveSampleEvent('accident', {
+                clip: selected.value.id, run: runId, alarm_index: index, t: alarm.t, first_hit: alarm.firstHit, score: alarm.score,
+                bbox: { x1, y1, x2, y2 },
+            }, await frame);
+            return;
+        } catch { /* not saved: fall back to the local popup so the demo still shows the alarm */ }
+    }
+    popup.value = { alarm, index };
+    beep();
 }
 function seek(seconds) {
     if (!player.value) return;
@@ -58,7 +80,7 @@ const verdict = computed(() => {
             <div><span class="incident-kicker">VIDEO TEST / KẾT QUẢ MODEL</span><h3 id="accident-video-title">Phát hiện tai nạn trên video test</h3></div>
             <span class="video-count">{{ String(accidentClips.length).padStart(2, '0') }} CLIP · {{ accidentCount }} TAI NẠN / {{ accidentClips.length - accidentCount }} BÌNH THƯỜNG</span>
         </header>
-        <p class="video-intro">Video test của nhóm được chạy qua model <b>X3D-S tile scan</b> (<code>x3d_tiles_best.pt</code>) với cùng luật cảnh báo như trên camera. Khung và popup hiện đúng thời điểm model xác nhận tai nạn. Muốn chạy model trên camera trực tiếp, dùng khung Camera giám sát phía trên.</p>
+        <p class="video-intro">Video test của nhóm được chạy qua model <b>X3D-S tile scan</b> (<code>x3d_tiles_best.pt</code>) với cùng luật cảnh báo như trên camera. Khung hiện đúng thời điểm model xác nhận tai nạn. <template v-if="canOperate">Mỗi lần model báo động, sự kiện được lưu vào lịch sử (nguồn <b>Clip mẫu</b>), gửi Telegram và hiện popup cảnh báo để xác minh, giống một camera.</template><template v-else>Đăng nhập vận hành để mỗi lần báo động được lưu vào lịch sử, gửi Telegram và xác minh như camera.</template> Muốn chạy model trên camera trực tiếp, dùng khung Camera giám sát phía trên.</p>
 
         <div class="video-stage">
             <div class="video-player">
@@ -102,15 +124,13 @@ const verdict = computed(() => {
         </div>
         <p class="video-note" role="note">Kết quả theo luật cảnh báo của model (ngưỡng 0,97, xác minh thêm 2 giây). Trang chỉ chiếu {{ accidentClips.length }} clip; đánh giá đầy đủ trên 13 clip test cho 7/7 clip tai nạn có báo động và 1 báo nhầm trên 6 clip bình thường. Đây là video test nhỏ, không phải phép đo độ chính xác tổng quát.</p>
 
-        <div v-if="popup" class="incident-popup-backdrop">
-            <div class="incident-popup" role="alertdialog" aria-modal="true" aria-labelledby="accident-popup-title">
-                <span class="incident-kicker">CẢNH BÁO · ACC</span>
-                <h3 id="accident-popup-title">Phát hiện tai nạn giao thông</h3>
-                <p>{{ selected.title }} · giây {{ formatSeconds(popup.alarm.t) }} · p={{ popup.alarm.score.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) }}</p>
-                <p class="popup-note">Vượt ngưỡng 0,97 và được xác minh thêm 2 giây.</p>
-                <div class="popup-actions"><button class="run-button" autofocus @click="popup = null">Đã xem</button></div>
-            </div>
-        </div>
+        <!-- Same dialog as the live alerts (AlertPopup). Replayed results are not saved: the live worker is what writes events to the database. -->
+        <AlertPopupCard v-if="popup" kicker="CẢNH BÁO · TAI NẠN GIAO THÔNG" title="Phát hiện nghi vấn tai nạn" :note="`Clip mẫu. Vượt ngưỡng 0,97 và được xác minh thêm 2 giây. Mô hình chỉ báo nghi vấn, cần người xem lại trước khi xác nhận.`">
+            <template #body>
+                Video test <b>{{ selected.title }}</b> · giây {{ formatSeconds(popup.alarm.t) }} trong video · độ tin cậy {{ Math.round(popup.alarm.score * 100) }}%
+            </template>
+            <button class="alert-popup-primary" autofocus @click="popup = null">Đã xem</button>
+        </AlertPopupCard>
     </section>
 </template>
 
@@ -134,11 +154,4 @@ const verdict = computed(() => {
 .accident-alarms .link-button { padding: 0; }
 .video-facts .accident-caveat { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--ember); border-radius: 4px; background: color-mix(in srgb, var(--ember) 10%, transparent); color: var(--ink-dim); font-size: 12px; line-height: 1.6; }
 .accident-none { margin: 14px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
-.incident-popup-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(2, 4, 10, .7); }
-.incident-popup { width: min(440px, 100%); display: grid; gap: 10px; padding: 24px; border: 1px solid var(--event); border-radius: 16px; background: var(--panel); box-shadow: 0 0 0 4px color-mix(in srgb, var(--event) 18%, transparent), 0 24px 60px rgba(0, 0, 0, .6); }
-.incident-popup h3 { margin: 0; font: 600 22px/1.3 var(--font); }
-.incident-popup p { margin: 0; color: var(--ink-dim); font-size: 14px; }
-.incident-popup .popup-note { color: var(--muted); font-size: 12.5px; }
-.popup-actions { margin-top: 8px; }
-.run-button { min-height: 44px; padding: 0 18px; border: 1px solid var(--event); border-radius: 10px; background: var(--event); color: var(--accent-ink); font-weight: 700; }
 </style>

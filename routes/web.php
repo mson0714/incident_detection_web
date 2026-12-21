@@ -61,6 +61,7 @@ Route::prefix('api/v1/red-light')->middleware($operators)->controller(RedlightCo
 
 Route::prefix('api/v1/accident')->middleware($operators)->controller(\App\Http\Controllers\AccidentController::class)->group(function () {
     Route::get('events', 'events');
+    Route::post('events/sample', 'storeSample')->middleware('throttle:30,1');
     Route::post('events/{event}/seen', 'seen')->where('event', '[a-f0-9]{64}');
 });
 
@@ -72,6 +73,7 @@ Route::prefix('api/v1/accident/live')->middleware($operators)->controller(\App\H
 
 Route::prefix('api/v1/flood')->middleware($operators)->controller(\App\Http\Controllers\FloodEventController::class)->group(function () {
     Route::get('events', 'events');
+    Route::post('events/sample', 'storeSample')->middleware('throttle:30,1');
     Route::post('events/{event}/seen', 'seen')->where('event', '[a-f0-9]{64}');
 });
 

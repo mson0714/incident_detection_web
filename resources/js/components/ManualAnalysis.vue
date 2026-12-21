@@ -1,11 +1,11 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import HelmetConsole from './HelmetConsole.vue';
 import RedlightConsole from './RedlightConsole.vue';
 import RedlightNotifications from './RedlightNotifications.vue';
 
-// "Phân tích thủ công": run the model on a recorded clip (Red Light) or a still image (Helmet).
-// Reached from the model page and from "Phân tích Red Light / No Helmet" in the review queue (?clip=1).
+// "Phân tích thủ công": run the model on a recorded clip (Red Light only). Helmet works on cameras and the video test only;
+// HelmetConsole.vue (still-image analysis) is kept in the repo but no longer shown.
+// Reached from the model page and from "Phân tích Red Light" in the review queue (?clip=1).
 const props = defineProps({ typeId: { type: String, required: true }, canOperate: Boolean });
 const root = ref(null);
 const notifications = ref(null);
@@ -16,22 +16,17 @@ onMounted(() => {
 </script>
 
 <template>
-    <section v-if="typeId === 'redlight' || typeId === 'helmet'" ref="root" class="manual" aria-labelledby="manual-title">
+    <section v-if="typeId === 'redlight'" ref="root" class="manual" aria-labelledby="manual-title">
         <header>
             <span class="incident-kicker">PHÂN TÍCH THỦ CÔNG</span>
-            <h3 id="manual-title">{{ typeId === 'redlight' ? 'Chạy model trên clip đã ghi' : 'Chạy model trên ảnh' }}</h3>
-            <p>{{ typeId === 'redlight'
-                ? 'Dùng khi cần xem lại một đoạn video đã ghi đúng góc camera đã hiệu chỉnh. Ứng viên đèn đỏ được lưu vào lịch sử sự kiện để xác minh.'
-                : 'Ngoài camera trực tiếp, có thể chạy model trên một ảnh tĩnh. Khi đăng nhập, ứng viên không đội mũ được lưu vào lịch sử sự kiện để xác minh.' }}</p>
+            <h3 id="manual-title">Chạy model trên clip đã ghi</h3>
+            <p>Dùng khi cần xem lại một đoạn video đã ghi đúng góc camera đã hiệu chỉnh. Ứng viên đèn đỏ được lưu vào lịch sử sự kiện để xác minh.</p>
         </header>
-        <template v-if="typeId === 'redlight'">
-            <p v-if="!canOperate" class="manual-note">Cần đăng nhập vận hành để gửi clip. <a href="/van-hanh/canh-bao">Đăng nhập →</a></p>
-            <template v-else>
-                <RedlightNotifications ref="notifications" />
-                <RedlightConsole @notice="notifications?.show('clip', $event)" />
-            </template>
+        <p v-if="!canOperate" class="manual-note">Cần đăng nhập vận hành để gửi clip. <a href="/van-hanh/canh-bao">Đăng nhập →</a></p>
+        <template v-else>
+            <RedlightNotifications ref="notifications" />
+            <RedlightConsole @notice="notifications?.show('clip', $event)" />
         </template>
-        <HelmetConsole v-else :can-operate="canOperate" />
     </section>
 </template>
 
